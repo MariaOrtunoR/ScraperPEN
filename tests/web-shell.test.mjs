@@ -55,6 +55,20 @@ test('la política de privacidad existe y describe a Cloudflare', () => {
   assert.ok(/href="index\.html"/.test(html), 'debe ofrecer una vuelta al dashboard');
 });
 
+test('la política identifica responsable, base legal, conservación y transferencias', () => {
+  const html = readFileSync(privacyPath, 'utf8');
+
+  assert.match(html, /Responsable del tratamiento/, 'debe identificar al responsable');
+  assert.match(html, /MariaOrtunoR/, 'debe indicar el responsable del proyecto');
+  assert.match(html, /interés legítimo/, 'debe explicar la base legal');
+  assert.match(html, /siete días/, 'debe indicar la conservación de los datos sin agregar');
+  assert.match(html, /seis meses/, 'debe indicar el periodo consultable en el panel');
+  assert.match(html, /Cloudflare, Inc\./, 'debe identificar al destinatario');
+  assert.match(html, /Data Privacy Framework/, 'debe mencionar la garantía de transferencia internacional');
+  assert.match(html, /no hay cookies que aceptar ni consentimiento que retirar/, 'debe aclarar que no hay consentimiento que retirar');
+  assert.match(html, /Agencia Española de Protección de Datos/, 'debe indicar la vía de reclamación');
+});
+
 test('el código propio del dashboard no usa cookies ni almacenamiento local', () => {
   const storageApiPattern = /document\.cookie|localStorage|sessionStorage|indexedDB/;
 
