@@ -68,9 +68,9 @@ Las observaciones y los intentos se conservan. Las transformaciones reconstruyen
 
 La analítica del dashboard se limita a la medición agregada de visitas mediante el beacon de **Cloudflare Web Analytics**. No se utilizan cookies, almacenamiento local, huellas de navegador ni identificadores personales, por lo que no se muestra un banner de consentimiento de cookies.
 
-La página `web/privacidad.html` describe la finalidad, la base legal y los datos agregados que recoge la herramienta. El pie de `web/index.html` enlaza esa página y el beacon se carga antes del cierre de `body`.
+La página `web/privacidad.html` identifica al responsable del tratamiento y describe la finalidad, la base legal, los datos agregados, la conservación, el destinatario y las transferencias internacionales, y los derechos de las personas visitantes. El pie de `web/index.html` enlaza esa página y el beacon se carga antes del cierre de `body`.
 
-Las pruebas de `tests/web-shell.test.mjs` verifican la presencia del beacon, el formato del token, su posición y la existencia y el contenido de la política de privacidad. El despliegue sigue realizándose en **GitHub Pages**; Cloudflare se emplea únicamente para la analítica.
+Las pruebas de `tests/web-shell.test.mjs` verifican la presencia del beacon, el formato del token, su posición y que la política de privacidad cubre responsable, base legal, conservación, transferencias internacionales y ausencia de consentimiento. El despliegue sigue realizándose en **GitHub Pages**; Cloudflare se emplea únicamente para la analítica.
 
 ## Actualización de este documento
 

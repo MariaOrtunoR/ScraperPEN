@@ -64,6 +64,7 @@ test('la política identifica responsable, base legal, conservación y transfere
   assert.match(html, /siete días/, 'debe indicar la conservación de los datos sin agregar');
   assert.match(html, /seis meses/, 'debe indicar el periodo consultable en el panel');
   assert.match(html, /Cloudflare, Inc\./, 'debe identificar al destinatario');
+  assert.match(html, /encargado del tratamiento/, 'debe aclarar el papel de Cloudflare');
   assert.match(html, /Data Privacy Framework/, 'debe mencionar la garantía de transferencia internacional');
   assert.match(html, /no hay cookies que aceptar ni consentimiento que retirar/, 'debe aclarar que no hay consentimiento que retirar');
   assert.match(html, /Agencia Española de Protección de Datos/, 'debe indicar la vía de reclamación');

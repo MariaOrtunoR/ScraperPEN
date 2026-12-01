@@ -50,7 +50,7 @@ La publicación se realiza en **GitHub Pages** mediante el flujo de trabajo de `
 
 La medición de audiencia se realiza con el beacon de **Cloudflare Web Analytics**, que no utiliza cookies ni almacenamiento local y no identifica a las personas visitantes. No se emplea Google Analytics ni se muestra un banner de consentimiento de cookies porque no hay cookies que aceptar.
 
-La página [Política de privacidad](web/privacidad.html) describe la finalidad de la medición, la base legal, los datos agregados que se recogen y los derechos de las personas visitantes. El pie del dashboard enlaza esa página.
+La página [Política de privacidad](web/privacidad.html) identifica al responsable del tratamiento y describe la finalidad, la base legal, los datos agregados, la conservación, el destinatario y las transferencias internacionales, y los derechos de las personas visitantes. El pie del dashboard enlaza esa página.
 
 ## Funcionalidades
 
@@ -266,7 +266,7 @@ El JSON contiene los datos que consume directamente la aplicación web. Para que
 node --test tests/*.test.mjs
 ```
 
-Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script y la página de privacidad enlazada desde el pie.
+Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script, la página de privacidad enlazada desde el pie y que esa página identifica responsable, base legal, conservación, transferencias internacionales y ausencia de consentimiento.
 
 ## Validación y calidad
 
