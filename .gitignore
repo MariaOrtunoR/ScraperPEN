@@ -1,3 +1,10 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -5,13 +12,22 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-
-# Entornos virtuales
+.ipynb_checkpoints/
 .venv/
 venv/
 env/
 
+# JavaScript y herramientas de pruebas
+node_modules/
+coverage/
+.coverage
+.coverage.*
+
 # Configuración local y credenciales
+#
+# El token de Cloudflare Web Analytics NO va aquí: es un identificador público
+# de sitio, no una credencial. Lo necesita el navegador, así que vive inline en
+# web/index.html. En este apartado solo deben excluirse secretos reales.
 .env
 .env.*
 !.env.example
@@ -23,27 +39,26 @@ env/
 *.sqlite3
 *.db-journal
 *.sqlite-journal
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
 *.bak
 
 # Datos de trabajo y descargas locales
-data/database/
-data/raw/
-data/processed/
+data/
 
-# Registros y archivos temporales
-*.log
-*.tmp
-
-# Documentación interna (se mantiene en el equipo, no en el repositorio público)
+# Recursos de referencia y documentación interna
+resources/
 AGENTS.md
 ROADMAP.md
 SEGUIMIENTO_PROYECTO.md
 
-# Sistema operativo y editores
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+# Registros y archivos temporales
+*.log
+*.tmp
+*.orig
 
-# Archivos locales que no se publican en GitHub
-resources/*
+# Herramientas locales de agentes
+.agents/
+skills-lock.json

@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - 'web/**'
+      - 'tests/**'
       - '.github/workflows/main.yml'
   workflow_dispatch:
 
@@ -30,6 +31,9 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+
+      - name: Ejecutar pruebas del dashboard
+        run: node --test tests/*.test.mjs
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5

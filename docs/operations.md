@@ -151,3 +151,15 @@ Antes de realizar cambios estructurales, crea una copia de seguridad y comprueba
 - `error`: se produjo un problema técnico; revisa `observaciones` y `consulta_enviada`.
 
 La fila provincial `Málaga / Todos` es independiente de las filas de códigos postales.
+
+## 11. Analítica y privacidad
+
+El dashboard se publica en GitHub Pages con el beacon de **Cloudflare Web Analytics**. La medición es agregada, no utiliza cookies ni almacenamiento local y no requiere banner de consentimiento.
+
+Para comprobar la integración de la analítica y la página legal:
+
+```powershell
+node --test tests/*.test.mjs
+```
+
+Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>` y que `web/privacidad.html` existe, describe la herramienta y ofrece una vuelta al dashboard. Si se cambia de proveedor de analítica, deben actualizarse el beacon, la política de privacidad, este documento y las pruebas.

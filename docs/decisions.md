@@ -64,6 +64,14 @@ Las observaciones y los intentos se conservan. Las transformaciones reconstruyen
 - `ExportWebData.py`: exportación para la web.
 - `web/`: presentación y visualización.
 
+## DEC-014. Medir la audiencia con Cloudflare Web Analytics
+
+La analítica del dashboard se limita a la medición agregada de visitas mediante el beacon de **Cloudflare Web Analytics**. No se utilizan cookies, almacenamiento local, huellas de navegador ni identificadores personales, por lo que no se muestra un banner de consentimiento de cookies.
+
+La página `web/privacidad.html` describe la finalidad, la base legal y los datos agregados que recoge la herramienta. El pie de `web/index.html` enlaza esa página y el beacon se carga antes del cierre de `body`.
+
+Las pruebas de `tests/web-shell.test.mjs` verifican la presencia del beacon, el formato del token, su posición y la existencia y el contenido de la política de privacidad. El despliegue sigue realizándose en **GitHub Pages**; Cloudflare se emplea únicamente para la analítica.
+
 ## Actualización de este documento
 
 Cuando cambie una regla estructural, se debe actualizar la decisión correspondiente y revisar los documentos de arquitectura, base de datos, diccionario de datos y operaciones.

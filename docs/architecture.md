@@ -64,12 +64,15 @@ La información provincial se consulta directamente en el portal. No se calcula 
 | Archivo | Responsabilidad |
 |---|---|
 | `web/index.html` | Estructura y contenido de la aplicación. |
+| `web/privacidad.html` | Política de privacidad y descripción de la analítica sin cookies. |
 | `web/assets/css/styles.css` | Diseño, distribución y estilos adaptables. |
 | `web/assets/js/app.js` | Carga los datos, gestiona filtros, calcula indicadores y dibuja gráficos y mapa. |
 | `web/data/datos_resumen.json` | Datos estadísticos que consume el dashboard. |
 | `web/data/malaga.geojson` | Geometrías de los códigos postales representados en el mapa. |
 
 El dashboard es estático: no se conecta directamente a SQLite ni ejecuta Python en el navegador. Lee los archivos JSON y GeoJSON mediante `fetch`.
+
+La medición de audiencia se realiza con Cloudflare Web Analytics desde el beacon de `web/index.html`. No utiliza cookies ni almacenamiento local, y la página de privacidad enlazada desde el pie explica su funcionamiento.
 
 ## 4. Identidad de las ubicaciones
 
