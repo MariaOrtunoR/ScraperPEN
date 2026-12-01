@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
 const indexHtml = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
+const appScript = readFileSync(new URL('../web/assets/js/app.js', import.meta.url), 'utf8');
 const privacyPath = new URL('../web/privacidad.html', import.meta.url);
 
 const BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
@@ -52,4 +53,11 @@ test('la política de privacidad existe y describe a Cloudflare', () => {
   assert.ok(/Cloudflare Web Analytics/.test(html), 'debe nombrar la herramienta utilizada');
   assert.ok(/cookie/i.test(html), 'debe aclarar el uso de cookies');
   assert.ok(/href="index\.html"/.test(html), 'debe ofrecer una vuelta al dashboard');
+});
+
+test('el código propio del dashboard no usa cookies ni almacenamiento local', () => {
+  const storageApiPattern = /document\.cookie|localStorage|sessionStorage|indexedDB/;
+
+  assert.doesNotMatch(indexHtml, storageApiPattern, 'index.html no debe usar almacenamiento local');
+  assert.doesNotMatch(appScript, storageApiPattern, 'app.js no debe usar cookies ni almacenamiento local');
 });

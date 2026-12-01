@@ -162,19 +162,19 @@ El dashboard se publica en GitHub Pages en `https://mariaortunor.github.io/Scrap
 node --test tests/*.test.mjs
 ```
 
-Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>` y que `web/privacidad.html` existe, describe la herramienta y ofrece una vuelta al dashboard. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar.
+Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta y ofrece una vuelta al dashboard, y que el código propio del dashboard no usa cookies ni almacenamiento local. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
 
 ### 11.2. Comprobación en producción
 
-1. Abrir `https://mariaortunor.github.io/ScraperPEN/` en una ventana privada.
-2. En las herramientas de desarrollo, abrir **Network** y filtrar por `cloudflareinsights`.
-3. Comprobar que se cargan estos dos recursos:
-   - `https://static.cloudflareinsights.com/beacon.min.js` con estado `200`.
-   - `https://cloudflareinsights.com/cdn-cgi/rum` con estado `204`.
-4. En **Application**, revisar **Cookies**, **Local Storage** y **Session Storage**. No debe aparecer ninguna entrada creada por el dashboard ni por la analítica.
-5. Comprobar que el pie enlaza `privacidad.html` y que la página legal carga correctamente.
-6. En el panel de Cloudflare Web Analytics, confirmar que el sitio recibe visitas una vez superado el periodo de agregación. La ausencia de datos inmediatos no implica un fallo.
+1. Abre `https://mariaortunor.github.io/ScraperPEN/` en una ventana privada.
+2. En las herramientas de desarrollo, abre **Network** y filtra por `cloudflareinsights`.
+3. Comprueba que se cargan estos dos recursos:
+   - `https://static.cloudflareinsights.com/beacon.min.js`, que devuelve `200` en la comprobación realizada.
+   - `https://cloudflareinsights.com/cdn-cgi/rum`, que se completa sin errores; en la comprobación realizada devolvió `204`.
+4. En **Application**, revisa **Cookies**, **Local Storage** y **Session Storage**. No debe aparecer ninguna entrada creada por el dashboard ni por la analítica.
+5. Comprueba que el pie enlaza `privacidad.html` y que la página legal carga correctamente.
+6. En el panel de Cloudflare Web Analytics, confirma que el sitio recibe visitas una vez superado el periodo de agregación. La ausencia de datos inmediatos no implica un fallo.
 
-Comprobación realizada el **1 de diciembre de 2026**: beacon `200`, petición RUM `204`, sin cookies ni almacenamiento local, y enlace de privacidad operativo. La confirmación de visitas en el panel de Cloudflare requiere acceso humano a la cuenta.
+Última comprobación de red: **1 de diciembre de 2026**, sobre el commit `c1d1049` ([run 46715710431](https://github.com/MariaOrtunoR/ScraperPEN/actions/runs/46715710431)): beacon `200`, petición RUM `204`, sin cookies ni almacenamiento local, y enlace de privacidad operativo. La confirmación de visitas en el panel de Cloudflare sigue pendiente y requiere acceso humano a la cuenta.
 
-Si falla la carga del beacon, revisar el token de `web/index.html`, la URL publicada y el bloqueo de analítica del navegador. Si se cambia de proveedor de analítica, deben actualizarse el beacon, la política de privacidad, este documento y las pruebas.
+Si falla la carga del beacon, revisa el token de `web/index.html`, la URL publicada y el bloqueo de analítica del navegador. Si se cambia de proveedor de analítica, deben actualizarse el beacon, la política de privacidad, este documento y las pruebas.
