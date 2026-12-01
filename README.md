@@ -42,7 +42,7 @@ SQLite conserva el catálogo de ubicaciones, las observaciones de `datos_crudos`
 
 ### Dashboard web estático
 
-La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript sin frameworks. Los datos se cargan mediante `fetch`, los gráficos se dibujan con SVG y el mapa utiliza Leaflet con geometrías GeoJSON de los códigos postales de Málaga.
+La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript sin frameworks. Los datos se cargan mediante `fetch`, los gráficos se dibujan con SVG y el mapa utiliza Leaflet con geometrías GeoJSON de los códigos postales de Málaga. El diseño se adapta a escritorio, tablet y móvil, y el mapa permite arrastrar, ampliar con botones o rueda y volver a la vista provincial.
 
 La publicación se realiza en **GitHub Pages** mediante el flujo de trabajo de `.github/workflows/main.yml`.
 
@@ -63,7 +63,7 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
   - Selector de código postal y de periodo.
   - Indicadores propios de la ubicación seleccionada.
   - Evolución mensual del importe medio, las compraventas y el precio por metro cuadrado.
-  - Mapa interactivo con los indicadores por código postal y selector de métrica.
+  - Mapa interactivo con los indicadores por código postal, selector de métrica, arrastre, zoom y vuelta a la vista provincial.
 
 - **Histórico y control**
   - Conservación de observaciones, intentos y resultados en SQLite.

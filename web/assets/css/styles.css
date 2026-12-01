@@ -538,7 +538,7 @@
 .main-area[data-current-view="resumen"] > .topbar {
   display: none !important;
 }
-.summary-intro h2 {
+.summary-intro h1 {
   margin: 0;
   color: var(--ink);
   font: 800 27px/1.2 Manrope, sans-serif;
@@ -649,7 +649,7 @@
 }
 @media (max-width: 760px) {
   .main-area[data-current-view="resumen"] > .topbar { display: none !important; }
-  .summary-intro h2 { font-size: 23px; }
+  .summary-intro h1 { font-size: 23px; }
   .overview-section-heading { min-height: auto; }
   .sidebar {
     background: #edf2f3;
@@ -881,8 +881,7 @@
 .leaflet-container {
   background: #fff !important;
 }
-.leaflet-control-attribution,
-.leaflet-control-zoom {
+.leaflet-control-attribution {
   display: none !important;
 }
 @media (max-width: 1050px) {
@@ -1157,5 +1156,250 @@ body.legal-page {
 
   .app-footer-links {
     gap: 10px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   V17 · Titular único, tipografía legible y dashboard responsive
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* El mismo titular sustituye a «Resumen general» y «Códigos postales»
+   en las dos vistas del dashboard. */
+.summary-intro h1 {
+  margin: 0;
+  color: var(--ink);
+  font: 800 clamp(21px, 1.9vw, 28px)/1.2 Manrope, sans-serif;
+  letter-spacing: -.8px;
+  text-wrap: balance;
+}
+
+.summary-intro p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Ninguna etiqueta de datos por debajo de 11px. */
+.kpi-top { font-size: 12px; }
+.kpi-foot { font-size: 11px; line-height: 1.35; color: #7d8d91; }
+.panel-heading p { font-size: 11px; color: #75868b; }
+.chart-label { font: 11px 'DM Sans', sans-serif; fill: #7c8d92; }
+.chart-legend,
+.map-legend { font-size: 11px; }
+.text-action { font-size: 11px; }
+.period-caption { font-size: 11px; letter-spacing: 1px; }
+.rank-number { font-size: 11px; }
+.rank-name,
+.rank-value { font-size: 12px; }
+.info-note { font-size: 11px; }
+.bottom-strip b { font-size: 12px; }
+.bottom-strip small,
+.update-label { font-size: 11px; }
+.map-period { font-size: 11px; }
+.nav-caption { font-size: 10px; }
+.chart-tooltip { font-size: 12px; }
+.chart-tooltip strong { font-size: 13px; }
+.app-footer,
+.app-footer a { font-size: 11px; letter-spacing: .2px; }
+.metric-switch .metric-button { font-size: 11px !important; }
+
+/* El SVG se pinta absoluto dentro del área: si participara del layout, su
+   viewBox realimentaría el alto del contenedor en cada redibujado. */
+.chart-area { position: relative; }
+.chart-area svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Controles del mapa: zoom y vuelta a la vista provincial. */
+.leaflet-control-zoom,
+.map-reset-control {
+  margin-right: 10px !important;
+  margin-bottom: 10px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(22, 54, 62, .18) !important;
+}
+
+.leaflet-control-zoom a,
+.map-reset-control a {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #17766e !important;
+  background: rgba(255, 255, 255, .96) !important;
+  border-bottom: 1px solid #e3edeb !important;
+}
+
+.leaflet-control-zoom a:last-child,
+.map-reset-control a {
+  border-bottom: 0 !important;
+}
+
+.leaflet-control-zoom a:hover,
+.map-reset-control a:hover {
+  background: #eef7f5 !important;
+  color: var(--teal-dark) !important;
+}
+
+.map-reset-control a { font-size: 16px; }
+
+/* Pista de interacción bajo la leyenda del mapa. */
+.map-legend { flex-wrap: wrap; }
+.map-hint {
+  margin-left: auto;
+  color: #8b9a9e;
+  font-size: 11px;
+  white-space: normal;
+  text-align: right;
+}
+
+/* ── Tablet vertical y móvil apaisado ─────────────────────────────── */
+@media (max-width: 760px) {
+  .summary-intro h1 { letter-spacing: -.4px; }
+  .heading-controls { justify-content: flex-start; }
+  .overview-grid .trend-panel { min-height: 340px; }
+  .overview-grid .trend-panel .chart-area { min-height: 220px; }
+  .map-hint { width: 100%; margin: 4px 0 0; text-align: left; }
+}
+
+/* ── Móvil ────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .main-area { padding: 14px 11px; }
+  .summary-intro h1 { font-size: 20px; }
+  .kpi-grid { gap: 10px; }
+  .kpi-card { padding: 13px 14px; }
+  .panel { padding: 13px 12px; }
+  .metric-switch { flex-wrap: wrap; }
+  .metric-switch .metric-button {
+    flex: 1 1 100%;
+    padding: 8px 6px !important;
+    font-size: 11px !important;
+  }
+  .overview-grid .trend-panel { min-height: 320px; }
+  .app-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .leaflet-control-zoom a,
+  .map-reset-control a { width: 36px; height: 36px; line-height: 36px; }
+}
+/* ══════════════════════════════════════════════════════════════════════
+   V17.1 · Corrección del layout móvil
+
+   Las reglas de escritorio declaradas más abajo en el archivo reimponían
+   la rejilla de dos columnas y ocultaban el texto de la navegación, así
+   que el contenido quedaba empujado 165px a la derecha en el móvil.
+   ══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 760px) {
+  .app-shell {
+    display: block;
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .main-area { width: 100%; }
+
+  .nav-text { display: inline; }
+
+  /* Dos tarjetas por fila: la columna única alargaba la página en exceso. */
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .metric-switch .metric-button {
+    flex: 1 1 auto;
+    padding: 8px 6px !important;
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+/* V17.2 · El mapa aprovecha el alto en móvil en lugar de reservar 420px fijos. */
+@media (max-width: 760px) {
+  .map-panel { min-height: 0 !important; }
+  .postal-map { min-height: 300px; }
+}
+/* V17.3 · El selector de indicador pasa a su propia fila cuando la cabecera
+   del panel se queda sin sitio (tablet y portátil pequeño). */
+@media (max-width: 1150px) {
+  .overview-grid .trend-panel .panel-heading {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .overview-grid .trend-panel .metric-switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .overview-grid .metric-button {
+    flex: 1;
+    padding: 7px 6px !important;
+  }
+}
+
+/* El pie reparte mejor sus dos bloques cuando no caben en una línea. */
+.app-footer { flex-wrap: wrap; gap: 6px 16px; }
+/* V17.4 · En tablet la rejilla de dos paneles deja el gráfico demasiado
+   estrecho: se apila. Para que quepa, la página recupera el scroll vertical
+   en lugar del alto fijo de escritorio. */
+@media (max-width: 900px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .main-area {
+    height: auto;
+    overflow: visible;
+  }
+
+  .view,
+  .view.active {
+    overflow: visible;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-grid .metric-switch {
+    flex-wrap: wrap;
+  }
+
+  .overview-grid .trend-panel {
+    min-height: 330px;
+  }
+
+  .overview-grid .trend-panel .chart-area {
+    min-height: 210px;
+  }
+
+  .map-panel {
+    min-height: 380px !important;
   }
 }

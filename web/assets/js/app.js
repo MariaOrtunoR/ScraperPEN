@@ -5,7 +5,7 @@ const DATA_URL = 'data/datos_resumen.json';
 const GEO_URL = 'data/malaga.geojson';
 
 const state = {
-  data: [], geojson: null, map: null, geoLayer: null, mapLoading: false,
+  data: [], geojson: null, map: null, mapBounds: null, geoLayer: null, mapLoading: false,
   view: 'resumen',
   summaryPeriod: '', cp: '29001', cpPeriod: '',
   summaryMetric: 'importe_medio',
@@ -20,6 +20,25 @@ const currencyFormat = new Intl.NumberFormat('es-ES', {
   currency: 'EUR',
   maximumFractionDigits: 0
 });
+
+// Versión corta para los ejes en pantallas estrechas: 1,2 M · 850 mil.
+function compactNumber(value) {
+  if (!Number.isFinite(value)) return '';
+
+  const abs = Math.abs(value);
+
+  if (abs >= 1e6) {
+    return `${new Intl.NumberFormat('es-ES', {
+      maximumFractionDigits: 1
+    }).format(value / 1e6)} M`;
+  }
+
+  if (abs >= 1e3) {
+    return `${numberFormat.format(Math.round(value / 1e3))} mil`;
+  }
+
+  return numberFormat.format(Math.round(value));
+}
 
 const metricConfig = {
   precio_m2: {
@@ -307,14 +326,9 @@ function activateView(name) {
       }, 100);
 
     } else if (state.map) {
+      // No se vuelve a encuadrar: se respeta el zoom que dejó el usuario.
       setTimeout(() => {
         state.map.invalidateSize();
-
-        const bounds = L.geoJSON(state.geojson).getBounds();
-
-        if (bounds.isValid()) {
-          state.map.fitBounds(bounds, { padding: [8, 8] });
-        }
       }, 100);
     }
   }
@@ -383,14 +397,20 @@ function drawLine(element, series, metric, trend = []) {
     return;
   }
 
-  const width = 760;
-  const height = 330;
+  // El SVG se construye con el tamaño real del contenedor: así las etiquetas
+  // mantienen su tamaño en píxeles en cualquier pantalla en lugar de escalarse
+  // con un viewBox fijo de 760px.
+  const rect = element.getBoundingClientRect();
+
+  const width = Math.max(Math.round(rect.width) || 760, 300);
+  const height = Math.max(Math.round(rect.height) || 330, 200);
+  const narrow = width < 480;
 
   const margin = {
-    left: 58,
-    right: 18,
-    top: 18,
-    bottom: 42
+    left: narrow ? 54 : 74,
+    right: 16,
+    top: 16,
+    bottom: narrow ? 34 : 42
   };
 
   const valid = series.filter(item =>
@@ -420,23 +440,41 @@ function drawLine(element, series, metric, trend = []) {
         x2="${width - margin.right}" y2="${yy}"/>
       <text class="chart-label"
         x="${margin.left - 9}" y="${yy + 3}"
-        text-anchor="end">${numberFormat.format(value)}</text>
+        text-anchor="end">${narrow ? compactNumber(value) : numberFormat.format(value)}</text>
     `;
   }).join('');
 
+  // Etiquetas repartidas uniformemente, incluyendo siempre la última:
+  // así nunca se solapan dos fechas contiguas.
+  const maxLabels = Math.max(2, Math.floor(width / (narrow ? 80 : 92)));
+  const labelCount = Math.max(1, Math.min(series.length, maxLabels));
+  const labelIndices = new Set();
+
+  for (let k = 0; k < labelCount; k++) {
+    labelIndices.add(
+      labelCount === 1
+        ? 0
+        : Math.round(k * (series.length - 1) / (labelCount - 1))
+    );
+  }
+
   const labels = series.map((item, i) => {
-    if (
-      series.length > 8 &&
-      i % Math.ceil(series.length / 7) !== 0 &&
-      i !== series.length - 1
-    ) {
+    if (!labelIndices.has(i)) {
       return '';
     }
 
+    // La primera y la última se anclan al borde para que no se salgan.
+    const anchor =
+      i === 0
+        ? 'start'
+        : i === series.length - 1
+          ? 'end'
+          : 'middle';
+
     return `
       <text class="chart-label"
-        x="${x(i)}" y="${height - 10}"
-        text-anchor="middle">
+        x="${x(i)}" y="${height - (narrow ? 9 : 12)}"
+        text-anchor="${anchor}">
         ${escapeHtml(shortPeriod(item.label))}
       </text>
     `;
@@ -560,6 +598,36 @@ function drawLine(element, series, metric, trend = []) {
   });
 }
 
+const chartWatchers = new Map();
+
+let chartObserver = null;
+
+// Vuelve a dibujar el gráfico cuando cambia el tamaño de su contenedor
+// (giro de móvil, cambio de ancho de ventana, cambio de vista).
+function watchChart(element, render) {
+  if (!element || !window.ResizeObserver) return;
+
+  chartWatchers.set(element, render);
+
+  if (!chartObserver) {
+    chartObserver = new ResizeObserver(entries => {
+      const redraw = new Set();
+
+      entries.forEach(entry => {
+        const renderChart = chartWatchers.get(entry.target);
+
+        if (renderChart && entry.contentRect.width > 0) {
+          redraw.add(renderChart);
+        }
+      });
+
+      redraw.forEach(renderChart => renderChart());
+    });
+  }
+
+  chartObserver.observe(element);
+}
+
 function showEmpty(element, message) {
   if (!element) return;
 
@@ -653,6 +721,8 @@ function renderSummary() {
 
   drawLine($('summary-trend'), series, metric, trend);
 
+  watchChart($('summary-trend'), renderSummary);
+
   const byCP = new Map();
 
   state.data
@@ -745,6 +815,8 @@ function renderPostal() {
     : [];
 
   drawLine($('cp-trend'), series, metric, trend);
+
+  watchChart($('cp-trend'), renderPostal);
 
   if (refreshCPPeriod) refreshCPPeriod();
 
@@ -942,20 +1014,71 @@ async function initMap() {
     scrollWheelZoom: false,
     zoomControl: false,
     attributionControl: false,
-    doubleClickZoom: false,
-    boxZoom: false,
-    keyboard: false,
-    dragging: false,
-    touchZoom: false
+    doubleClickZoom: true,
+    boxZoom: true,
+    keyboard: true,
+    dragging: true,
+    touchZoom: true,
+    minZoom: 7,
+    maxZoom: 15
   }).setView([36.72, -4.55], 8);
 
+  const container = state.map.getContainer();
+
+  // La rueda solo amplía cuando el mapa tiene el foco, para no secuestrar
+  // el desplazamiento de la página.
+  container.addEventListener('click', () => container.focus());
+
+  state.map.on('focus', () => state.map.scrollWheelZoom.enable());
+  state.map.on('blur', () => state.map.scrollWheelZoom.disable());
+
   const bounds = L.geoJSON(state.geojson).getBounds();
+
+  state.mapBounds = bounds;
 
   if (bounds.isValid()) {
     state.map.fitBounds(bounds, { padding: [8, 8] });
   }
 
+  addMapControls(state.map);
+
   renderMap();
+}
+
+// Controles de zoom y de reinicio de la vista provincial.
+function addMapControls(map) {
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+  const Reset = L.Control.extend({
+    options: { position: 'bottomright' },
+
+    onAdd() {
+      const box = L.DomUtil.create(
+        'div',
+        'leaflet-bar leaflet-control map-reset-control'
+      );
+
+      const link = L.DomUtil.create('a', '', box);
+
+      link.href = '#';
+      link.title = 'Ver toda la provincia';
+      link.setAttribute('role', 'button');
+      link.setAttribute('aria-label', 'Ver toda la provincia');
+      link.innerHTML = '⤢';
+
+      L.DomEvent.on(link, 'click', event => {
+        L.DomEvent.stop(event);
+
+        if (state.mapBounds && state.mapBounds.isValid()) {
+          map.fitBounds(state.mapBounds, { padding: [8, 8] });
+        }
+      });
+
+      return box;
+    }
+  });
+
+  new Reset().addTo(map);
 }
 
 async function init() {
