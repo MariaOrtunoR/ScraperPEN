@@ -154,12 +154,27 @@ La fila provincial `Málaga / Todos` es independiente de las filas de códigos p
 
 ## 11. Analítica y privacidad
 
-El dashboard se publica en GitHub Pages con el beacon de **Cloudflare Web Analytics**. La medición es agregada, no utiliza cookies ni almacenamiento local y no requiere banner de consentimiento.
+El dashboard se publica en GitHub Pages en `https://mariaortunor.github.io/ScraperPEN/` con el beacon de **Cloudflare Web Analytics**. La medición es agregada, no utiliza cookies ni almacenamiento local y no requiere banner de consentimiento.
 
-Para comprobar la integración de la analítica y la página legal:
+### 11.1. Comprobación local
 
 ```powershell
 node --test tests/*.test.mjs
 ```
 
-Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>` y que `web/privacidad.html` existe, describe la herramienta y ofrece una vuelta al dashboard. Si se cambia de proveedor de analítica, deben actualizarse el beacon, la política de privacidad, este documento y las pruebas.
+Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>` y que `web/privacidad.html` existe, describe la herramienta y ofrece una vuelta al dashboard. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar.
+
+### 11.2. Comprobación en producción
+
+1. Abrir `https://mariaortunor.github.io/ScraperPEN/` en una ventana privada.
+2. En las herramientas de desarrollo, abrir **Network** y filtrar por `cloudflareinsights`.
+3. Comprobar que se cargan estos dos recursos:
+   - `https://static.cloudflareinsights.com/beacon.min.js` con estado `200`.
+   - `https://cloudflareinsights.com/cdn-cgi/rum` con estado `204`.
+4. En **Application**, revisar **Cookies**, **Local Storage** y **Session Storage**. No debe aparecer ninguna entrada creada por el dashboard ni por la analítica.
+5. Comprobar que el pie enlaza `privacidad.html` y que la página legal carga correctamente.
+6. En el panel de Cloudflare Web Analytics, confirmar que el sitio recibe visitas una vez superado el periodo de agregación. La ausencia de datos inmediatos no implica un fallo.
+
+Comprobación realizada el **1 de diciembre de 2026**: beacon `200`, petición RUM `204`, sin cookies ni almacenamiento local, y enlace de privacidad operativo. La confirmación de visitas en el panel de Cloudflare requiere acceso humano a la cuenta.
+
+Si falla la carga del beacon, revisar el token de `web/index.html`, la URL publicada y el bloqueo de analítica del navegador. Si se cambia de proveedor de analítica, deben actualizarse el beacon, la política de privacidad, este documento y las pruebas.
