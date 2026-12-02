@@ -11,7 +11,7 @@ import pandas as pd
 from dotenv import load_dotenv
 from playwright.sync_api import Playwright, TimeoutError, sync_playwright
 
-from src.DatabaseManager import (CUENTAS, LIMITE_MENSUAL_CUENTA, guardar_registros,
+from src.DatabaseManager import (CUENTAS, LIMITE_MENSUAL_CUENTA, guardar_registros, normalizar_valor,
     obtener_consumo_mensual, obtener_ubicacion, obtener_ubicaciones, obtener_ubicaciones_pendientes, registrar_descarga)
 from src.ExportWebData import exportar_datos_web
 from src.ProcessData import procesar_datos
@@ -21,7 +21,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DIR_PDF, DIR_EXCEL = PROJECT_ROOT / "data" / "raw" / "pdf", PROJECT_ROOT / "data" / "raw" / "excel"
 CP_PRUEBA = os.getenv("PEN_CP_PRUEBA", "29710")
 EJECUTAR_TODOS_LOS_CP = os.getenv("PEN_EJECUTAR_TODOS_CP", "0") == "1"
-PATRONES_DATOS_PROVINCIALES = (r"Los datos mostrados a continuación no se corresponden con la ubicación indicada al no disponer de datos suficientes",)
+PATRONES_DATOS_PROVINCIALES = (r"no se corresponden con la ubicación indicada", r"se muestran los datos de la provincia")
 
 
 def obtener_credenciales(cuenta_id):
@@ -61,18 +61,32 @@ def extraer_tabla(page, metrica):
 
 
 def hay_datos_provinciales(page):
-    mensaje = page.locator(".c-ctn-message__content").first
-    try:
-        mensaje.wait_for(state="visible", timeout=2_000)
-        return any(re.search(patron, mensaje.inner_text(timeout=2_000), re.IGNORECASE) for patron in PATRONES_DATOS_PROVINCIALES)
-    except TimeoutError:
-        return False
+    """Comprueba el aviso provincial sobre el informe ya cargado."""
+    cuerpo = page.locator("body").inner_text()
+    return any(re.search(patron, cuerpo, re.IGNORECASE) for patron in PATRONES_DATOS_PROVINCIALES)
+
+
+def confirmar_ambito(page, ubicacion):
+    """Comprueba que el informe cargado corresponde al CP seleccionado."""
+    if ubicacion["tipo_ambito"] != "cp":
+        return
+    cuerpo = page.locator("body").inner_text()
+    if not re.search(rf"C[óo]digo postal\s+{re.escape(ubicacion['cp'])}\b", cuerpo):
+        raise RuntimeError(f"El informe no quedó asociado al CP {ubicacion['cp']}; se evita guardar otra serie.")
 
 
 def validar_metricas(registros):
     esperadas = {"Precio (€/m²)", "Compraventas", "Importe medio (€)"}
     if {registro["Métrica"] for registro in registros} != esperadas:
         raise RuntimeError("La extracción no contiene las tres métricas requeridas.")
+
+
+def validar_compraventas(registros):
+    """Rechaza series que no pueden corresponder a un único código postal."""
+    valores = [normalizar_valor(registro["Valor"]) for registro in registros if registro["Métrica"] == "Compraventas"]
+    total = sum(valor for valor in valores if valor is not None)
+    if total > 5_000:
+        raise RuntimeError(f"Serie de compraventas anómala (total {total}); posible captura de datos nacionales o provinciales.")
 
 
 def guardar_excel(ubicacion, fecha_hoy, registros):
@@ -100,7 +114,7 @@ def iniciar_sesion(page, usuario, contrasena):
     page.wait_for_url(re.compile(r"penotariado\.com/inmobiliario"), timeout=10_000)
 
 
-def seleccionar_ubicacion(frame, ubicacion):
+def seleccionar_ubicacion(page, frame, ubicacion):
     """Selecciona la provincia o municipio usando la clave registrada para el portal."""
     clave = ubicacion["clave_portal"]
     buscador = frame.get_by_role("textbox", name="Buscar provincia, municipio o")
@@ -109,6 +123,11 @@ def seleccionar_ubicacion(frame, ubicacion):
         frame.get_by_role("listbox", name="Provincia").get_by_role("button", name=clave, exact=True).click()
     else:
         frame.get_by_role("button", name=clave, exact=True).click()
+    try:
+        frame.get_by_role("listbox", name="Código Postal").wait_for(state="hidden", timeout=5_000)
+    except TimeoutError:
+        pass
+    page.wait_for_timeout(1_500)
 
 
 def consultar_ubicacion(page, ubicacion, fecha_hoy):
@@ -120,7 +139,7 @@ def consultar_ubicacion(page, ubicacion, fecha_hoy):
         frame = page.locator('iframe[title="map-container"]').content_frame
         if frame is None:
             raise RuntimeError("No se encontró el mapa de selección de ubicación.")
-        seleccionar_ubicacion(frame, ubicacion)
+        seleccionar_ubicacion(page, frame, ubicacion)
         frame.get_by_role("group", name="Tipo de construcción").get_by_test_id("dropdownBtn").click()
         frame.get_by_role("menuitemradio", name="Segunda mano").click()
         frame.get_by_role("combobox", name="Todos").click()
@@ -131,24 +150,31 @@ def consultar_ubicacion(page, ubicacion, fecha_hoy):
             page.get_by_role("button", name="Continuar").click(timeout=3_000)
         except TimeoutError:
             pass
+        page.get_by_text(re.compile(r"Valores desde", re.IGNORECASE)).first.wait_for(state="visible", timeout=20_000)
+        confirmar_ambito(page, ubicacion)
         if ubicacion["tipo_ambito"] == "cp" and hay_datos_provinciales(page):
             registrar_descarga(municipio, cp, cuenta, "sin_datos_cp", 0, "El portal muestra datos provinciales en lugar de datos del CP.", consulta_enviada=consulta_enviada)
             print(f" [SIN DATOS CP] {municipio} / {cp}")
             return consulta_enviada
-        with page.expect_download(timeout=10_000) as descarga:
-            page.locator("menu").get_by_role("button", name="Descargar").click()
-        pdf = DIR_PDF / f"informe_{cp}_{fecha_hoy}.pdf"
-        descarga.value.save_as(pdf)
+        try:
+            with page.expect_download(timeout=10_000) as descarga:
+                page.locator("menu").get_by_role("button", name="Descargar").click()
+            pdf = DIR_PDF / f"informe_{cp}_{fecha_hoy}.pdf"
+            descarga.value.save_as(pdf)
+            detalle_pdf = f"PDF: {pdf.name}; "
+        except TimeoutError:
+            detalle_pdf = "PDF no disponible; "
         configuracion = [("Precio (€/m²)", lambda: page.get_by_role("button", name="Ver tabla").first.click()),
                          ("Compraventas", lambda: (page.get_by_role("button", name="Número compraventas").click(), page.get_by_role("button", name="Ver tabla").click())),
                          ("Importe medio (€)", lambda: (page.locator("button", has_text=re.compile(r"Importe medio", re.I)).click(), page.get_by_role("button", name="Ver tabla").click()))]
         registros = []
         for metrica, accion in configuracion:
-            accion(); registros.extend(extraer_tabla(page, metrica))
+            accion(); page.wait_for_timeout(1_500); registros.extend(extraer_tabla(page, metrica))
         validar_metricas(registros)
+        validar_compraventas(registros)
         excel = guardar_excel(ubicacion, fecha_hoy, registros)
         resultado = guardar_registros(municipio, cp, fecha_hoy, registros)
-        registrar_descarga(municipio, cp, cuenta, "completada", 1, f"PDF: {pdf.name}; Excel: {excel.name}; registros: {resultado['recibidos']}.", consulta_enviada=consulta_enviada)
+        registrar_descarga(municipio, cp, cuenta, "completada", 1, f"{detalle_pdf}Excel: {excel.name}; registros: {resultado['recibidos']}.", consulta_enviada=consulta_enviada)
         print(f" [COMPLETADA] {municipio} / {cp}: {resultado['insertados_o_actualizados']} cambios.")
     except Exception as error:
         registrar_descarga(municipio, cp, cuenta, "error", None, str(error), consulta_enviada=consulta_enviada)

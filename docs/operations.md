@@ -150,6 +150,8 @@ Antes de realizar cambios estructurales, crea una copia de seguridad y comprueba
 - `sin_datos_cp`: el portal no ha proporcionado datos propios del código postal y ha mostrado datos provinciales sustitutorios.
 - `error`: se produjo un problema técnico; revisa `observaciones` y `consulta_enviada`.
 
+El scraper espera a que el informe quede asociado al CP seleccionado, detecta los avisos de sustitución provincial y rechaza series de compraventas anómalas que puedan corresponder a datos nacionales o provinciales. Si la descarga del PDF falla pero las tablas están disponibles, la consulta se guarda como `completada` y la observación indica `PDF no disponible`.
+
 La fila provincial `Málaga / Todos` es independiente de las filas de códigos postales.
 
 ## 11. Analítica y privacidad
