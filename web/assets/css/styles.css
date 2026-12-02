@@ -1403,3 +1403,506 @@ body.legal-page {
     min-height: 380px !important;
   }
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   V18 · Simulador de compra
+
+   Panel de variables a la izquierda y tabla de escenarios a la derecha,
+   con la misma paleta, tipografía y radios que el resto del dashboard.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.simulation-layout {
+  display: grid;
+  grid-template-columns: minmax(285px, 345px) minmax(0, 1fr);
+  gap: 13px;
+  flex: 1;
+  min-height: 0;
+}
+
+.simulation-variables-panel,
+.simulation-results-panel {
+  min-height: 0;
+}
+
+.simulation-variables-panel {
+  overflow: auto;
+}
+
+.simulation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 9px;
+}
+
+.simulation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.simulation-label {
+  color: #708187;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.simulation-input {
+  position: relative;
+  display: block;
+}
+
+.simulation-input input {
+  width: 100%;
+  height: 33px;
+  padding: 0 42px 0 11px;
+  border: 1px solid #dce8e8;
+  border-radius: 9px;
+  background: #f8fbfa;
+  color: var(--teal-dark);
+  font: 700 13px 'DM Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  -moz-appearance: textfield;
+}
+
+.simulation-input input::-webkit-outer-spin-button,
+.simulation-input input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.simulation-input input:hover {
+  border-color: #c4ddd8;
+  background: #fff;
+}
+
+.simulation-input input:focus {
+  border-color: #83c2b8;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(22, 127, 120, .12);
+}
+
+.simulation-unit {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #8b9a9e;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.simulation-range {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.simulation-range-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.simulation-range-heading span {
+  color: #66827f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.simulation-range-heading small {
+  color: #99a7aa;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.simulation-range-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.simulation-costs-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.simulation-range-field .simulation-label {
+  font-size: 10px;
+}
+
+.simulation-range-field .simulation-input input {
+  height: 32px;
+  padding-right: 24px;
+  padding-left: 7px;
+  font-size: 10px;
+}
+
+.simulation-range-field .simulation-unit {
+  right: 6px;
+  font-size: 8px;
+}
+
+.simulation-note {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  color: #91a0a4;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.simulation-results-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.simulation-table-wrap {
+  flex: 1;
+  min-height: 0;
+  margin-top: 11px;
+  overflow: auto;
+  border: 1px solid #e6edef;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.simulation-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #40565d;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.simulation-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+.simulation-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 7px;
+  border-bottom: 1px solid #dce8e8;
+  background: #f0f6f5;
+  color: #61777d;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: right;
+  vertical-align: bottom;
+}
+
+.simulation-table thead th:first-child {
+  text-align: right;
+}
+
+.simulation-table tbody td {
+  padding: 8px 7px;
+  border-bottom: 1px solid #f0f4f4;
+  text-align: right;
+  line-height: 1.3;
+}
+
+.simulation-table tbody td:first-child {
+  text-align: right;
+  font-weight: 700;
+  color: #31545a;
+}
+
+.simulation-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.simulation-table tbody tr:hover td {
+  background: #f8fbfb;
+}
+
+/* Las dos últimas columnas resumen el resultado: cuota y ahorro. */
+.simulation-table tbody td.result-ok {
+  background: #edf8f5;
+  color: #17766e;
+  font-weight: 700;
+}
+
+.simulation-table tbody td.result-no {
+  background: #fdeeeb;
+  color: #a24334;
+  font-weight: 700;
+}
+
+.simulation-table tbody tr:hover td.result-ok {
+  background: #e5f5f1;
+}
+
+.simulation-table tbody tr:hover td.result-no {
+  background: #fbe8e4;
+}
+
+.simulation-empty {
+  padding: 26px 12px !important;
+  color: #8c9a9e !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+
+@media (max-width: 1150px) {
+  .simulation-layout {
+    grid-template-columns: minmax(235px, 265px) minmax(0, 1fr);
+  }
+
+  .simulation-table thead th,
+  .simulation-table tbody td {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .simulation-layout {
+    grid-template-columns: minmax(225px, 235px) minmax(0, 1fr);
+  }
+
+  .simulation-table thead th {
+    font-size: 10px;
+  }
+
+  .simulation-table thead th,
+  .simulation-table tbody td {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+}
+
+@media (max-height: 760px) {
+  .simulation-variables-panel {
+    padding: 12px 14px;
+  }
+
+  .simulation-form {
+    gap: 3px;
+    padding-top: 6px;
+  }
+
+  .simulation-label {
+    font-size: 9px;
+  }
+
+  .simulation-input input {
+    height: 29px;
+    font-size: 12px;
+  }
+
+  .simulation-range {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .simulation-range-heading {
+    margin-bottom: 5px;
+  }
+
+  .simulation-range-field .simulation-input input {
+    height: 28px;
+  }
+
+  .simulation-note {
+    margin-top: 6px;
+    padding-top: 6px;
+    font-size: 8px;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 900px) {
+  .simulation-layout {
+    grid-template-columns: 1fr;
+    flex: none;
+  }
+
+  .simulation-variables-panel {
+    overflow: visible;
+  }
+
+  .simulation-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .simulation-results-panel {
+    min-height: 430px;
+  }
+
+  .simulation-table-wrap {
+    max-height: 430px;
+  }
+}
+
+@media (max-width: 520px) {
+  .simulation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .simulation-range-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .simulation-results-panel {
+    min-height: 0;
+  }
+
+  .simulation-table-wrap {
+    max-height: 380px;
+    overflow-x: hidden;
+  }
+
+  .simulation-table,
+  .simulation-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .simulation-table thead {
+    display: none;
+  }
+
+  .simulation-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 10px;
+    padding: 10px 11px;
+    border-bottom: 1px solid #edf3f2;
+    background: #fff;
+  }
+
+  .simulation-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .simulation-table tbody td,
+  .simulation-table tbody td:first-child {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .simulation-table tbody td::before {
+    content: attr(data-label);
+    color: #7d8e92;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .simulation-table tbody td:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #e6efee;
+    color: var(--teal-dark);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .simulation-table tbody td:first-child::before {
+    font-size: 9px;
+  }
+
+  .simulation-table tbody td:nth-child(6) {
+    grid-column: 1 / -1;
+  }
+
+  .simulation-table tbody tr:hover td {
+    background: transparent;
+  }
+
+  .simulation-table tbody tr td.result-ok,
+  .simulation-table tbody tr td.result-no {
+    padding: 2px 5px;
+    border-radius: 5px;
+  }
+
+  .simulation-table tbody tr td.result-ok {
+    background: #edf8f5;
+  }
+
+  .simulation-table tbody tr td.result-no {
+    background: #fdeeeb;
+  }
+
+  .simulation-table tbody tr.simulation-empty-row {
+    display: block;
+    padding: 0;
+    background: #fff;
+  }
+
+  .simulation-table tbody td.simulation-empty {
+    display: block;
+    padding: 26px 12px !important;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .simulation-table tbody td.simulation-empty::before {
+    display: none;
+  }
+}
+
+/* El simulador crece con su contenido: sin barras internas en las tarjetas.
+   El desplazamiento, cuando hace falta, corresponde a toda el área principal. */
+.main-area[data-current-view="simulador"] {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.main-area[data-current-view="simulador"] .view.active {
+  flex: none;
+  overflow: visible;
+}
+
+.main-area[data-current-view="simulador"] .simulation-layout {
+  flex: none;
+  min-height: auto;
+  align-items: stretch;
+}
+
+.main-area[data-current-view="simulador"] .simulation-variables-panel,
+.main-area[data-current-view="simulador"] .simulation-results-panel {
+  min-height: auto;
+  overflow: visible;
+}
+
+.main-area[data-current-view="simulador"] .simulation-table-wrap {
+  flex: none;
+  min-height: auto;
+  max-height: none;
+  overflow: auto;
+}

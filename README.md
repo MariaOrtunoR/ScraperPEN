@@ -42,7 +42,7 @@ SQLite conserva el catálogo de ubicaciones, las observaciones de `datos_crudos`
 
 ### Dashboard web estático
 
-La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript sin frameworks. Los datos se cargan mediante `fetch`, los gráficos se dibujan con SVG y el mapa utiliza Leaflet con geometrías GeoJSON de los códigos postales de Málaga. El diseño se adapta a escritorio, tablet y móvil, y el mapa permite arrastrar, ampliar con botones o rueda y volver a la vista provincial.
+La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript sin frameworks. Los datos se cargan mediante `fetch`, los gráficos se dibujan con SVG y el mapa utiliza Leaflet con geometrías GeoJSON de los códigos postales de Málaga. El diseño se adapta a escritorio, tablet y móvil, y el mapa permite arrastrar, ampliar con botones o rueda y volver a la vista provincial. Incluye además un simulador de compra que calcula cuota, entrada, gastos de compra y ahorro mínimo para un rango de precios, teniendo en cuenta los gastos fijos mensuales y el ITP.
 
 La publicación se realiza en **GitHub Pages** mediante el flujo de trabajo de `.github/workflows/main.yml`.
 
@@ -64,6 +64,13 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
   - Indicadores propios de la ubicación seleccionada.
   - Evolución mensual del importe medio, las compraventas y el precio por metro cuadrado.
   - Mapa interactivo con los indicadores por código postal, selector de métrica, arrastre, zoom y vuelta a la vista provincial.
+
+- **Simulador de compra**
+  - Variables de sueldo neto, gastos fijos mensuales, ahorro actual, porcentaje máximo de cuota, plazo, interés anual y porcentaje financiado.
+  - Gastos de compra ajustables: ITP general de Andalucía y un importe fijo para notaría, registro y gestoría.
+  - Rango de precios configurable con tabla de entrada, gastos de compra, hipoteca, cuota y ahorro mínimo.
+  - La cuota y el ahorro se colorean en verde o rojo según sean viables, y el resumen muestra cuántos escenarios cumplen cada criterio.
+  - Cálculo orientativo mediante amortización francesa. No incluye tasación, seguros ni tipos reducidos de ITP.
 
 - **Histórico y control**
   - Conservación de observaciones, intentos y resultados en SQLite.
@@ -266,7 +273,7 @@ El JSON contiene los datos que consume directamente la aplicación web. Para que
 node --test tests/*.test.mjs
 ```
 
-Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script, la página de privacidad enlazada desde el pie y que esa página identifica responsable, base legal, conservación, transferencias internacionales y ausencia de consentimiento.
+Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script, la página de privacidad enlazada desde el pie y que esa página identifica responsable, base legal, conservación, transferencias internacionales y ausencia de consentimiento. También verifican que el simulador de compra está presente en la navegación y que declara sus variables y su tabla de resultados.
 
 ## Validación y calidad
 

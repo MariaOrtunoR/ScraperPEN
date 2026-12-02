@@ -10,7 +10,21 @@ const state = {
   summaryPeriod: '', cp: '29001', cpPeriod: '',
   summaryMetric: 'importe_medio',
   cpMetric: 'importe_medio',
-  mapMetric: 'importe_medio'
+  mapMetric: 'importe_medio',
+  simulation: {
+    salary: 1800,
+    fixedExpenses: 0,
+    savings: 25000,
+    maxRatio: 35,
+    years: 30,
+    rate: 3,
+    financed: 80,
+    itpRate: 7,
+    fixedPurchaseCosts: 1500,
+    priceMin: 180000,
+    priceMax: 280000,
+    priceStep: 10000
+  }
 };
 
 const $ = id => document.getElementById(id);
@@ -19,6 +33,15 @@ const currencyFormat = new Intl.NumberFormat('es-ES', {
   style: 'currency',
   currency: 'EUR',
   maximumFractionDigits: 0
+});
+const centsCurrencyFormat = new Intl.NumberFormat('es-ES', {
+  style: 'currency',
+  currency: 'EUR',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+const percentFormat = new Intl.NumberFormat('es-ES', {
+  maximumFractionDigits: 1
 });
 
 // Versión corta para los ejes en pantallas estrechas: 1,2 M · 850 mil.
@@ -100,6 +123,10 @@ function fmtPrice(value) {
 
 function fmtMoney(value) {
   return value === null ? 'Sin datos' : currencyFormat.format(value);
+}
+
+function fmtMoneyCents(value) {
+  return value === null ? 'Sin datos' : centsCurrencyFormat.format(value);
 }
 
 function fmtNumber(value) {
@@ -301,7 +328,10 @@ function setupNavigation() {
 function activateView(name) {
   state.view = name;
 
-  document.querySelector('.main-area').dataset.currentView = name;
+  const mainArea = document.querySelector('.main-area');
+
+  mainArea.dataset.currentView = name;
+  mainArea.scrollTop = 0;
 
   document.querySelectorAll('.view').forEach(view => {
     view.classList.toggle('active', view.id === `view-${name}`);
@@ -675,6 +705,189 @@ function drawRanking(element, items) {
       </span>
     </div>
   `).join('');
+}
+
+function clampNumber(value, min, max) {
+  const numeric = Number(value);
+
+  if (!Number.isFinite(numeric)) return min;
+
+  return Math.min(max, Math.max(min, numeric));
+}
+
+function buildSimulationRows(options) {
+  const min = Math.max(0, Math.round(Number(options.priceMin) || 0));
+  const max = Math.max(0, Math.round(Number(options.priceMax) || 0));
+  const step = Math.max(1000, Math.round(Number(options.priceStep) || 1000));
+
+  const availableSalary = Math.max(
+    0,
+    (Number(options.salary) || 0) - Math.max(0, Number(options.fixedExpenses) || 0)
+  );
+
+  const maxPayment =
+    availableSalary * clampNumber(options.maxRatio, 0, 100) / 100;
+
+  if (max < min) {
+    return { rows: [], total: 0, truncated: false, min, max, step };
+  }
+
+  const total = Math.floor((max - min) / step) + 1;
+  const limit = 60;
+  const count = Math.min(total, limit);
+
+  const months = Math.max(
+    1,
+    Math.round(clampNumber(options.years, 1, 50) * 12)
+  );
+  const monthlyRate = clampNumber(options.rate, 0, 30) / 100 / 12;
+  const financedRatio = clampNumber(options.financed, 0, 100) / 100;
+  const itpRate = clampNumber(options.itpRate, 0, 30) / 100;
+  const fixedPurchaseCosts = Math.max(
+    0,
+    Number(options.fixedPurchaseCosts) || 0
+  );
+  const currentSavings = Math.max(0, Number(options.savings) || 0);
+
+  const rows = [];
+
+  for (let index = 0; index < count; index++) {
+    const price = min + index * step;
+    const mortgage = price * financedRatio;
+    const entry = price - mortgage;
+    const purchaseCosts = price * itpRate + fixedPurchaseCosts;
+    const savings = entry + purchaseCosts;
+
+    const payment = mortgage <= 0
+      ? 0
+      : monthlyRate > 0
+        ? mortgage * monthlyRate /
+          (1 - Math.pow(1 + monthlyRate, -months))
+        : mortgage / months;
+
+    rows.push({
+      price,
+      entry,
+      purchaseCosts,
+      mortgage,
+      payment,
+      viablePayment: payment <= maxPayment + 0.005,
+      savings,
+      viableSavings: savings <= currentSavings + 0.005
+    });
+  }
+
+  return {
+    rows,
+    total,
+    truncated: total > limit,
+    min,
+    max,
+    step
+  };
+}
+
+function renderSimulation() {
+  const tbody = $('simulation-rows');
+
+  if (!tbody) return;
+
+  const plan = buildSimulationRows(state.simulation);
+  const rows = plan.rows;
+
+  if (!plan.total) {
+    $('simulation-subtitle').textContent =
+      'El precio máximo debe ser mayor o igual que el mínimo.';
+  } else if (plan.truncated) {
+    $('simulation-subtitle').textContent =
+      `Mostrando ${plan.rows.length} de ${numberFormat.format(plan.total)} escenarios · ajusta el salto · verde = viable.`;
+  } else {
+    $('simulation-subtitle').textContent =
+      `${numberFormat.format(plan.total)} escenarios entre ${fmtMoney(plan.min)} y ${fmtMoney(rows[rows.length - 1].price)} · verde = viable.`;
+  }
+
+  if (!rows.length) {
+    tbody.innerHTML = `
+      <tr class="simulation-empty-row">
+        <td class="simulation-empty" colspan="6">
+          Ajusta el rango de precios para generar la simulación.
+        </td>
+      </tr>
+    `;
+
+    return;
+  }
+
+  tbody.innerHTML = rows.map(row => `
+    <tr>
+      <td data-label="Vivienda">${fmtMoney(row.price)}</td>
+      <td data-label="Entrada">${fmtMoney(row.entry)}</td>
+      <td data-label="Gastos de compra">${fmtMoney(row.purchaseCosts)}</td>
+      <td data-label="Hipoteca">${fmtMoney(row.mortgage)}</td>
+      <td data-label="Cuota mensual" title="${row.viablePayment ? 'Viable por cuota' : 'No viable por cuota'}" class="result-${row.viablePayment ? 'ok' : 'no'}">${fmtMoneyCents(row.payment)}</td>
+      <td data-label="Ahorro mínimo" title="${row.viableSavings ? 'Viable por ahorro' : 'No viable por ahorro'}" class="result-${row.viableSavings ? 'ok' : 'no'}">${fmtMoney(row.savings)}</td>
+    </tr>
+  `).join('');
+}
+
+function setupSimulation() {
+  const fields = [
+    { id: 'sim-salary', key: 'salary', min: 0 },
+    { id: 'sim-fixed-expenses', key: 'fixedExpenses', min: 0 },
+    { id: 'sim-savings', key: 'savings', min: 0 },
+    { id: 'sim-max-ratio', key: 'maxRatio', min: 0, max: 100 },
+    { id: 'sim-years', key: 'years', min: 1, max: 50 },
+    { id: 'sim-rate', key: 'rate', min: 0, max: 30 },
+    { id: 'sim-financed', key: 'financed', min: 0, max: 100 },
+    { id: 'sim-itp-rate', key: 'itpRate', min: 0, max: 30 },
+    { id: 'sim-fixed-costs', key: 'fixedPurchaseCosts', min: 0 },
+    { id: 'sim-price-min', key: 'priceMin', min: 0 },
+    { id: 'sim-price-max', key: 'priceMax', min: 0 },
+    { id: 'sim-price-step', key: 'priceStep', min: 1000 }
+  ];
+
+  fields.forEach(field => {
+    const input = $(field.id);
+
+    if (!input) return;
+
+    input.value = state.simulation[field.key];
+
+    input.addEventListener('input', () => {
+      const raw = input.value.trim().replace(',', '.');
+      const value = Number(raw);
+
+      if (raw === '' || !Number.isFinite(value)) {
+        renderSimulation();
+        return;
+      }
+
+      state.simulation[field.key] = value;
+      renderSimulation();
+    });
+
+    input.addEventListener('blur', () => {
+      const raw = input.value.trim().replace(',', '.');
+      const value = Number(raw);
+
+      if (raw === '' || !Number.isFinite(value)) {
+        input.value = state.simulation[field.key];
+        return;
+      }
+
+      const normalized = clampNumber(
+        value,
+        field.min,
+        field.max ?? Number.MAX_SAFE_INTEGER
+      );
+
+      state.simulation[field.key] = normalized;
+      input.value = normalized;
+      renderSimulation();
+    });
+  });
+
+  renderSimulation();
 }
 
 function renderSummary() {
@@ -1082,6 +1295,8 @@ function addMapControls(map) {
 }
 
 async function init() {
+  setupSimulation();
+
   try {
     const [dataResponse] = await Promise.all([
       fetch(DATA_URL, { cache: 'no-store' })

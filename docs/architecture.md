@@ -66,7 +66,7 @@ La información provincial se consulta directamente en el portal. No se calcula 
 | `web/index.html` | Estructura y contenido de la aplicación. |
 | `web/privacidad.html` | Política de privacidad y descripción de la analítica sin cookies. |
 | `web/assets/css/styles.css` | Diseño, distribución y estilos adaptables. |
-| `web/assets/js/app.js` | Carga los datos, gestiona filtros, calcula indicadores y dibuja gráficos y mapa. |
+| `web/assets/js/app.js` | Carga los datos, gestiona filtros, calcula indicadores, dibuja gráficos y mapa y resuelve el simulador de compra. |
 | `web/data/datos_resumen.json` | Datos estadísticos que consume el dashboard. |
 | `web/data/malaga.geojson` | Geometrías de los códigos postales representados en el mapa. |
 
@@ -130,3 +130,20 @@ python -m http.server 8000 --directory web
 ```
 
 Después se abre `http://localhost:8000`. Se necesita servir la carpeta por HTTP porque el navegador carga los ficheros JSON y GeoJSON con `fetch`.
+
+## 9. Simulador de compra
+
+El simulador es independiente de `datos_resumen.json`: funciona con las variables que introduce la persona usuaria y genera una tabla de escenarios para un rango de precios.
+
+- **Entrada:** precio menos la parte financiada.
+- **Hipoteca:** precio multiplicado por el porcentaje financiado.
+- **Gastos de compra:** ITP sobre el precio más un importe fijo de notaría, registro y gestoría. Por defecto se usa el 7 % general de Andalucía y 1.500 €, ambos ajustables.
+- **Cuota máxima:** sueldo neto menos gastos fijos mensuales, multiplicado por el porcentaje máximo de cuota.
+- **Cuota mensual:** sistema de amortización francés a partir del plazo y del interés anual.
+- **Viabilidad por cuota:** la cuota mensual no supera la cuota máxima.
+- **Viabilidad por ahorro:** la entrada más los gastos de compra no supera el ahorro actual.
+- **Ahorro mínimo:** suma de la entrada y los gastos de compra.
+
+Las dos últimas columnas de la tabla, cuota y ahorro, se colorean en verde o rojo según cada criterio. El resumen muestra el precio máximo viable por cuota y cuántos escenarios son viables por cuota y por ahorro.
+
+El rango se limita a 60 escenarios para mantener la tabla legible y el cálculo inmediato en el navegador. El cálculo no incluye tasación, seguros ni tipos reducidos de ITP.

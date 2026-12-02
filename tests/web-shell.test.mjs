@@ -76,3 +76,48 @@ test('el código propio del dashboard no usa cookies ni almacenamiento local', (
   assert.doesNotMatch(indexHtml, storageApiPattern, 'index.html no debe usar almacenamiento local');
   assert.doesNotMatch(appScript, storageApiPattern, 'app.js no debe usar cookies ni almacenamiento local');
 });
+
+test('la navegación incluye el simulador debajo de los códigos postales', () => {
+  const postalPosition = indexHtml.indexOf('data-view="codigos"');
+  const simulationPosition = indexHtml.indexOf('data-view="simulador"');
+
+  assert.ok(postalPosition >= 0, 'falta el acceso a Códigos postales');
+  assert.ok(simulationPosition > postalPosition, 'el simulador debe aparecer después de Códigos postales');
+  assert.ok(indexHtml.includes('id="view-simulador"'), 'falta la vista del simulador');
+});
+
+test('el simulador declara variables, rango de precios y tabla de resultados', () => {
+  const requiredIds = [
+    'sim-salary',
+    'sim-fixed-expenses',
+    'sim-savings',
+    'sim-max-ratio',
+    'sim-years',
+    'sim-rate',
+    'sim-financed',
+    'sim-itp-rate',
+    'sim-fixed-costs',
+    'sim-price-min',
+    'sim-price-max',
+    'sim-price-step',
+    'simulation-rows'
+  ];
+
+  requiredIds.forEach(id => {
+    assert.ok(indexHtml.includes(`id="${id}"`), `falta el control ${id}`);
+  });
+
+  assert.ok(appScript.includes('buildSimulationRows'), 'app.js debe calcular los escenarios');
+  assert.ok(appScript.includes('setupSimulation'), 'app.js debe conectar el formulario del simulador');
+
+  assert.match(indexHtml, /id="sim-salary"[^>]*value="1800"/, 'el sueldo por defecto debe ser 1.800 €');
+  assert.match(indexHtml, /id="sim-savings"[^>]*value="25000"/, 'el ahorro por defecto debe ser 25.000 €');
+  assert.match(indexHtml, /id="sim-price-min"[^>]*value="180000"/, 'el precio mínimo por defecto debe ser 180.000 €');
+  assert.match(indexHtml, /id="sim-price-max"[^>]*value="280000"/, 'el precio máximo por defecto debe ser 280.000 €');
+});
+
+test('el simulador colorea cuota y ahorro como resultado y no muestra % financiado', () => {
+  assert.ok(!indexHtml.includes('% Financiado</th>'), 'la tabla no debe mostrar la columna % financiado');
+  assert.ok(appScript.includes('viablePayment'), 'la cuota debe evaluarse por capacidad mensual');
+  assert.ok(appScript.includes('viableSavings'), 'el ahorro debe evaluarse por ahorro disponible');
+});

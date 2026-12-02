@@ -17,6 +17,7 @@
     <nav class="main-nav" aria-label="Navegación principal">
       <button class="nav-link active" data-view="resumen" aria-label="Resumen general" title="Resumen general"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-text">Resumen general</span></button>
       <button class="nav-link" data-view="codigos" aria-label="Códigos postales" title="Códigos postales"><span class="nav-icon" aria-hidden="true">⌖</span><span class="nav-text">Códigos postales</span></button>
+      <button class="nav-link" data-view="simulador" aria-label="Simulador de compra" title="Simulador de compra"><span class="nav-icon" aria-hidden="true">€</span><span class="nav-text">Simulador</span></button>
     </nav>
   </aside>
 
@@ -69,6 +70,114 @@
       <div class="visual-grid overview-grid">
         <article class="panel trend-panel"><div class="panel-heading"><div><h3>Evolución del mercado</h3><p id="cp-chart-subtitle">Serie mensual · importe medio de las operaciones</p></div><div class="metric-switch" role="group" aria-label="Indicador del código postal"><button type="button" class="metric-button active" data-cp-metric="importe_medio" aria-pressed="true">Importe medio (€)</button><button type="button" class="metric-button" data-cp-metric="compraventas" aria-pressed="false">Compraventas</button><button type="button" class="metric-button" data-cp-metric="precio_m2" aria-pressed="false">Precio (€ / m²)</button></div></div><div id="cp-trend" class="chart-area"></div></article>
         <article class="panel map-panel"><div class="panel-heading"><div class="map-period-heading"><h3 id="map-title">—</h3></div><div class="metric-switch map-metric-switch" role="group" aria-label="Indicador del mapa"><button type="button" class="metric-button active" data-map-metric="importe_medio" aria-pressed="true">Importe medio (€)</button><button type="button" class="metric-button" data-map-metric="compraventas" aria-pressed="false">Compraventas</button><button type="button" class="metric-button" data-map-metric="precio_m2" aria-pressed="false">Precio (€ / m²)</button></div></div><div id="postal-map" class="postal-map" role="region" aria-label="Mapa de indicadores por código postal de Málaga"></div><div class="map-legend"><span id="map-min-label">0 €</span><div class="legend-gradient"></div><span id="map-max-label">—</span><span class="map-hint">Arrastra, usa + / − o la rueda con el mapa enfocado</span></div></article>
+      </div>
+    </section>
+
+    <section class="view" id="view-simulador">
+      <div class="section-heading overview-section-heading">
+        <div class="summary-intro"><h1>Mercado inmobiliario de la provincia de Málaga</h1><p>Simula la compra de una vivienda según tu ahorro y financiación</p></div>
+      </div>
+
+      <div class="simulation-layout">
+        <article class="panel simulation-variables-panel">
+          <div class="panel-heading">
+            <div><h3>Variables</h3><p>Ajusta tu escenario de compra</p></div>
+          </div>
+
+          <div class="simulation-form" id="simulation-form">
+            <label class="simulation-field" for="sim-salary">
+              <span class="simulation-label">Sueldo neto mensual</span>
+              <span class="simulation-input"><input id="sim-salary" type="number" min="0" step="50" value="1800" inputmode="decimal"><span class="simulation-unit">€</span></span>
+            </label>
+
+            <label class="simulation-field" for="sim-fixed-expenses">
+              <span class="simulation-label">Gastos fijos mensuales</span>
+              <span class="simulation-input"><input id="sim-fixed-expenses" type="number" min="0" step="50" value="0" inputmode="decimal"><span class="simulation-unit">€</span></span>
+            </label>
+
+            <label class="simulation-field" for="sim-savings">
+              <span class="simulation-label">Ahorro actual</span>
+              <span class="simulation-input"><input id="sim-savings" type="number" min="0" step="1000" value="25000" inputmode="decimal"><span class="simulation-unit">€</span></span>
+            </label>
+
+            <label class="simulation-field" for="sim-max-ratio">
+              <span class="simulation-label">Porcentaje máximo de cuota</span>
+              <span class="simulation-input"><input id="sim-max-ratio" type="number" min="0" max="100" step="1" value="35" inputmode="decimal"><span class="simulation-unit">%</span></span>
+            </label>
+
+            <label class="simulation-field" for="sim-years">
+              <span class="simulation-label">Plazo</span>
+              <span class="simulation-input"><input id="sim-years" type="number" min="1" max="50" step="1" value="30" inputmode="numeric"><span class="simulation-unit">años</span></span>
+            </label>
+
+            <label class="simulation-field" for="sim-rate">
+              <span class="simulation-label">Interés anual</span>
+              <span class="simulation-input"><input id="sim-rate" type="number" min="0" max="30" step="0.1" value="3" inputmode="decimal"><span class="simulation-unit">%</span></span>
+            </label>
+
+            <label class="simulation-field" for="sim-financed">
+              <span class="simulation-label">Financiado</span>
+              <span class="simulation-input"><input id="sim-financed" type="number" min="0" max="100" step="1" value="80" inputmode="decimal"><span class="simulation-unit">%</span></span>
+            </label>
+          </div>
+
+          <div class="simulation-range simulation-costs">
+            <div class="simulation-range-heading"><span>Gastos de compra</span><small>Estimación</small></div>
+            <div class="simulation-range-grid simulation-costs-grid">
+              <label class="simulation-field simulation-range-field" for="sim-itp-rate">
+                <span class="simulation-label">ITP / impuesto</span>
+                <span class="simulation-input"><input id="sim-itp-rate" type="number" min="0" max="30" step="0.5" value="7" inputmode="decimal"><span class="simulation-unit">%</span></span>
+              </label>
+              <label class="simulation-field simulation-range-field" for="sim-fixed-costs">
+                <span class="simulation-label">Notaría y otros</span>
+                <span class="simulation-input"><input id="sim-fixed-costs" type="number" min="0" step="100" value="1500" inputmode="numeric"><span class="simulation-unit">€</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="simulation-range">
+            <div class="simulation-range-heading"><span>Rango de precios</span><small>Máximo 60 escenarios</small></div>
+            <div class="simulation-range-grid">
+              <label class="simulation-field simulation-range-field" for="sim-price-min">
+                <span class="simulation-label">Desde</span>
+                <span class="simulation-input"><input id="sim-price-min" type="number" min="0" step="1000" value="180000" inputmode="numeric"><span class="simulation-unit">€</span></span>
+              </label>
+              <label class="simulation-field simulation-range-field" for="sim-price-max">
+                <span class="simulation-label">Hasta</span>
+                <span class="simulation-input"><input id="sim-price-max" type="number" min="0" step="1000" value="280000" inputmode="numeric"><span class="simulation-unit">€</span></span>
+              </label>
+              <label class="simulation-field simulation-range-field" for="sim-price-step">
+                <span class="simulation-label">Salto</span>
+                <span class="simulation-input"><input id="sim-price-step" type="number" min="1000" step="1000" value="10000" inputmode="numeric"><span class="simulation-unit">€</span></span>
+              </label>
+            </div>
+          </div>
+
+          <p class="simulation-note">La cuota máxima parte del sueldo neto menos los gastos fijos. ITP y gastos de compra son ajustables; no incluye gastos de inmobiliaria (si los hubiera), tasación ni seguros.</p>
+        </article>
+
+        <article class="panel simulation-results-panel">
+          <div class="panel-heading">
+            <div><h3>Simulación</h3><p id="simulation-subtitle">—</p></div>
+          </div>
+
+          <div class="simulation-table-wrap" id="simulation-table-wrap">
+            <table class="simulation-table">
+              <caption class="simulation-caption">Simulación de compra por tramos de precio</caption>
+              <thead>
+                <tr>
+                  <th scope="col" title="Precio de la vivienda">Vivienda</th>
+                  <th scope="col">Entrada</th>
+                  <th scope="col" title="ITP más notaría, registro y gestoría">Gastos compra</th>
+                  <th scope="col">Hipoteca</th>
+                  <th scope="col" title="Cuota mensual de la hipoteca">Cuota mensual</th>
+                  <th scope="col" title="Ahorro mínimo necesario">Ahorro mín.</th>
+                </tr>
+              </thead>
+              <tbody id="simulation-rows"></tbody>
+            </table>
+          </div>
+        </article>
       </div>
     </section>
 
