@@ -7,19 +7,19 @@
   <title>Mercado inmobiliario de la provincia de Málaga · ScraperPEN</title>
   <script src="assets/js/theme.js?v=20261214b"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261214e">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261214g">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="assets/js/location-filter.js?v=20261214" defer></script>
-  <script src="assets/js/app.js?v=20261214d" defer></script>
+  <script src="assets/js/app.js?v=20261214f" defer></script>
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar">
     <div class="nav-caption" aria-hidden="true">ANÁLISIS</div>
     <nav class="main-nav" aria-label="Navegación principal">
-      <button class="nav-link active" data-view="resumen" aria-label="Resumen general" title="Resumen general"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-text">Resumen general</span></button>
-      <button class="nav-link" data-view="codigos" aria-label="Códigos postales" title="Códigos postales"><span class="nav-icon" aria-hidden="true">⌖</span><span class="nav-text">Códigos postales</span></button>
-      <button class="nav-link" data-view="simulador" aria-label="Simulador de compra" title="Simulador de compra"><span class="nav-icon" aria-hidden="true">€</span><span class="nav-text">Simulador</span></button>
+      <button class="nav-link active" data-view="resumen" aria-controls="view-resumen" aria-current="page" aria-label="Resumen general" title="Resumen general"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-text">Resumen general</span></button>
+      <button class="nav-link" data-view="codigos" aria-controls="view-codigos" aria-label="Códigos postales" title="Códigos postales"><span class="nav-icon" aria-hidden="true">⌖</span><span class="nav-text">Códigos postales</span></button>
+      <button class="nav-link" data-view="simulador" aria-controls="view-simulador" aria-label="Simulador de compra" title="Simulador de compra"><span class="nav-icon" aria-hidden="true">€</span><span class="nav-text">Simulador</span></button>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" data-theme-toggle aria-label="Modo oscuro" title="Cambiar a tema oscuro">
       <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☾</span>
@@ -33,8 +33,8 @@
         <div class="summary-intro"><h1>Mercado inmobiliario de la provincia de Málaga</h1><p>Datos de pisos de segunda mano</p></div>
         <div class="heading-controls">
           <div class="period-picker" id="period-picker-resumen">
-            <span class="period-caption">PERIODO DE LOS DATOS</span>
-            <button class="period-trigger" id="period-trigger-resumen" type="button" aria-haspopup="listbox" aria-expanded="false"><strong id="period-chip-resumen">—</strong><span class="period-chevron" aria-hidden="true">⌄</span></button>
+            <span class="period-caption" id="period-caption-resumen">PERIODO DE LOS DATOS</span>
+            <button class="period-trigger" id="period-trigger-resumen" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="period-caption-resumen period-chip-resumen"><strong id="period-chip-resumen">—</strong><span class="period-chevron" aria-hidden="true">⌄</span></button>
             <div class="period-menu" id="period-menu-resumen" role="listbox" aria-label="Seleccionar periodo"></div>
           </div>
         </div>
@@ -56,18 +56,18 @@
         <div class="summary-intro"><h1>Mercado inmobiliario de la provincia de Málaga</h1><p>Datos de pisos de segunda mano</p></div>
         <div class="heading-controls">
           <div class="period-picker municipio-picker" id="municipio-picker">
-            <span class="period-caption">MUNICIPIO</span>
-            <button class="period-trigger" id="municipio-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><strong id="municipio-chip">Málaga</strong><span class="period-chevron" aria-hidden="true">⌄</span></button>
+            <span class="period-caption" id="municipio-caption">MUNICIPIO</span>
+            <button class="period-trigger" id="municipio-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="municipio-caption municipio-chip"><strong id="municipio-chip">Málaga</strong><span class="period-chevron" aria-hidden="true">⌄</span></button>
             <div class="period-menu" id="municipio-menu" role="listbox" aria-label="Seleccionar municipio"></div>
           </div>
           <div class="cp-picker" id="cp-picker">
-            <span class="period-caption">CÓDIGO POSTAL</span>
-            <button class="period-trigger" id="cp-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><strong id="cp-chip">29010</strong><span class="period-chevron" aria-hidden="true">⌄</span></button>
+            <span class="period-caption" id="cp-caption">CÓDIGO POSTAL</span>
+            <button class="period-trigger" id="cp-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cp-caption cp-chip"><strong id="cp-chip">29010</strong><span class="period-chevron" aria-hidden="true">⌄</span></button>
             <div class="period-menu" id="cp-menu" role="listbox" aria-label="Seleccionar código postal"></div>
           </div>
           <div class="period-picker" id="period-picker-codigos">
-            <span class="period-caption">PERIODO DE LOS DATOS</span>
-            <button class="period-trigger" id="period-trigger-codigos" type="button" aria-haspopup="listbox" aria-expanded="false"><strong id="period-chip-codigos">—</strong><span class="period-chevron" aria-hidden="true">⌄</span></button>
+            <span class="period-caption" id="period-caption-codigos">PERIODO DE LOS DATOS</span>
+            <button class="period-trigger" id="period-trigger-codigos" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="period-caption-codigos period-chip-codigos"><strong id="period-chip-codigos">—</strong><span class="period-chevron" aria-hidden="true">⌄</span></button>
             <div class="period-menu" id="period-menu-codigos" role="listbox" aria-label="Seleccionar periodo"></div>
           </div>
         </div>

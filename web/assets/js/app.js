@@ -36,17 +36,26 @@ const state = {
 };
 
 const $ = id => document.getElementById(id);
-const numberFormat = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
+const numberFormat = new Intl.NumberFormat('es-ES', {
+  maximumFractionDigits: 0,
+  useGrouping: 'always'
+});
 const currencyFormat = new Intl.NumberFormat('es-ES', {
   style: 'currency',
   currency: 'EUR',
-  maximumFractionDigits: 0
+  maximumFractionDigits: 0,
+  useGrouping: 'always'
 });
 const centsCurrencyFormat = new Intl.NumberFormat('es-ES', {
   style: 'currency',
   currency: 'EUR',
   minimumFractionDigits: 2,
-  maximumFractionDigits: 2
+  maximumFractionDigits: 2,
+  useGrouping: 'always'
+});
+const decimalFormat = new Intl.NumberFormat('es-ES', {
+  maximumFractionDigits: 1,
+  useGrouping: 'always'
 });
 const percentFormat = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 1
@@ -59,9 +68,7 @@ function compactNumber(value) {
   const abs = Math.abs(value);
 
   if (abs >= 1e6) {
-    return `${new Intl.NumberFormat('es-ES', {
-      maximumFractionDigits: 1
-    }).format(value / 1e6)} M`;
+    return `${decimalFormat.format(value / 1e6)} M`;
   }
 
   if (abs >= 1e3) {
@@ -200,10 +207,28 @@ function setupPicker({
   const setOpen = open => {
     root.classList.toggle('open', open);
     trigger.setAttribute('aria-expanded', String(open));
+
+    if (!open) {
+      optionButtons().forEach(button => button.classList.remove('active'));
+    }
   };
 
   const optionButtons = () =>
     [...menu.querySelectorAll('.period-option')];
+
+  const focusOption = button => {
+    if (!button) return;
+
+    optionButtons().forEach(item => {
+      item.classList.toggle('active', item === button);
+    });
+
+    button.focus();
+
+    if (typeof button.scrollIntoView === 'function') {
+      button.scrollIntoView({ block: 'nearest' });
+    }
+  };
 
   const openWithFocus = direction => {
     setOpen(true);
@@ -219,7 +244,15 @@ function setupPicker({
     const target =
       selected || (direction < 0 ? buttons[buttons.length - 1] : buttons[0]);
 
-    target.focus();
+    focusOption(target);
+  };
+
+  const selectOption = value => {
+    setOpen(false);
+    setSelected(value);
+    refresh();
+    trigger.focus();
+    onChange();
   };
 
   const refresh = () => {
@@ -230,42 +263,48 @@ function setupPicker({
 
     menu.replaceChildren();
 
-    options.forEach(value => {
+    options.forEach((value, index) => {
       const button = document.createElement('button');
 
       button.type = 'button';
+      button.id = `${menuId}-option-${index}`;
       button.className = `period-option${value === selected ? ' selected' : ''}`;
+      button.tabIndex = -1;
+      button.dataset.value = value;
 
       button.setAttribute('role', 'option');
       button.setAttribute('aria-selected', String(value === selected));
 
       button.textContent = format(value);
 
-      button.addEventListener('click', () => {
-        setSelected(value);
-
-        setOpen(false);
-
-        refresh();
-        trigger.focus();
-        onChange();
-      });
+      button.addEventListener('click', () => selectOption(value));
 
       menu.appendChild(button);
     });
   };
 
   trigger.addEventListener('click', () => {
-    setOpen(!root.classList.contains('open'));
+    if (root.classList.contains('open')) {
+      setOpen(false);
+    } else {
+      openWithFocus(1);
+    }
   });
 
   trigger.addEventListener('keydown', event => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       openWithFocus(event.key === 'ArrowDown' ? 1 : -1);
+      return;
     }
 
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && root.classList.contains('open')) {
+      event.preventDefault();
+      setOpen(false);
+      return;
+    }
+
+    if (event.key === 'Tab' && root.classList.contains('open')) {
       setOpen(false);
     }
   });
@@ -283,6 +322,16 @@ function setupPicker({
 
     if (event.key === 'Tab') {
       setOpen(false);
+      return;
+    }
+
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+      event.preventDefault();
+
+      if (index >= 0) {
+        selectOption(buttons[index].dataset.value);
+      }
+
       return;
     }
 
@@ -308,7 +357,7 @@ function setupPicker({
         : (index - 1 + buttons.length) % buttons.length;
     }
 
-    buttons[next].focus();
+    focusOption(buttons[next]);
   });
 
   document.addEventListener('click', event => {
@@ -445,7 +494,19 @@ function activateView(name) {
   });
 
   document.querySelectorAll('.nav-link').forEach(button => {
-    button.classList.toggle('active', button.dataset.view === name);
+    const active = button.dataset.view === name;
+
+    button.classList.toggle('active', active);
+
+    if (active) {
+      button.setAttribute('aria-current', 'page');
+
+      if (typeof button.scrollIntoView === 'function') {
+        button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    } else {
+      button.removeAttribute('aria-current');
+    }
   });
 
   if (name === 'codigos') {
@@ -1024,9 +1085,7 @@ function renderSummary() {
 
   $('summary-size').textContent =
     ticket !== null && p !== null && p > 0
-      ? `${new Intl.NumberFormat('es-ES', {
-          maximumFractionDigits: 1
-        }).format(ticket / p)} m²`
+      ? `${decimalFormat.format(ticket / p)} m²`
       : 'Sin datos';
 
   const metric = metricConfig[state.summaryMetric];
@@ -1126,9 +1185,7 @@ function renderPostal() {
 
   $('cp-size').textContent =
     ticket !== null && p !== null && p > 0
-      ? `${new Intl.NumberFormat('es-ES', {
-          maximumFractionDigits: 1
-        }).format(ticket / p)} m²`
+      ? `${decimalFormat.format(ticket / p)} m²`
       : 'Sin datos';
 
   const metric = metricConfig[state.cpMetric];

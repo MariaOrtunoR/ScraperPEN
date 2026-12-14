@@ -123,6 +123,12 @@ En la vista **Códigos postales**, el selector de municipio filtra el listado de
 
 En el mapa se puede arrastrar para desplazar la vista y ampliar con los botones `+` / `−`, con la pinza táctil o con `Ctrl/⌘` + rueda. La rueda o el trackpad sin modificador desplazan la página aunque el puntero esté sobre el mapa. Con el mapa enfocado, las teclas `+` / `−` y las flechas controlan el zoom y el desplazamiento. El botón de restablecer vista devuelve la extensión provincial sin cambiar el municipio ni el código postal seleccionados.
 
+Al revisar el dashboard en local, comprueba también:
+
+- En los selectores de periodo, municipio y código postal, que las flechas e Inicio/Fin recorren las opciones, Enter o Espacio confirman, Escape cierra devolviendo el foco al botón y la opción activa permanece visible.
+- Que los KPI, el ranking, los ejes, los tooltips y el simulador muestran separador de miles en valores de cuatro cifras (por ejemplo, `3.317` y `12.345`), sin decimales añadidos a los KPI.
+- En una ventana de 390 px de ancho, que las tres secciones de la navegación se ven completas, la vista activa permanece visible y la página no adquiere desplazamiento horizontal.
+
 ## 8. Actualizar los archivos publicados
 
 Cuando se incorporen nuevas observaciones:
@@ -171,7 +177,7 @@ El dashboard se publica en GitHub Pages en `https://mariaortunor.github.io/Scrap
 node --test tests/*.test.mjs
 ```
 
-Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias, ausencia de consentimiento y almacenamiento de la preferencia de tema, y ofrece una vuelta al dashboard, que la analítica no usa cookies y que solo `theme.js` guarda la preferencia de tema, que el tema se aplica antes de los estilos y que el control es accesible, que la navegación incluye el simulador de compra con sus controles y su tabla de resultados y que el selector de municipio mantiene la identidad `(municipio, cp)` y recalcula los códigos disponibles, y que el mapa conserva el arrastre, la pinza táctil, el teclado, el zoom con `Ctrl/⌘` + rueda sin capturar el scroll de la página y el restablecimiento de la vista provincial. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
+Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias, ausencia de consentimiento y almacenamiento de la preferencia de tema, y ofrece una vuelta al dashboard, que la analítica no usa cookies y que solo `theme.js` guarda la preferencia de tema, que el tema se aplica antes de los estilos y que el control es accesible, que la navegación incluye el simulador de compra con sus controles y su tabla de resultados y que el selector de municipio mantiene la identidad `(municipio, cp)` y recalcula los códigos disponibles, y que el mapa conserva el arrastre, la pinza táctil, el teclado, el zoom con `Ctrl/⌘` + rueda sin capturar el scroll de la página y el restablecimiento de la vista provincial. También comprueban el manejo de los selectores con teclado, el separador de miles y que la navegación móvil no recorte secciones. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
 
 ### 11.2. Comprobación en producción
 

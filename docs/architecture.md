@@ -76,6 +76,8 @@ El dashboard es estático: no se conecta directamente a SQLite ni ejecuta Python
 
 El dashboard incluye un control accesible de tema claro y oscuro en la barra lateral. `theme.js` se carga de forma síncrona en el `<head>` antes de la hoja de estilos para fijar `data-theme` sin destellos, aplica la elección guardada en `localStorage` (`scraperpen-theme`) o el tema del sistema, y emite un evento que `app.js` usa para volver a pintar el mapa con la paleta correspondiente.
 
+Los selectores personalizados de periodo, municipio y código postal usan roles de listbox y opción, mantienen el foco visible y desplazan la opción activa a la vista al recorrerla con teclado. Las cifras de la interfaz fuerzan el separador de miles con `useGrouping: 'always'`, incluidos los valores de cuatro cifras. En móvil la navegación envuelve sus pestañas en lugar de recortarlas y marca la vista activa con `aria-current="page"`.
+
 La medición de audiencia se realiza con Cloudflare Web Analytics desde el beacon de `web/index.html`. No utiliza cookies ni almacenamiento local; el único almacenamiento local propio del dashboard es la preferencia técnica de tema, que no contiene datos personales. La página de privacidad enlazada desde el pie explica ambos aspectos.
 
 ## 4. Identidad de las ubicaciones
@@ -150,6 +152,6 @@ El simulador es independiente de `datos_resumen.json`: funciona con las variable
 - **Viabilidad por ahorro:** la entrada más los gastos de compra no supera el ahorro actual.
 - **Ahorro mínimo:** suma de la entrada y los gastos de compra.
 
-Las dos últimas columnas de la tabla, cuota y ahorro, se colorean en verde o rojo según cada criterio. El resumen muestra el precio máximo viable por cuota y cuántos escenarios son viables por cuota y por ahorro.
+Las dos últimas columnas de la tabla, cuota y ahorro, se colorean en verde o rojo según cada criterio.
 
 El rango se limita a 60 escenarios para mantener la tabla legible y el cálculo inmediato en el navegador. El cálculo no incluye tasación, seguros ni tipos reducidos de ITP.

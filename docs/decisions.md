@@ -79,6 +79,12 @@ Las pruebas de `tests/web-shell.test.mjs` verifican la presencia del beacon, el 
 
 El dashboard ofrece un tema claro y otro oscuro con un control accesible en la barra lateral. Si no existe una elección explícita, se respeta `prefers-color-scheme`; si la persona usuaria cambia el tema, la preferencia se conserva entre visitas en `localStorage` bajo la clave `scraperpen-theme`. El tema se aplica en el `<head>` antes de la hoja de estilos para evitar cambios visuales bruscos al cargar. Los colores de textos, controles, foco, gráficos, mapa y leyendas se definen con variables CSS y reglas específicas para el tema oscuro, o se recalculan al cambiar de tema, para mantener contraste y significado en ambos modos. `web/assets/js/theme.js` y `tests/theme.test.mjs` cubren la resolución, la lectura y escritura de la preferencia y el respaldo cuando el almacenamiento está bloqueado.
 
+## DEC-016. Accesibilidad y legibilidad de la interfaz
+
+Los selectores personalizados de periodo, municipio y código postal se comportan como listbox: las flechas e Inicio/Fin recorren las opciones, Enter o Espacio confirman, Escape cierra y devuelve el foco al control, y la opción activa se desplaza a la vista. Las cifras numéricas de KPI, ranking, ejes, tooltips y simulador usan `useGrouping: 'always'` para mostrar separador de miles también en valores de cuatro cifras, sin añadir decimales a los indicadores.
+
+En anchos móviles la navegación envuelve sus pestañas, evita recortes y marca la vista activa con `aria-current="page"` sin generar desplazamiento horizontal en el contenido principal.
+
 ## Actualización de este documento
 
 Cuando cambie una regla estructural, se debe actualizar la decisión correspondiente y revisar los documentos de arquitectura, base de datos, diccionario de datos y operaciones.

@@ -2811,3 +2811,57 @@ html[data-theme="dark"] .skip-link {
     font-size: 10px;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   V20 · Accesibilidad de selectores, simulador y navegación móvil
+
+   - El foco y la opción activa de los listbox son visibles y se desplazan
+     a la vista al recorrerlos con teclado.
+   - La navegación móvil envuelve sus pestañas en lugar de recortarlas.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.period-option {
+  scroll-margin: 6px;
+}
+
+.period-option.active,
+.period-option:focus-visible {
+  background: var(--option-hover-bg);
+  color: var(--teal-dark);
+  box-shadow: inset 0 0 0 2px var(--focus-ring);
+}
+
+.period-option.selected.active,
+.period-option.selected:focus-visible {
+  background: var(--teal);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .main-nav {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px;
+    overflow: visible;
+  }
+
+  .nav-link {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .theme-toggle {
+    margin-left: 0;
+  }
+}

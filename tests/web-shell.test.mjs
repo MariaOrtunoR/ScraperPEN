@@ -262,3 +262,32 @@ test('el control para volver a toda la provincia usa un botón con icono antihor
     'no debe alterar la selección de municipio ni código postal'
   );
 });
+
+test('los selectores personalizados se manejan con teclado y reflejan la opción activa', () => {
+  assert.match(indexHtml, /id="cp-trigger"[^>]*aria-labelledby="cp-caption cp-chip"/, 'el botón del CP debe estar etiquetado');
+  assert.match(indexHtml, /id="period-caption-codigos"/, 'el periodo debe tener una etiqueta asociada');
+  assert.ok(appScript.includes("button.tabIndex = -1"), 'las opciones no deben quedar en el orden de tabulación');
+  assert.ok(appScript.includes("button.setAttribute('role', 'option')"), 'cada opción debe declarar su rol');
+  assert.ok(appScript.includes("button.setAttribute('aria-selected'"), 'las opciones deben exponer si están seleccionadas');
+  assert.ok(appScript.includes("event.key === 'Enter' || event.key === ' '"), 'Enter y Espacio deben confirmar la opción activa');
+  assert.ok(appScript.includes("event.key === 'Escape'"), 'Escape debe cerrar el listbox');
+  assert.ok(appScript.includes('trigger.focus()'), 'al cerrar debe devolverse el foco al control');
+  assert.ok(appScript.includes("scrollIntoView({ block: 'nearest' })"), 'la opción activa debe desplazarse a la vista');
+  assert.ok(appScript.includes("item.classList.toggle('active', item === button)"), 'la opción activa debe tener estado visible');
+});
+
+test('las cifras de la interfaz fuerzan el separador de miles', () => {
+  const groupingCount = (appScript.match(/useGrouping: 'always'/g) || []).length;
+
+  assert.ok(groupingCount >= 4, 'los formateadores numéricos y monetarios deben agrupar miles');
+  assert.match(appScript, /function fmtPrice\(value\)[\s\S]*numberFormat\.format\(value\)/, 'el precio por m² debe usar el formateador agrupado');
+  assert.match(appScript, /function fmtNumber\(value\)[\s\S]*numberFormat\.format\(value\)/, 'las compraventas deben usar el formateador agrupado');
+});
+
+test('la navegación móvil mantiene visibles las secciones y la vista activa', () => {
+  assert.match(indexHtml, /class="nav-link active"[^>]*aria-current="page"/, 'la vista inicial debe marcarse como actual');
+  assert.match(indexHtml, /data-view="simulador"[^>]*aria-controls="view-simulador"/, 'cada pestaña debe declarar la vista que controla');
+  assert.ok(appScript.includes("button.setAttribute('aria-current', 'page')"), 'la vista activa debe actualizarse para lectores de pantalla');
+  assert.ok(appScript.includes("button.scrollIntoView({ block: 'nearest', inline: 'nearest' })"), 'la pestaña activa debe quedar visible');
+  assert.match(stylesCss, /@media \(max-width: 760px\)[\s\S]*?\.main-nav\s*\{[\s\S]*?flex-wrap:\s*wrap[\s\S]*?overflow:\s*visible;/, 'la navegación móvil no debe recortar ni ocultar pestañas');
+});
