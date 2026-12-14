@@ -117,6 +117,8 @@ python -m http.server 8000 --directory web
 
 Abre `http://localhost:8000` en el navegador. No abras `index.html` directamente desde el explorador de archivos: la aplicación necesita cargar el JSON y el GeoJSON mediante peticiones HTTP.
 
+La barra lateral incluye un control accesible para alternar entre tema claro y oscuro. Si no se ha elegido nada, se respeta la preferencia del sistema operativo; al usar el control, la elección se guarda en `localStorage` con la clave `scraperpen-theme` y se recupera en la siguiente visita. Para comprobar ambos temas, revisa el resumen, los códigos postales con el mapa y el simulador en escritorio y móvil, incluidos estados vacíos y foco de teclado. La preferencia no se envía al servidor ni contiene datos personales.
+
 En la vista **Códigos postales**, el selector de municipio filtra el listado de códigos postales. Al abrir la vista se preseleccionan **Málaga** y el CP **29010**, con el periodo más reciente disponible. Si el 29010 no existiera en la exportación, se elige el primer CP de Málaga; si el municipio tampoco tuviera datos, se usa el primer municipio disponible. Al cambiar de municipio se conserva el código postal si pertenece al nuevo municipio; en caso contrario se selecciona el primero disponible y se recalculan el periodo, los indicadores, el gráfico y el mapa. La vista de resumen provincial no se ve afectada por este filtro.
 
 En el mapa se puede arrastrar para desplazar la vista y ampliar con los botones `+` / `−`, con la pinza táctil o con `Ctrl/⌘` + rueda. La rueda o el trackpad sin modificador desplazan la página aunque el puntero esté sobre el mapa. Con el mapa enfocado, las teclas `+` / `−` y las flechas controlan el zoom y el desplazamiento. El botón de restablecer vista devuelve la extensión provincial sin cambiar el municipio ni el código postal seleccionados.
@@ -131,7 +133,7 @@ Cuando se incorporen nuevas observaciones:
 4. Ejecuta `python -m src.ExportWebData`.
 5. Comprueba que se ha actualizado `web/data/datos_resumen.json`.
 6. Abre el dashboard en local y revisa los indicadores, gráficos y mapa.
-7. Si has modificado `web/assets/css/styles.css`, `web/assets/js/app.js` o `web/assets/js/location-filter.js`, actualiza el parámetro `?v=` de `web/index.html` antes de publicar. Así se evita que el navegador reutilice una versión antigua del código.
+7. Si has modificado `web/assets/css/styles.css`, `web/assets/js/app.js`, `web/assets/js/location-filter.js` o `web/assets/js/theme.js`, actualiza el parámetro `?v=` correspondiente en `web/index.html` y `web/privacidad.html` antes de publicar. Así se evita que el navegador reutilice una versión antigua del código.
 8. Incorpora al repositorio los cambios de los archivos web que correspondan.
 
 El archivo `web/data/malaga.geojson` debe permanecer en la ruta esperada por la aplicación.
@@ -161,7 +163,7 @@ La fila provincial `Málaga / Todos` es independiente de las filas de códigos p
 
 ## 11. Analítica y privacidad
 
-El dashboard se publica en GitHub Pages en `https://mariaortunor.github.io/ScraperPEN/` con el beacon de **Cloudflare Web Analytics**. La medición es agregada, no utiliza cookies ni almacenamiento local y no requiere banner de consentimiento.
+El dashboard se publica en GitHub Pages en `https://mariaortunor.github.io/ScraperPEN/` con el beacon de **Cloudflare Web Analytics**. La medición es agregada, no utiliza cookies ni almacenamiento local y no requiere banner de consentimiento. El único almacenamiento local propio del dashboard es la preferencia de tema (`scraperpen-theme`), que solo se crea al usar el control de tema y no contiene datos personales.
 
 ### 11.1. Comprobación local
 
@@ -169,7 +171,7 @@ El dashboard se publica en GitHub Pages en `https://mariaortunor.github.io/Scrap
 node --test tests/*.test.mjs
 ```
 
-Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias y ausencia de consentimiento, y ofrece una vuelta al dashboard, que el código propio del dashboard no usa cookies ni almacenamiento local, que la navegación incluye el simulador de compra con sus controles y su tabla de resultados y que el selector de municipio mantiene la identidad `(municipio, cp)` y recalcula los códigos disponibles, y que el mapa conserva el arrastre, la pinza táctil, el teclado, el zoom con `Ctrl/⌘` + rueda sin capturar el scroll de la página y el restablecimiento de la vista provincial. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
+Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias, ausencia de consentimiento y almacenamiento de la preferencia de tema, y ofrece una vuelta al dashboard, que la analítica no usa cookies y que solo `theme.js` guarda la preferencia de tema, que el tema se aplica antes de los estilos y que el control es accesible, que la navegación incluye el simulador de compra con sus controles y su tabla de resultados y que el selector de municipio mantiene la identidad `(municipio, cp)` y recalcula los códigos disponibles, y que el mapa conserva el arrastre, la pinza táctil, el teclado, el zoom con `Ctrl/⌘` + rueda sin capturar el scroll de la página y el restablecimiento de la vista provincial. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
 
 ### 11.2. Comprobación en producción
 
@@ -178,10 +180,10 @@ Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene e
 3. Comprueba que se cargan estos dos recursos:
    - `https://static.cloudflareinsights.com/beacon.min.js`, que devuelve `200` en la comprobación realizada.
    - `https://cloudflareinsights.com/cdn-cgi/rum`, que se completa sin errores; en la comprobación realizada devolvió `204`.
-4. En **Application**, revisa **Cookies**, **Local Storage** y **Session Storage**. No debe aparecer ninguna entrada creada por el dashboard ni por la analítica.
-5. Comprueba que el pie enlaza `privacidad.html` y que la página legal carga correctamente.
+4. En **Application**, revisa **Cookies**, **Local Storage** y **Session Storage**. No debe haber cookies ni entradas de analítica. En **Local Storage** solo puede aparecer `scraperpen-theme` si has usado el control de tema.
+5. Comprueba que el pie enlaza `privacidad.html`, que la página legal carga correctamente y que respeta el tema elegido.
 6. En el panel de Cloudflare Web Analytics, confirma que el sitio recibe visitas una vez superado el periodo de agregación. La ausencia de datos inmediatos no implica un fallo.
 
-Última comprobación de red: **1 de diciembre de 2026**, sobre el commit `c1d1049` ([run 46715710431](https://github.com/MariaOrtunoR/ScraperPEN/actions/runs/46715710431)): beacon `200`, petición RUM `204`, sin cookies ni almacenamiento local, y enlace de privacidad operativo. La confirmación de visitas en el panel de Cloudflare sigue pendiente y requiere acceso humano a la cuenta.
+Última comprobación de red: **1 de diciembre de 2026**, sobre el commit `c1d1049` ([run 46715710431](https://github.com/MariaOrtunoR/ScraperPEN/actions/runs/46715710431)): beacon `200`, petición RUM `204`, sin cookies ni almacenamiento local de analítica, y enlace de privacidad operativo. La preferencia de tema se incorporó después y se documentó en la política de privacidad. La confirmación de visitas en el panel de Cloudflare sigue pendiente y requiere acceso humano a la cuenta.
 
 Si falla la carga del beacon, revisa el token de `web/index.html`, la URL publicada y el bloqueo de analítica del navegador. Si se cambia de proveedor de analítica, deben actualizarse el beacon, la política de privacidad, este documento y las pruebas.

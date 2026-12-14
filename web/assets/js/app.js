@@ -672,8 +672,8 @@ function drawLine(element, series, metric, trend = []) {
       <defs>
         <linearGradient id="${element.id}-gradient"
           x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stop-color="#54aa9f" stop-opacity=".22"/>
-          <stop offset="1" stop-color="#54aa9f" stop-opacity="0"/>
+          <stop class="chart-gradient-start" offset="0" stop-opacity=".22"/>
+          <stop class="chart-gradient-end" offset="1" stop-opacity="0"/>
         </linearGradient>
       </defs>
 
@@ -1198,17 +1198,38 @@ function mapValues(period, key = state.mapMetric) {
   return values;
 }
 
+function themeColor(name, fallback) {
+  if (typeof getComputedStyle !== 'function') return fallback;
+
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+
+  return value || fallback;
+}
+
+function parseHexColor(value) {
+  const raw = String(value || '').trim().replace(/^#/, '');
+  const hex = /^[0-9a-fA-F]{3}$/.test(raw)
+    ? raw.split('').map(char => char + char).join('')
+    : /^[0-9a-fA-F]{6}$/.test(raw)
+      ? raw
+      : '808080';
+
+  return [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16));
+}
+
 function interpolateColor(value, max) {
   if (value === null || !Number.isFinite(value)) {
-    return '#e7edef';
+    return themeColor('--map-nodata', '#e7edef');
   }
 
   const t = Math.max(0, Math.min(1, value / (max || 1)));
 
   const stops = [
-    { at: 0, c: [22, 127, 120] },
-    { at: 0.58, c: [224, 181, 112] },
-    { at: 1, c: [190, 83, 70] }
+    { at: 0, c: parseHexColor(themeColor('--map-stop-0', '#167f78')) },
+    { at: 0.58, c: parseHexColor(themeColor('--map-stop-1', '#e0b570')) },
+    { at: 1, c: parseHexColor(themeColor('--map-stop-2', '#be5346')) }
   ];
 
   let a = stops[0];
@@ -1263,7 +1284,7 @@ function renderMap() {
         : null;
 
       return {
-        color: '#ffffff',
+        color: themeColor('--map-border', '#ffffff'),
         weight: 0.8,
         opacity: 1,
         fillColor: interpolateColor(value, max),
@@ -1294,7 +1315,7 @@ function renderMap() {
         mouseover: event => {
           event.target.setStyle({
             weight: 2.2,
-            color: '#153d47',
+            color: themeColor('--map-hover', '#153d47'),
             fillOpacity: 1
           });
         },
@@ -1511,3 +1532,13 @@ window.addEventListener('resize', () => {
     state.map.invalidateSize();
   }
 });
+
+document.addEventListener(
+  (window.ScraperTheme && window.ScraperTheme.CHANGE_EVENT) ||
+    'scraperpen:themechange',
+  () => {
+    if (state.map) {
+      renderMap();
+    }
+  }
+);

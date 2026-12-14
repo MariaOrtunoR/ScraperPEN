@@ -4,6 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const indexHtml = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
 const appScript = readFileSync(new URL('../web/assets/js/app.js', import.meta.url), 'utf8');
+const themeScript = readFileSync(new URL('../web/assets/js/theme.js', import.meta.url), 'utf8');
+const stylesCss = readFileSync(new URL('../web/assets/css/styles.css', import.meta.url), 'utf8');
 const privacyPath = new URL('../web/privacidad.html', import.meta.url);
 
 const BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
@@ -70,11 +72,40 @@ test('la política identifica responsable, base legal, conservación y transfere
   assert.match(html, /Agencia Española de Protección de Datos/, 'debe indicar la vía de reclamación');
 });
 
-test('el código propio del dashboard no usa cookies ni almacenamiento local', () => {
-  const storageApiPattern = /document\.cookie|localStorage|sessionStorage|indexedDB/;
+test('la analítica no usa cookies y solo se guarda la preferencia de tema', () => {
+  const forbiddenPattern = /document\.cookie|localStorage|sessionStorage|indexedDB/;
 
-  assert.doesNotMatch(indexHtml, storageApiPattern, 'index.html no debe usar almacenamiento local');
-  assert.doesNotMatch(appScript, storageApiPattern, 'app.js no debe usar cookies ni almacenamiento local');
+  assert.doesNotMatch(indexHtml, forbiddenPattern, 'index.html no debe usar cookies ni almacenamiento local');
+  assert.doesNotMatch(appScript, forbiddenPattern, 'app.js no debe usar cookies ni almacenamiento local');
+  assert.doesNotMatch(themeScript, /document\.cookie|sessionStorage|indexedDB/, 'theme.js solo debe guardar la preferencia de tema');
+
+  assert.match(themeScript, /localStorage/, 'theme.js debe guardar la preferencia en localStorage');
+  assert.match(themeScript, /scraperpen-theme/, 'la clave de almacenamiento debe estar documentada');
+});
+
+test('el tema se aplica antes de los estilos y el control es accesible', () => {
+  const themePosition = indexHtml.indexOf('assets/js/theme.js');
+  const stylesPosition = indexHtml.indexOf('assets/css/styles.css');
+
+  assert.ok(themePosition >= 0, 'falta el script de tema');
+  assert.ok(themePosition < stylesPosition, 'el tema debe fijarse antes de cargar los estilos para evitar destellos');
+  assert.match(indexHtml, /id="theme-toggle"[^>]*data-theme-toggle/, 'falta el control de tema');
+  assert.match(indexHtml, /data-theme-toggle[^>]*aria-label="Modo oscuro"/, 'el control debe tener un nombre accesible');
+  assert.match(themeScript, /const label = dark \? 'Modo claro' : 'Modo oscuro'/, 'en oscuro debe ofrecer el cambio a modo claro');
+  assert.match(themeScript, /icon\.textContent = dark \? '☀' : '☾'/, 'en oscuro debe mostrar un sol');
+  assert.match(themeScript, /setAttribute\('aria-label', label\)/, 'el nombre accesible debe coincidir con la acción visible');
+  assert.match(themeScript, /prefers-color-scheme: dark/, 'debe respetarse la preferencia del sistema');
+  assert.match(themeScript, /addEventListener\('change'/, 'debe reaccionar a cambios del sistema sin elección explícita');
+  assert.match(stylesCss, /html\[data-theme="dark"\]/, 'los estilos deben incluir el tema oscuro');
+});
+
+test('la política de privacidad documenta el almacenamiento de la preferencia de tema', () => {
+  const html = readFileSync(privacyPath, 'utf8');
+
+  assert.match(html, /assets\/js\/theme\.js/, 'la página legal debe aplicar el mismo tema');
+  assert.match(html, /scraperpen-theme/, 'debe identificar la clave de la preferencia');
+  assert.match(html, /localStorage/, 'debe explicar que se guarda en el navegador');
+  assert.match(html, /no incluye datos personales/i, 'debe aclarar la naturaleza de la preferencia');
 });
 
 test('la navegación incluye el simulador debajo de los códigos postales', () => {

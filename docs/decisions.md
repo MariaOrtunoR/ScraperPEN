@@ -65,14 +65,19 @@ Las observaciones y los intentos se conservan. Las transformaciones reconstruyen
 - `web/`: presentación y visualización.
 - `web/assets/js/app.js`: carga de datos, estado de la vista, gráficos y mapa.
 - `web/assets/js/location-filter.js`: selección coherente de `(municipio, cp)` y opciones de los filtros.
+- `web/assets/js/theme.js`: preferencia de tema, detección del sistema y control accesible.
 
 ## DEC-014. Medir la audiencia con Cloudflare Web Analytics
 
-La analítica del dashboard se limita a la medición agregada de visitas mediante el beacon de **Cloudflare Web Analytics**. No se utilizan cookies, almacenamiento local, huellas de navegador ni identificadores personales, por lo que no se muestra un banner de consentimiento de cookies.
+La analítica del dashboard se limita a la medición agregada de visitas mediante el beacon de **Cloudflare Web Analytics**. La analítica no utiliza cookies, almacenamiento local, huellas de navegador ni identificadores personales, por lo que no se muestra un banner de consentimiento de cookies.
 
-La página `web/privacidad.html` identifica al responsable del tratamiento y describe la finalidad, la base legal, los datos agregados, la conservación, el destinatario y las transferencias internacionales, y los derechos de las personas visitantes. El pie de `web/index.html` enlaza esa página y el beacon se carga antes del cierre de `body`.
+El único almacenamiento local propio del dashboard es la preferencia técnica de tema (`scraperpen-theme` en `localStorage`), que solo se escribe cuando la persona usuaria elige un tema, no contiene datos personales y no se envía al servidor. La página `web/privacidad.html` identifica al responsable del tratamiento y describe la finalidad, la base legal, los datos agregados, la conservación, el destinatario, las transferencias internacionales, la preferencia de tema y los derechos de las personas visitantes. El pie de `web/index.html` enlaza esa página y el beacon se carga antes del cierre de `body`.
 
-Las pruebas de `tests/web-shell.test.mjs` verifican la presencia del beacon, el formato del token, su posición y que la política de privacidad cubre responsable, base legal, conservación, transferencias internacionales y ausencia de consentimiento. El despliegue sigue realizándose en **GitHub Pages**; Cloudflare se emplea únicamente para la analítica.
+Las pruebas de `tests/web-shell.test.mjs` verifican la presencia del beacon, el formato del token, su posición y que la política de privacidad cubre responsable, base legal, conservación, transferencias internacionales, ausencia de consentimiento y almacenamiento de la preferencia de tema. El despliegue sigue realizándose en **GitHub Pages**; Cloudflare se emplea únicamente para la analítica.
+
+## DEC-015. Tema claro y oscuro accesible
+
+El dashboard ofrece un tema claro y otro oscuro con un control accesible en la barra lateral. Si no existe una elección explícita, se respeta `prefers-color-scheme`; si la persona usuaria cambia el tema, la preferencia se conserva entre visitas en `localStorage` bajo la clave `scraperpen-theme`. El tema se aplica en el `<head>` antes de la hoja de estilos para evitar cambios visuales bruscos al cargar. Los colores de textos, controles, foco, gráficos, mapa y leyendas se definen con variables CSS y reglas específicas para el tema oscuro, o se recalculan al cambiar de tema, para mantener contraste y significado en ambos modos. `web/assets/js/theme.js` y `tests/theme.test.mjs` cubren la resolución, la lectura y escritura de la preferencia y el respaldo cuando el almacenamiento está bloqueado.
 
 ## Actualización de este documento
 

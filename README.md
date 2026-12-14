@@ -44,13 +44,15 @@ SQLite conserva el catálogo de ubicaciones, las observaciones de `datos_crudos`
 
 La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript sin frameworks. Los datos se cargan mediante `fetch`, los gráficos se dibujan con SVG y el mapa utiliza Leaflet con geometrías GeoJSON de los códigos postales de Málaga. El diseño se adapta a escritorio, tablet y móvil, y el mapa permite arrastrar, ampliar con botones, pinza táctil o `Ctrl/⌘` + rueda y volver a la vista provincial; la rueda o el trackpad sin modificador siguen desplazando la página. La vista de códigos postales filtra primero por municipio y después por código postal, de modo que solo se ofrecen los códigos del municipio elegido. Incluye además un simulador de compra que calcula cuota, entrada, gastos de compra y ahorro mínimo para un rango de precios, teniendo en cuenta los gastos fijos mensuales y el ITP.
 
+El dashboard incorpora tema claro y oscuro con un control accesible en la barra lateral. Sin elección explícita se respeta `prefers-color-scheme`; si se elige un tema, la preferencia se guarda en `localStorage` bajo la clave `scraperpen-theme` y se aplica antes de cargar los estilos para evitar destellos al abrir la página. `web/assets/js/theme.js` aplica el tema y avisa del cambio; `app.js` vuelve a pintar el mapa con la paleta correspondiente.
+
 La publicación se realiza en **GitHub Pages** mediante el flujo de trabajo de `.github/workflows/main.yml`.
 
 ### Analítica y privacidad
 
-La medición de audiencia se realiza con el beacon de **Cloudflare Web Analytics**, que no utiliza cookies ni almacenamiento local y no identifica a las personas visitantes. No se emplea Google Analytics ni se muestra un banner de consentimiento de cookies porque no hay cookies que aceptar.
+La medición de audiencia se realiza con el beacon de **Cloudflare Web Analytics**, que no utiliza cookies ni almacenamiento local y no identifica a las personas visitantes. No se emplea Google Analytics ni se muestra un banner de consentimiento de cookies porque no hay cookies que aceptar. El único almacenamiento local propio del dashboard es la preferencia técnica de tema (`scraperpen-theme`), que no contiene datos personales ni se envía al servidor.
 
-La página [Política de privacidad](web/privacidad.html) identifica al responsable del tratamiento y describe la finalidad, la base legal, los datos agregados, la conservación, el destinatario y las transferencias internacionales, y los derechos de las personas visitantes. El pie del dashboard enlaza esa página.
+La página [Política de privacidad](web/privacidad.html) identifica al responsable del tratamiento y describe la finalidad, la base legal, los datos agregados, la conservación, el destinatario y las transferencias internacionales, la preferencia de tema y los derechos de las personas visitantes. El pie del dashboard enlaza esa página.
 
 ## Funcionalidades
 
@@ -74,6 +76,10 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
   - Rango de precios configurable con tabla de entrada, gastos de compra, hipoteca, cuota y ahorro mínimo.
   - La cuota y el ahorro se colorean en verde o rojo según sean viables, y el resumen muestra cuántos escenarios cumplen cada criterio.
   - Cálculo orientativo mediante amortización francesa. No incluye tasación, seguros ni tipos reducidos de ITP.
+
+- **Tema claro y oscuro**
+  - Control accesible en la barra lateral y respeto de la preferencia del sistema.
+  - Persistencia de la elección en el navegador y actualización coherente de indicadores, gráficos, mapa, leyendas y simulador.
 
 - **Histórico y control**
   - Conservación de observaciones, intentos y resultados en SQLite.
@@ -156,6 +162,7 @@ ScraperPEN/
 │   └── ExportWebData.py
 ├── tests/
 │   ├── location-filter.test.mjs  # Pruebas del filtrado por municipio y CP
+│   ├── theme.test.mjs          # Pruebas de la preferencia de tema
 │   └── web-shell.test.mjs      # Pruebas de la estructura y la analítica web
 ├── web/
 │   ├── index.html
@@ -164,7 +171,8 @@ ScraperPEN/
 │   │   ├── css/styles.css
 │   │   └── js/
 │   │       ├── app.js
-│   │       └── location-filter.js
+│   │       ├── location-filter.js
+│   │       └── theme.js
 │   └── data/
 │       ├── datos_resumen.json
 │       └── malaga.geojson
@@ -279,7 +287,7 @@ El JSON contiene los datos que consume directamente la aplicación web. Para que
 node --test tests/*.test.mjs
 ```
 
-Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script, la página de privacidad enlazada desde el pie y que esa página identifica responsable, base legal, conservación, transferencias internacionales y ausencia de consentimiento. También verifican que el simulador de compra está presente en la navegación y que declara sus variables y su tabla de resultados, que los selectores mantienen la pareja `(municipio, cp)` y que el mapa conserva arrastre, zoom táctil y de teclado, `Ctrl/⌘` + rueda sin bloquear el scroll de la página y el control de vuelta a la vista provincial.
+Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script, la página de privacidad enlazada desde el pie y que esa página identifica responsable, base legal, conservación, transferencias internacionales, ausencia de consentimiento y almacenamiento de la preferencia de tema. También verifican que el tema se aplica antes de los estilos, que el control es accesible, que la preferencia respeta el sistema cuando no hay elección explícita, que el simulador de compra está presente en la navegación y que declara sus variables y su tabla de resultados, que los selectores mantienen la pareja `(municipio, cp)` y que el mapa conserva arrastre, zoom táctil y de teclado, `Ctrl/⌘` + rueda sin bloquear el scroll de la página y el control de vuelta a la vista provincial.
 
 ## Validación y calidad
 
@@ -289,6 +297,7 @@ Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloud
 - Respeto de la asignación fija de cuentas y del límite mensual de consultas enviadas.
 - Conservación del histórico de `datos_crudos` y de los intentos de `log_descargas`.
 - Página de privacidad publicada y enlazada desde el pie, sin cookies ni banner de consentimiento.
+- Revisión del dashboard en tema claro y oscuro, en escritorio y móvil, incluidos estados vacíos y preferencia de tema.
 
 ## Limitaciones y posibles mejoras
 

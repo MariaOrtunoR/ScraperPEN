@@ -68,12 +68,15 @@ La información provincial se consulta directamente en el portal. No se calcula 
 | `web/assets/css/styles.css` | Diseño, distribución y estilos adaptables. |
 | `web/assets/js/app.js` | Carga los datos, gestiona filtros, calcula indicadores, dibuja gráficos y mapa y resuelve el simulador de compra. |
 | `web/assets/js/location-filter.js` | Mantiene la identidad `(municipio, cp)`, calcula los municipios y códigos disponibles y corrige selecciones inválidas. |
+| `web/assets/js/theme.js` | Resuelve el tema claro u oscuro, respeta `prefers-color-scheme` cuando no hay elección explícita y guarda la preferencia en `localStorage` antes de cargar los estilos. |
 | `web/data/datos_resumen.json` | Datos estadísticos que consume el dashboard. |
 | `web/data/malaga.geojson` | Geometrías de los códigos postales representados en el mapa. |
 
 El dashboard es estático: no se conecta directamente a SQLite ni ejecuta Python en el navegador. Lee los archivos JSON y GeoJSON mediante `fetch`.
 
-La medición de audiencia se realiza con Cloudflare Web Analytics desde el beacon de `web/index.html`. No utiliza cookies ni almacenamiento local, y la página de privacidad enlazada desde el pie explica su funcionamiento.
+El dashboard incluye un control accesible de tema claro y oscuro en la barra lateral. `theme.js` se carga de forma síncrona en el `<head>` antes de la hoja de estilos para fijar `data-theme` sin destellos, aplica la elección guardada en `localStorage` (`scraperpen-theme`) o el tema del sistema, y emite un evento que `app.js` usa para volver a pintar el mapa con la paleta correspondiente.
+
+La medición de audiencia se realiza con Cloudflare Web Analytics desde el beacon de `web/index.html`. No utiliza cookies ni almacenamiento local; el único almacenamiento local propio del dashboard es la preferencia técnica de tema, que no contiene datos personales. La página de privacidad enlazada desde el pie explica ambos aspectos.
 
 ## 4. Identidad de las ubicaciones
 
