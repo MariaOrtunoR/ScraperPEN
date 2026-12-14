@@ -85,6 +85,10 @@ Los selectores personalizados de periodo, municipio y código postal se comporta
 
 En anchos móviles la navegación envuelve sus pestañas, evita recortes y marca la vista activa con `aria-current="page"` sin generar desplazamiento horizontal en el contenido principal.
 
+## DEC-017. Exploración táctil de los gráficos de líneas
+
+Los gráficos de líneas de Resumen y de Códigos postales escuchan eventos pointer de tacto y lápiz sobre el SVG. Al deslizar el dedo se busca el punto con valor más cercano en horizontal, se resalta con la clase `active` y se actualiza el tooltip del periodo y la métrica, manteniéndolo dentro de los límites del contenedor. Los gestos principalmente verticales se dejan a la página para no bloquear el desplazamiento y `touch-action: pan-y` mantiene el scroll nativo. Al soltar o cancelar el gesto se oculta el tooltip y se limpia el punto activo. Los eventos de ratón se ignoran en esta capa para conservar el hover, el foco y la navegación por teclado en escritorio.
+
 ## Actualización de este documento
 
 Cuando cambie una regla estructural, se debe actualizar la decisión correspondiente y revisar los documentos de arquitectura, base de datos, diccionario de datos y operaciones.

@@ -751,40 +751,42 @@ function drawLine(element, series, metric, trend = []) {
 
   element.appendChild(tooltip);
 
-  element.querySelectorAll('.chart-point').forEach(point => {
-    const show = () => {
-      const item = series[Number(point.dataset.index)];
+  const svg = element.querySelector('svg');
+  const points = [...element.querySelectorAll('.chart-point')];
 
-      tooltip.innerHTML = `
-        ${escapeHtml(formatPeriod(item.label))}
-        <strong>${escapeHtml(metric.format(item.value))}</strong>
-      `;
+  // Coloca el tooltip junto al punto activo y lo mantiene dentro del gráfico.
+  const showPoint = point => {
+    const item = series[Number(point.dataset.index)];
 
-      tooltip.style.display = 'block';
+    if (!item) return;
 
-      const er = element.getBoundingClientRect();
-      const pr = point.getBoundingClientRect();
+    tooltip.innerHTML = `
+      ${escapeHtml(formatPeriod(item.label))}
+      <strong>${escapeHtml(metric.format(item.value))}</strong>
+    `;
 
-      tooltip.style.left = `${
-        Math.max(
-          4,
-          Math.min(
-            pr.left - er.left,
-            er.width - tooltip.offsetWidth - 4
-          )
-        )
-      }px`;
+    tooltip.style.display = 'block';
 
-      tooltip.style.top = `${
-        Math.max(
-          4,
-          pr.top - er.top - tooltip.offsetHeight - 9
-        )
-      }px`;
-    };
+    const er = element.getBoundingClientRect();
+    const pr = point.getBoundingClientRect();
+    const maxLeft = Math.max(4, er.width - tooltip.offsetWidth - 4);
+    const maxTop = Math.max(4, er.height - tooltip.offsetHeight - 4);
 
-    point.addEventListener('mouseenter', show);
-    point.addEventListener('focus', show);
+    tooltip.style.left = `${
+      Math.max(4, Math.min(pr.left - er.left, maxLeft))
+    }px`;
+
+    tooltip.style.top = `${
+      Math.max(
+        4,
+        Math.min(pr.top - er.top - tooltip.offsetHeight - 9, maxTop)
+      )
+    }px`;
+  };
+
+  points.forEach(point => {
+    point.addEventListener('mouseenter', () => showPoint(point));
+    point.addEventListener('focus', () => showPoint(point));
 
     point.addEventListener('mouseleave', () => {
       tooltip.style.display = 'none';
@@ -794,6 +796,137 @@ function drawLine(element, series, metric, trend = []) {
       tooltip.style.display = 'none';
     });
   });
+
+  // Exploración táctil/lápiz: al deslizar el dedo sobre el gráfico se resalta
+  // el punto válido más cercano en horizontal y se actualiza su tooltip.
+  // El ratón conserva el hover y el teclado de los puntos.
+  const pointPositions = points.map(point => {
+    const index = Number(point.dataset.index);
+
+    return { point, x: x(index) };
+  });
+
+  let activeTouch = null;
+  let activePoint = null;
+
+  const clearActivePoint = () => {
+    if (activePoint) activePoint.classList.remove('active');
+    activePoint = null;
+    tooltip.style.display = 'none';
+  };
+
+  const nearestPoint = clientX => {
+    if (!svg || !pointPositions.length) return null;
+
+    const svgRect = svg.getBoundingClientRect();
+
+    if (!svgRect.width) return null;
+
+    const localX = (clientX - svgRect.left) * (width / svgRect.width);
+    let nearest = null;
+    let nearestDistance = Infinity;
+
+    pointPositions.forEach(item => {
+      const distance = Math.abs(item.x - localX);
+
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearest = item.point;
+      }
+    });
+
+    return nearest;
+  };
+
+  const setActivePoint = point => {
+    if (!point) {
+      clearActivePoint();
+      return;
+    }
+
+    if (activePoint !== point) {
+      if (activePoint) activePoint.classList.remove('active');
+      activePoint = point;
+      activePoint.classList.add('active');
+    }
+
+    showPoint(point);
+  };
+
+  const stopTouch = event => {
+    if (!activeTouch || (event && event.pointerId !== activeTouch.id)) return;
+
+    const { id, captured } = activeTouch;
+    activeTouch = null;
+
+    if (captured && svg && typeof svg.releasePointerCapture === 'function') {
+      try {
+        svg.releasePointerCapture(id);
+      } catch (error) {
+        // La captura ya puede haberse liberado al cancelar el gesto.
+      }
+    }
+
+    clearActivePoint();
+  };
+
+  if (svg) {
+    svg.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' || event.isPrimary === false) return;
+      if (event.button !== undefined && event.button !== 0) return;
+      if (activeTouch) return;
+
+      const point = nearestPoint(event.clientX);
+
+      if (!point) return;
+
+      activeTouch = {
+        id: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        axis: null,
+        captured: false
+      };
+
+      setActivePoint(point);
+    });
+
+    svg.addEventListener('pointermove', event => {
+      if (!activeTouch || event.pointerId !== activeTouch.id) return;
+
+      const dx = event.clientX - activeTouch.startX;
+      const dy = event.clientY - activeTouch.startY;
+
+      if (!activeTouch.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= 6) {
+        if (Math.abs(dx) >= Math.abs(dy)) {
+          activeTouch.axis = 'x';
+
+          if (typeof svg.setPointerCapture === 'function') {
+            try {
+              svg.setPointerCapture(event.pointerId);
+              activeTouch.captured = true;
+            } catch (error) {
+              // Sin captura el gesto sigue funcionando dentro del gráfico.
+            }
+          }
+        } else {
+          // Gesto principalmente vertical: se deja que la página se desplace.
+          stopTouch(event);
+          return;
+        }
+      }
+
+      if (activeTouch.axis === 'y') return;
+
+      const point = nearestPoint(event.clientX);
+
+      if (point) setActivePoint(point);
+    });
+
+    svg.addEventListener('pointerup', stopTouch);
+    svg.addEventListener('pointercancel', stopTouch);
+    svg.addEventListener('lostpointercapture', stopTouch);
+  }
 }
 
 const chartWatchers = new Map();

@@ -58,7 +58,7 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
 
 - **Resumen general**
   - Indicadores provinciales de importe medio, compraventas, precio por metro cuadrado y superficie media estimada.
-  - Evolución mensual del mercado provincial con selector de métrica.
+  - Evolución mensual del mercado provincial con selector de métrica. En móvil, deslizar el dedo sobre el gráfico recorre los puntos y actualiza el tooltip; el gesto vertical sigue desplazando la página.
   - Ranking de los cinco códigos postales principales.
 
 - **Códigos postales**
@@ -67,7 +67,7 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
   - Los códigos postales disponibles se recalculan al cambiar de municipio; la selección mantiene siempre la pareja `(municipio, cp)` válida.
   - Los selectores funcionan con ratón, táctil y teclado: las flechas e Inicio/Fin recorren las opciones, Enter o Espacio confirman, Escape cierra devolviendo el foco al control y la opción activa se desplaza a la vista.
   - Indicadores propios de la ubicación seleccionada con separador de miles en los KPI.
-  - Evolución mensual del importe medio, las compraventas y el precio por metro cuadrado.
+  - Evolución mensual del importe medio, las compraventas y el precio por metro cuadrado, explorable deslizando el dedo en móvil.
   - Mapa interactivo con los indicadores por código postal, selector de métrica, arrastre, zoom con botones, pinza táctil o `Ctrl/⌘` + rueda (sin bloquear el desplazamiento de la página), teclado (`+` / `−` y flechas con el mapa enfocado) y vuelta a la vista provincial.
 
 - **Simulador de compra**
@@ -287,7 +287,7 @@ El JSON contiene los datos que consume directamente la aplicación web. Para que
 node --test tests/*.test.mjs
 ```
 
-Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script, la página de privacidad enlazada desde el pie y que esa página identifica responsable, base legal, conservación, transferencias internacionales, ausencia de consentimiento y almacenamiento de la preferencia de tema. También verifican que el tema se aplica antes de los estilos, que el control es accesible, que la preferencia respeta el sistema cuando no hay elección explícita, que el simulador de compra está presente en la navegación y que declara sus variables y su tabla de resultados, que los selectores mantienen la pareja `(municipio, cp)` y que el mapa conserva arrastre, zoom táctil y de teclado, `Ctrl/⌘` + rueda sin bloquear el scroll de la página y el control de vuelta a la vista provincial. Además comprueban el manejo de los selectores con teclado, el separador de miles y que la navegación móvil no recorte secciones.
+Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script, la página de privacidad enlazada desde el pie y que esa página identifica responsable, base legal, conservación, transferencias internacionales, ausencia de consentimiento y almacenamiento de la preferencia de tema. También verifican que el tema se aplica antes de los estilos, que el control es accesible, que la preferencia respeta el sistema cuando no hay elección explícita, que el simulador de compra está presente en la navegación y que declara sus variables y su tabla de resultados, que los selectores mantienen la pareja `(municipio, cp)` y que el mapa conserva arrastre, zoom táctil y de teclado, `Ctrl/⌘` + rueda sin bloquear el scroll de la página y el control de vuelta a la vista provincial. Además comprueban el manejo de los selectores con teclado, el separador de miles, la exploración táctil de los gráficos de líneas sin bloquear el desplazamiento vertical y que la navegación móvil no recorte secciones.
 
 ## Validación y calidad
 

@@ -21,7 +21,7 @@
 .chart-tooltip{position:absolute;z-index:8;display:none;pointer-events:none;min-width:145px;padding:8px 10px;border:1px solid #dce9e7;border-radius:9px;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(22,54,62,.14);color:var(--ink);font-size:10px;line-height:1.45}
 .chart-tooltip strong{display:block;color:var(--teal-dark);font-size:12px;margin-top:2px}
 .chart-point{cursor:pointer;transition:r .12s ease,stroke-width .12s ease}
-.chart-point:hover{r:6;stroke-width:3}
+.chart-point:hover,.chart-point.active{r:6;stroke-width:3}
 @media(max-width:760px){
   html,body{height:auto;min-height:100%;overflow:auto}
   .app-shell{height:auto;min-height:100vh;grid-template-columns:1fr}
@@ -1206,13 +1206,20 @@ body.legal-page {
 
 /* El SVG se pinta absoluto dentro del área: si participara del layout, su
    viewBox realimentaría el alto del contenedor en cada redibujado. */
-.chart-area { position: relative; }
+.chart-area {
+  position: relative;
+  /* El gesto horizontal explora la serie; el vertical sigue desplazando la página. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .chart-area svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+  touch-action: pan-y;
 }
 
 /* Controles del mapa: zoom y vuelta a la vista provincial. */

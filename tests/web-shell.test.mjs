@@ -291,3 +291,67 @@ test('la navegación móvil mantiene visibles las secciones y la vista activa', 
   assert.ok(appScript.includes("button.scrollIntoView({ block: 'nearest', inline: 'nearest' })"), 'la pestaña activa debe quedar visible');
   assert.match(stylesCss, /@media \(max-width: 760px\)[\s\S]*?\.main-nav\s*\{[\s\S]*?flex-wrap:\s*wrap[\s\S]*?overflow:\s*visible;/, 'la navegación móvil no debe recortar ni ocultar pestañas');
 });
+
+test('los gráficos de líneas permiten deslizar el dedo en móvil sin bloquear el scroll vertical', () => {
+  const drawStart = appScript.indexOf('function drawLine(');
+  const drawEnd = appScript.indexOf('const chartWatchers', drawStart);
+  const drawLine = appScript.slice(drawStart, drawEnd);
+
+  assert.ok(drawLine, 'app.js debe definir drawLine');
+
+  ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'].forEach(eventName => {
+    assert.ok(
+      drawLine.includes(`addEventListener('${eventName}'`),
+      `el gráfico debe escuchar ${eventName}`
+    );
+  });
+
+  assert.match(
+    drawLine,
+    /event\.pointerType === 'mouse'/,
+    'el ratón debe conservar intacto el hover de escritorio'
+  );
+  assert.match(
+    drawLine,
+    /Math\.abs\(dx\) >= Math\.abs\(dy\)/,
+    'debe distinguir el gesto horizontal del vertical'
+  );
+  assert.match(
+    drawLine,
+    /Math\.abs\(item\.x - localX\)/,
+    'debe elegir el punto válido más cercano en horizontal'
+  );
+  assert.ok(
+    drawLine.includes("classList.add('active')"),
+    'debe resaltar el punto activo durante la exploración'
+  );
+  assert.match(
+    drawLine,
+    /Math\.max\(4, Math\.min\(pr\.left - er\.left, maxLeft\)\)/,
+    'el tooltip debe quedar dentro del ancho del gráfico'
+  );
+  assert.match(
+    drawLine,
+    /Math\.min\(pr\.top - er\.top - tooltip\.offsetHeight - 9, maxTop\)/,
+    'el tooltip debe quedar dentro del alto del gráfico'
+  );
+  assert.ok(
+    drawLine.includes('clearActivePoint()'),
+    'al soltar debe limpiarse el punto activo y ocultarse el tooltip'
+  );
+  assert.match(
+    stylesCss,
+    /\.chart-area\s*\{[\s\S]*?touch-action:\s*pan-y;/,
+    'el gesto vertical debe seguir desplazando la página'
+  );
+  assert.match(
+    stylesCss,
+    /\.chart-area svg\s*\{[\s\S]*?touch-action:\s*pan-y;/,
+    'el SVG también debe permitir el desplazamiento vertical'
+  );
+  assert.match(
+    stylesCss,
+    /\.chart-point:hover,\s*\.chart-point\.active\s*\{/,
+    'el punto activo debe compartir el resaltado del hover'
+  );
+});

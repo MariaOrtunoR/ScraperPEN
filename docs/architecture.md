@@ -78,6 +78,8 @@ El dashboard incluye un control accesible de tema claro y oscuro en la barra lat
 
 Los selectores personalizados de periodo, municipio y código postal usan roles de listbox y opción, mantienen el foco visible y desplazan la opción activa a la vista al recorrerla con teclado. Las cifras de la interfaz fuerzan el separador de miles con `useGrouping: 'always'`, incluidos los valores de cuatro cifras. En móvil la navegación envuelve sus pestañas en lugar de recortarlas y marca la vista activa con `aria-current="page"`.
 
+Los gráficos de líneas admiten exploración táctil mediante eventos pointer: al deslizar el dedo se resalta el punto válido más cercano en horizontal y se actualiza el tooltip dentro de los límites del gráfico. `touch-action: pan-y` deja libre el desplazamiento vertical de la página y, al soltar o cancelar el gesto, se oculta el tooltip y se limpia el punto activo. En escritorio se mantienen el hover, el foco y el teclado de los puntos.
+
 La medición de audiencia se realiza con Cloudflare Web Analytics desde el beacon de `web/index.html`. No utiliza cookies ni almacenamiento local; el único almacenamiento local propio del dashboard es la preferencia técnica de tema, que no contiene datos personales. La página de privacidad enlazada desde el pie explica ambos aspectos.
 
 ## 4. Identidad de las ubicaciones
