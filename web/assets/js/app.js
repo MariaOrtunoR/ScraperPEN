@@ -1362,7 +1362,7 @@ async function initMap() {
   // Mapa temático sin teselas:
   // solo se dibujan los límites postales del GeoJSON de Málaga.
   state.map = L.map('postal-map', {
-    scrollWheelZoom: false,
+    scrollWheelZoom: true,
     zoomControl: false,
     attributionControl: false,
     doubleClickZoom: true,
@@ -1375,13 +1375,24 @@ async function initMap() {
   }).setView([36.72, -4.55], 8);
 
   const container = state.map.getContainer();
+  const wheelScope = container.parentElement || container;
 
-  // La rueda solo amplía cuando el mapa tiene el foco, para no secuestrar
-  // el desplazamiento de la página.
-  container.addEventListener('click', () => container.focus());
+  // La rueda y el trackpad solo amplían con Ctrl/⌘ (la pinza táctil también
+  // envía Ctrl). Sin modificador el evento no llega a Leaflet y la página
+  // se desplaza con normalidad aunque el puntero esté sobre el mapa.
+  wheelScope.addEventListener('wheel', event => {
+    if (!container.contains(event.target)) return;
 
-  state.map.on('focus', () => state.map.scrollWheelZoom.enable());
-  state.map.on('blur', () => state.map.scrollWheelZoom.disable());
+    if (!event.ctrlKey && !event.metaKey) {
+      event.stopPropagation();
+    }
+  }, { capture: true, passive: true });
+
+  // Al pulsar, el mapa recibe el foco para las teclas + / − y flechas;
+  // preventScroll evita que la página salte al enfocar.
+  container.addEventListener('click', () => {
+    container.focus({ preventScroll: true });
+  });
 
   const bounds = L.geoJSON(state.geojson).getBounds();
 

@@ -153,6 +153,47 @@ test('el simulador colorea cuota y ahorro como resultado y no muestra % financia
   assert.ok(appScript.includes('viableSavings'), 'el ahorro debe evaluarse por ahorro disponible');
 });
 
+test('el mapa amplía con Ctrl/⌘ + rueda o pinza sin capturar el scroll de la página', () => {
+  const mapStart = appScript.indexOf('async function initMap()');
+  const mapEnd = appScript.indexOf('// Controles de zoom', mapStart);
+  const mapInit = appScript.slice(mapStart, mapEnd);
+
+  assert.ok(mapInit, 'app.js debe inicializar el mapa en initMap');
+
+  const hintMatch = indexHtml.match(/id="map-hint"[^>]*>([^<]+)</);
+  assert.ok(hintMatch, 'la leyenda debe incluir una pista de interacción identificable');
+  assert.match(
+    hintMatch[1],
+    /Ctrl\/⌘ \+ rueda o pinza/,
+    'la pista debe explicar la tecla modificadora y la pinza táctil'
+  );
+  assert.match(
+    hintMatch[1],
+    /teclado: \+ \/ −/,
+    'la pista debe explicar la alternativa de teclado'
+  );
+  assert.match(
+    indexHtml,
+    /id="postal-map"[^>]*aria-describedby="map-hint"/,
+    'el mapa debe asociar la pista de interacción para lectores de pantalla'
+  );
+
+  assert.ok(mapInit.includes('scrollWheelZoom: true'), 'Leaflet debe procesar la rueda con modificador');
+  assert.ok(mapInit.includes('touchZoom: true'), 'debe mantenerse el zoom táctil con pinza');
+  assert.ok(mapInit.includes('keyboard: true'), 'debe mantenerse el zoom y desplazamiento con teclado');
+  assert.match(
+    mapInit,
+    /!event\.ctrlKey\s*&&\s*!event\.metaKey/,
+    'debe reconocer Ctrl y ⌘ y tratar sin modificador la rueda'
+  );
+  assert.ok(mapInit.includes('stopPropagation'), 'sin modificador la rueda no debe llegar a Leaflet');
+  assert.doesNotMatch(
+    mapInit,
+    /state\.map\.on\(['"]focus['"]/,
+    'el foco no debe activar por sí solo la captura de la rueda'
+  );
+});
+
 test('el control para volver a toda la provincia usa un botón con icono antihorario', () => {
   const start = appScript.indexOf('function addMapControls');
   const end = appScript.indexOf('async function init()', start);

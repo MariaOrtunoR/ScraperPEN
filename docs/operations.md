@@ -119,6 +119,8 @@ Abre `http://localhost:8000` en el navegador. No abras `index.html` directamente
 
 En la vista **Códigos postales**, el selector de municipio filtra el listado de códigos postales. Al abrir la vista se preseleccionan **Málaga** y el CP **29010**, con el periodo más reciente disponible. Si el 29010 no existiera en la exportación, se elige el primer CP de Málaga; si el municipio tampoco tuviera datos, se usa el primer municipio disponible. Al cambiar de municipio se conserva el código postal si pertenece al nuevo municipio; en caso contrario se selecciona el primero disponible y se recalculan el periodo, los indicadores, el gráfico y el mapa. La vista de resumen provincial no se ve afectada por este filtro.
 
+En el mapa se puede arrastrar para desplazar la vista y ampliar con los botones `+` / `−`, con la pinza táctil o con `Ctrl/⌘` + rueda. La rueda o el trackpad sin modificador desplazan la página aunque el puntero esté sobre el mapa. Con el mapa enfocado, las teclas `+` / `−` y las flechas controlan el zoom y el desplazamiento. El botón de restablecer vista devuelve la extensión provincial sin cambiar el municipio ni el código postal seleccionados.
+
 ## 8. Actualizar los archivos publicados
 
 Cuando se incorporen nuevas observaciones:
@@ -167,7 +169,7 @@ El dashboard se publica en GitHub Pages en `https://mariaortunor.github.io/Scrap
 node --test tests/*.test.mjs
 ```
 
-Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias y ausencia de consentimiento, y ofrece una vuelta al dashboard, que el código propio del dashboard no usa cookies ni almacenamiento local, que la navegación incluye el simulador de compra con sus controles y su tabla de resultados y que el selector de municipio mantiene la identidad `(municipio, cp)` y recalcula los códigos disponibles. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
+Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias y ausencia de consentimiento, y ofrece una vuelta al dashboard, que el código propio del dashboard no usa cookies ni almacenamiento local, que la navegación incluye el simulador de compra con sus controles y su tabla de resultados y que el selector de municipio mantiene la identidad `(municipio, cp)` y recalcula los códigos disponibles, y que el mapa conserva el arrastre, la pinza táctil, el teclado, el zoom con `Ctrl/⌘` + rueda sin capturar el scroll de la página y el restablecimiento de la vista provincial. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
 
 ### 11.2. Comprobación en producción
 

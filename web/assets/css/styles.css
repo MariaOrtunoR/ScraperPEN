@@ -1264,6 +1264,11 @@ body.legal-page {
   outline-offset: -2px;
 }
 
+.postal-map:focus-visible {
+  outline: 2px solid #17766e;
+  outline-offset: 2px;
+}
+
 .map-reset-control button svg {
   display: block;
   width: 18px;
@@ -1377,10 +1382,10 @@ body.legal-page {
 
 /* El pie reparte mejor sus dos bloques cuando no caben en una línea. */
 .app-footer { flex-wrap: wrap; gap: 6px 16px; }
-/* V17.4 · En tablet la rejilla de dos paneles deja el gráfico demasiado
-   estrecho: se apila. Para que quepa, la página recupera el scroll vertical
-   en lugar del alto fijo de escritorio. */
-@media (max-width: 900px) {
+/* V17.4 · En tablet y portátil estrecho la rejilla de dos paneles deja el
+   gráfico y el mapa demasiado estrechos: se apila. Para que quepa, la página
+   recupera el scroll vertical en lugar del alto fijo de escritorio. */
+@media (max-width: 1150px) {
   html,
   body {
     height: auto;
@@ -1421,6 +1426,45 @@ body.legal-page {
 
   .map-panel {
     min-height: 380px !important;
+  }
+}
+
+/* En ventanas de escritorio con poca altura se mantiene la rejilla de dos
+   columnas, pero la página gana scroll vertical para no recortar la leyenda
+   ni la pista de interacción del mapa. */
+@media (max-height: 700px) and (min-width: 1151px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .main-area {
+    height: auto;
+    overflow: visible;
+  }
+
+  .view,
+  .view.active {
+    overflow: visible;
+  }
+
+  .overview-grid .trend-panel {
+    min-height: 330px;
+  }
+
+  .overview-grid .trend-panel .chart-area {
+    min-height: 210px;
+  }
+
+  .map-panel {
+    min-height: 420px !important;
   }
 }
 
