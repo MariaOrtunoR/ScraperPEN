@@ -152,3 +152,41 @@ test('el simulador colorea cuota y ahorro como resultado y no muestra % financia
   assert.ok(appScript.includes('viablePayment'), 'la cuota debe evaluarse por capacidad mensual');
   assert.ok(appScript.includes('viableSavings'), 'el ahorro debe evaluarse por ahorro disponible');
 });
+
+test('el control para volver a toda la provincia usa un botón con icono antihorario', () => {
+  const start = appScript.indexOf('function addMapControls');
+  const end = appScript.indexOf('async function init()', start);
+  const resetControl = appScript.slice(start, end);
+
+  assert.ok(resetControl, 'app.js debe definir los controles del mapa');
+  assert.ok(!resetControl.includes('⤢'), 'el control no debe usar el símbolo ⤢');
+  assert.match(
+    resetControl,
+    /DomUtil\.create\(\s*'button'/,
+    'el control debe ser un botón nativo para ratón, táctil y teclado'
+  );
+  assert.match(
+    resetControl,
+    /<svg[^>]*aria-hidden="true"/,
+    'el icono decorativo debe ocultarse a lectores de pantalla'
+  );
+  assert.match(
+    resetControl,
+    /title\s*=\s*'Ver toda la provincia'/,
+    'debe mantenerse el texto de ayuda'
+  );
+  assert.match(
+    resetControl,
+    /aria-label['"],\s*'Ver toda la provincia'/,
+    'debe mantenerse el nombre accesible'
+  );
+  assert.match(
+    resetControl,
+    /map\.fitBounds\(state\.mapBounds/,
+    'debe restablecer la extensión provincial'
+  );
+  assert.ok(
+    !/state\.(cp|municipio)\s*=/.test(resetControl),
+    'no debe alterar la selección de municipio ni código postal'
+  );
+});

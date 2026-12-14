@@ -1227,7 +1227,7 @@ body.legal-page {
 }
 
 .leaflet-control-zoom a,
-.map-reset-control a {
+.map-reset-control button {
   width: 32px;
   height: 32px;
   line-height: 32px;
@@ -1238,18 +1238,37 @@ body.legal-page {
   border-bottom: 1px solid #e3edeb !important;
 }
 
+.map-reset-control button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .leaflet-control-zoom a:last-child,
-.map-reset-control a {
+.map-reset-control button {
   border-bottom: 0 !important;
 }
 
 .leaflet-control-zoom a:hover,
-.map-reset-control a:hover {
+.map-reset-control button:hover {
   background: #eef7f5 !important;
   color: var(--teal-dark) !important;
 }
 
-.map-reset-control a { font-size: 16px; }
+.map-reset-control button:focus-visible {
+  outline: 2px solid #17766e;
+  outline-offset: -2px;
+}
+
+.map-reset-control button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
 
 /* Pista de interacción bajo la leyenda del mapa. */
 .map-legend { flex-wrap: wrap; }
@@ -1286,7 +1305,7 @@ body.legal-page {
   .overview-grid .trend-panel { min-height: 320px; }
   .app-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
   .leaflet-control-zoom a,
-  .map-reset-control a { width: 36px; height: 36px; line-height: 36px; }
+  .map-reset-control button { width: 36px; height: 36px; line-height: 36px; }
 }
 /* ══════════════════════════════════════════════════════════════════════
    V17.1 · Corrección del layout móvil

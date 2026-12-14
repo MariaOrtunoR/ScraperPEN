@@ -1409,15 +1409,20 @@ function addMapControls(map) {
         'leaflet-bar leaflet-control map-reset-control'
       );
 
-      const link = L.DomUtil.create('a', '', box);
+      const button = L.DomUtil.create('button', '', box);
 
-      link.href = '#';
-      link.title = 'Ver toda la provincia';
-      link.setAttribute('role', 'button');
-      link.setAttribute('aria-label', 'Ver toda la provincia');
-      link.innerHTML = '⤢';
+      button.type = 'button';
+      button.title = 'Ver toda la provincia';
+      button.setAttribute('aria-label', 'Ver toda la provincia');
+      button.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>`;
 
-      L.DomEvent.on(link, 'click', event => {
+      L.DomEvent.on(button, 'click', event => {
         L.DomEvent.stop(event);
 
         if (state.mapBounds && state.mapBounds.isValid()) {
