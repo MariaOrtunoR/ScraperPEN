@@ -123,11 +123,14 @@ En la vista **Códigos postales**, el selector de municipio filtra el listado de
 
 En el mapa se puede arrastrar para desplazar la vista y ampliar con los botones `+` / `−`, con la pinza táctil o con `Ctrl/⌘` + rueda. La rueda o el trackpad sin modificador desplazan la página aunque el puntero esté sobre el mapa. Con el mapa enfocado, las teclas `+` / `−` y las flechas controlan el zoom y el desplazamiento. El botón de restablecer vista devuelve la extensión provincial sin cambiar el municipio ni el código postal seleccionados.
 
+En los gráficos de líneas de **Resumen** y **Códigos postales**, en pantalla táctil se puede deslizar el dedo horizontalmente para recorrer los puntos y ver el tooltip con el periodo y el valor; el tooltip se mantiene dentro del gráfico y se oculta al soltar. El gesto vertical sigue desplazando la página con normalidad. En escritorio se mantienen el hover, el foco y la navegación por teclado sobre los puntos.
+
 Al revisar el dashboard en local, comprueba también:
 
 - En los selectores de periodo, municipio y código postal, que las flechas e Inicio/Fin recorren las opciones, Enter o Espacio confirman, Escape cierra devolviendo el foco al botón y la opción activa permanece visible.
 - Que los KPI, el ranking, los ejes, los tooltips y el simulador muestran separador de miles en valores de cuatro cifras (por ejemplo, `3.317` y `12.345`), sin decimales añadidos a los KPI.
 - En una ventana de 390 px de ancho, que las tres secciones de la navegación se ven completas, la vista activa permanece visible y la página no adquiere desplazamiento horizontal.
+- En móvil o con emulación táctil, que deslizar horizontalmente sobre los gráficos de Resumen y Códigos postales actualiza el tooltip sin salirse del gráfico, que al soltar se oculta y que el gesto vertical continúa desplazando la página.
 
 ## 8. Actualizar los archivos publicados
 
