@@ -60,6 +60,7 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
   - Ranking de los cinco códigos postales principales.
 
 - **Códigos postales**
+  - Al abrir la vista se preseleccionan **Málaga** y el código postal **29010**.
   - Selector de municipio, selector de código postal y selector de periodo.
   - Los códigos postales disponibles se recalculan al cambiar de municipio; la selección mantiene siempre la pareja `(municipio, cp)` válida.
   - Los selectores funcionan con ratón, táctil y teclado (flechas, Inicio/Fin y Escape).
@@ -123,7 +124,7 @@ La exportación incluida en `web/data/datos_resumen.json` corresponde a la últi
 | Ubicaciones con datos en el JSON | 63 |
 | Periodo estadístico incluido | Junio de 2025 – septiembre de 2026 |
 
-El JSON contiene observaciones de **62 códigos postales** y una ubicación provincial. El catálogo incluye más códigos postales que los que tienen observaciones disponibles en la exportación. Por eso, el selector del dashboard muestra los códigos postales que tienen datos en el JSON; los códigos sin observaciones no aparecen como opciones de consulta.
+El JSON contiene observaciones de **62 códigos postales** y una ubicación provincial. El catálogo incluye más códigos postales que los que tienen observaciones disponibles en la exportación. Por eso, el selector del dashboard muestra los códigos postales del municipio seleccionado que tienen datos en el JSON; los códigos sin observaciones no aparecen como opciones de consulta.
 
 Estas cifras describen una copia concreta de la base de datos y pueden cambiar al actualizar el histórico y volver a generar la exportación.
 

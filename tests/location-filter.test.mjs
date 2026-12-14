@@ -113,6 +113,26 @@ test('sin datos para el municipio, la selección queda vacía y explicable', () 
   );
 });
 
+test('sin 29010, la preselección cae al primer CP de Málaga y luego al primer municipio', () => {
+  const withoutDefault = rows.filter(row => row.cp !== '29010');
+
+  assert.deepEqual(
+    resolvePostalSelection(withoutDefault, 'Málaga', '29010'),
+    {
+      municipio: 'Málaga',
+      cp: '29001'
+    }
+  );
+
+  assert.deepEqual(
+    resolvePostalSelection([rows[2]], 'Málaga', '29010'),
+    {
+      municipio: 'Ronda',
+      cp: '29400'
+    }
+  );
+});
+
 test('las filas se filtran por municipio y CP, sin mezclar homónimos', () => {
   const selected = postalRowsForLocation(homonyms, 'Marbella', '29600');
 

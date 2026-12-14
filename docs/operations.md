@@ -117,7 +117,7 @@ python -m http.server 8000 --directory web
 
 Abre `http://localhost:8000` en el navegador. No abras `index.html` directamente desde el explorador de archivos: la aplicación necesita cargar el JSON y el GeoJSON mediante peticiones HTTP.
 
-En la vista **Códigos postales**, el selector de municipio filtra el listado de códigos postales. Al cambiar de municipio se conserva el código postal si pertenece al nuevo municipio; en caso contrario se selecciona el primero disponible y se recalculan el periodo, los indicadores, el gráfico y el mapa. La vista de resumen provincial no se ve afectada por este filtro.
+En la vista **Códigos postales**, el selector de municipio filtra el listado de códigos postales. Al abrir la vista se preseleccionan **Málaga** y el CP **29010**, con el periodo más reciente disponible. Si el 29010 no existiera en la exportación, se elige el primer CP de Málaga; si el municipio tampoco tuviera datos, se usa el primer municipio disponible. Al cambiar de municipio se conserva el código postal si pertenece al nuevo municipio; en caso contrario se selecciona el primero disponible y se recalculan el periodo, los indicadores, el gráfico y el mapa. La vista de resumen provincial no se ve afectada por este filtro.
 
 ## 8. Actualizar los archivos publicados
 
@@ -129,7 +129,8 @@ Cuando se incorporen nuevas observaciones:
 4. Ejecuta `python -m src.ExportWebData`.
 5. Comprueba que se ha actualizado `web/data/datos_resumen.json`.
 6. Abre el dashboard en local y revisa los indicadores, gráficos y mapa.
-7. Incorpora al repositorio los cambios de los archivos web que correspondan.
+7. Si has modificado `web/assets/css/styles.css`, `web/assets/js/app.js` o `web/assets/js/location-filter.js`, actualiza el parámetro `?v=` de `web/index.html` antes de publicar. Así se evita que el navegador reutilice una versión antigua del código.
+8. Incorpora al repositorio los cambios de los archivos web que correspondan.
 
 El archivo `web/data/malaga.geojson` debe permanecer en la ruta esperada por la aplicación.
 
