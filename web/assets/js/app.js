@@ -14,6 +14,7 @@ const {
 
 const state = {
   data: [], geojson: null, map: null, mapBounds: null, geoLayer: null, mapLoading: false,
+  mapLegendCP: '', mapSelectionPanel: null,
   view: 'resumen',
   summaryPeriod: '', municipio: 'Málaga', cp: '29010', cpPeriod: '',
   summaryMetric: 'importe_medio',
@@ -60,23 +61,6 @@ const decimalFormat = new Intl.NumberFormat('es-ES', {
 const percentFormat = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 1
 });
-
-// Versión corta para los ejes en pantallas estrechas: 1,2 M · 850 mil.
-function compactNumber(value) {
-  if (!Number.isFinite(value)) return '';
-
-  const abs = Math.abs(value);
-
-  if (abs >= 1e6) {
-    return `${decimalFormat.format(value / 1e6)} M`;
-  }
-
-  if (abs >= 1e3) {
-    return `${numberFormat.format(Math.round(value / 1e3))} mil`;
-  }
-
-  return numberFormat.format(Math.round(value));
-}
 
 const metricConfig = {
   precio_m2: {
@@ -204,11 +188,42 @@ function setupPicker({
 
   const format = formatOption || shortPeriod;
 
+  // Mantiene el listbox dentro del ancho visible aunque el selector esté
+  // pegado a un borde de la pantalla en móvil.
+  const fitMenu = () => {
+    if (!root.classList.contains('open')) return;
+
+    menu.style.left = '';
+    menu.style.right = '';
+
+    const rootRect = root.getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth;
+    const margin = 8;
+    let left = menuRect.left;
+
+    if (left < margin) {
+      left = margin;
+    }
+
+    if (left + menuRect.width > viewportWidth - margin) {
+      left = Math.max(
+        margin,
+        viewportWidth - margin - menuRect.width
+      );
+    }
+
+    menu.style.left = `${Math.round(left - rootRect.left)}px`;
+    menu.style.right = 'auto';
+  };
+
   const setOpen = open => {
     root.classList.toggle('open', open);
     trigger.setAttribute('aria-expanded', String(open));
 
-    if (!open) {
+    if (open) {
+      fitMenu();
+    } else {
       optionButtons().forEach(button => button.classList.remove('active'));
     }
   };
@@ -366,6 +381,8 @@ function setupPicker({
     }
   });
 
+  window.addEventListener('resize', fitMenu);
+
   refresh();
 
   return refresh;
@@ -401,6 +418,7 @@ function setupPickers() {
     getSelected: () => state.municipio,
 
     setSelected: value => {
+      hideMapLegend();
       applyPostalSelection(
         resolvePostalSelection(state.data, value, state.cp)
       );
@@ -423,6 +441,7 @@ function setupPickers() {
     getSelected: () => state.cp,
 
     setSelected: value => {
+      hideMapLegend();
       state.cp = value;
 
       const periods = availablePeriods(rowsForCP());
@@ -584,6 +603,54 @@ function monthlySeries(rows, key) {
   return result;
 }
 
+// Calcula un paso redondo (1, 2 o 5 por una potencia de 10) y un límite
+// superior estrictamente mayor que el máximo de la serie, de modo que queden
+// entre 4 y 6 marcas legibles sin que el dato más alto toque el borde.
+function niceAxisScale(maxValue) {
+  const max = Math.max(1, Number(maxValue) || 0);
+  let best = null;
+
+  for (let exponent = 0; exponent <= 15; exponent++) {
+    const magnitude = 10 ** exponent;
+
+    for (const multiplier of [1, 2, 5]) {
+      const step = multiplier * magnitude;
+      const upper = (Math.floor(max / step + 1e-9) + 1) * step;
+      const tickCount = Math.round(upper / step) + 1;
+
+      if (tickCount < 4 || tickCount > 6) continue;
+
+      const score = Math.abs(tickCount - 5);
+
+      if (
+        !best ||
+        score < best.score ||
+        (score === best.score && step < best.step)
+      ) {
+        best = { step, upper, score };
+      }
+    }
+  }
+
+  if (!best) {
+    const step = Math.max(1, Math.round(max / 2));
+    best = {
+      step,
+      upper: (Math.floor(max / step) + 1) * step,
+      score: 0
+    };
+  }
+
+  const count = Math.round(best.upper / best.step);
+  const values = [];
+
+  for (let i = 0; i <= count; i++) {
+    values.push(Number((i * best.step).toPrecision(12)));
+  }
+
+  return { step: best.step, upper: best.upper, values };
+}
+
 function drawLine(element, series, metric, trend = []) {
   if (!element) return;
 
@@ -604,19 +671,22 @@ function drawLine(element, series, metric, trend = []) {
   const height = Math.max(Math.round(rect.height) || 330, 200);
   const narrow = width < 480;
 
-  const margin = {
-    left: narrow ? 54 : 74,
-    right: 16,
-    top: 16,
-    bottom: narrow ? 34 : 42
-  };
-
   const valid = series.filter(item =>
     typeof item.value === 'number' && Number.isFinite(item.value)
   );
 
   const max = Math.max(...valid.map(item => item.value), 1);
-  const high = max * 1.1;
+  const scale = niceAxisScale(max);
+  const high = scale.upper;
+  const tickLabels = scale.values.map(value => numberFormat.format(value));
+  const longestTick = Math.max(...tickLabels.map(label => label.length));
+
+  const margin = {
+    left: narrow ? Math.max(54, Math.round(longestTick * 6.4) + 16) : 74,
+    right: 16,
+    top: 16,
+    bottom: narrow ? 34 : 42
+  };
 
   const x = i =>
     margin.left +
@@ -628,8 +698,7 @@ function drawLine(element, series, metric, trend = []) {
     height - margin.bottom -
     v / high * (height - margin.top - margin.bottom);
 
-  const ticks = [0, 1, 2, 3].map(i => {
-    const value = high * i / 3;
+  const ticks = scale.values.map((value, index) => {
     const yy = y(value);
 
     return `
@@ -638,7 +707,7 @@ function drawLine(element, series, metric, trend = []) {
         x2="${width - margin.right}" y2="${yy}"/>
       <text class="chart-label"
         x="${margin.left - 9}" y="${yy + 3}"
-        text-anchor="end">${narrow ? compactNumber(value) : numberFormat.format(value)}</text>
+        text-anchor="end">${tickLabels[index]}</text>
     `;
   }).join('');
 
@@ -1027,7 +1096,7 @@ function buildSimulationRows(options) {
   );
 
   const maxPayment =
-    availableSalary * clampNumber(options.maxRatio, 0, 100) / 100;
+    availableSalary * clampNumber(options.maxRatio, 0, 40) / 100;
 
   if (max < min) {
     return { rows: [], total: 0, truncated: false, min, max, step };
@@ -1039,7 +1108,7 @@ function buildSimulationRows(options) {
 
   const months = Math.max(
     1,
-    Math.round(clampNumber(options.years, 1, 50) * 12)
+    Math.round(clampNumber(options.years, 1, 40) * 12)
   );
   const monthlyRate = clampNumber(options.rate, 0, 30) / 100 / 12;
   const financedRatio = clampNumber(options.financed, 0, 100) / 100;
@@ -1131,13 +1200,161 @@ function renderSimulation() {
   `).join('');
 }
 
+function setupSimulationHelp() {
+  const buttons = [...document.querySelectorAll('[data-sim-help]')];
+
+  if (!buttons.length) return;
+
+  const entries = buttons.map(button => ({
+    button,
+    help: $(button.getAttribute('aria-controls')),
+    pinned: false
+  })).filter(entry => entry.help);
+
+  let active = null;
+
+  const position = entry => {
+    if (!entry.help || entry.help.hidden) return;
+
+    const buttonRect = entry.button.getBoundingClientRect();
+    const field = entry.button.closest('.simulation-field');
+    const fieldRect = field
+      ? field.getBoundingClientRect()
+      : buttonRect;
+    const helpRect = entry.help.getBoundingClientRect();
+    const margin = 8;
+    const maxLeft = Math.max(
+      margin,
+      window.innerWidth - helpRect.width - margin
+    );
+    const rightSide = buttonRect.right + 8;
+    const leftSide = buttonRect.left - helpRect.width - 8;
+    let left;
+    let top;
+
+    // El popover nace pegado al icono de información. Si a la derecha no
+    // cabe, se coloca a su izquierda; en pantallas muy estrechas cae debajo
+    // (o encima) del campo, siempre sin desplazar el formulario.
+    if (rightSide + helpRect.width <= window.innerWidth - margin) {
+      left = rightSide;
+      top = buttonRect.top + buttonRect.height / 2 - 18;
+    } else if (leftSide >= margin) {
+      left = leftSide;
+      top = buttonRect.top + buttonRect.height / 2 - 18;
+    } else {
+      left = Math.min(Math.max(margin, buttonRect.left - 8), maxLeft);
+      top = fieldRect.bottom + 6;
+
+      if (top + helpRect.height > window.innerHeight - margin) {
+        const above = fieldRect.top - helpRect.height - 6;
+        top = above >= margin
+          ? above
+          : Math.max(margin, window.innerHeight - helpRect.height - margin);
+      }
+    }
+
+    top = Math.max(
+      margin,
+      Math.min(top, window.innerHeight - helpRect.height - margin)
+    );
+
+    entry.help.style.left = `${Math.round(left)}px`;
+    entry.help.style.top = `${Math.round(top)}px`;
+  };
+
+  const closeEntry = entry => {
+    if (!entry) return;
+
+    entry.help.hidden = true;
+    entry.button.setAttribute('aria-expanded', 'false');
+    entry.pinned = false;
+    entry.help.style.left = '';
+    entry.help.style.top = '';
+
+    if (active === entry) active = null;
+  };
+
+  const openEntry = (entry, pinned) => {
+    if (!entry) return;
+
+    entries.forEach(other => {
+      if (other !== entry) closeEntry(other);
+    });
+
+    entry.pinned = Boolean(pinned);
+    entry.help.hidden = false;
+    entry.button.setAttribute('aria-expanded', 'true');
+    active = entry;
+    position(entry);
+  };
+
+  entries.forEach(entry => {
+    const { button, help } = entry;
+
+    button.addEventListener('mouseenter', () => {
+      if (!entry.pinned) openEntry(entry, false);
+    });
+
+    button.addEventListener('mouseleave', () => {
+      if (!entry.pinned) closeEntry(entry);
+    });
+
+    button.addEventListener('focus', () => {
+      if (!entry.pinned) openEntry(entry, false);
+    });
+
+    button.addEventListener('blur', () => {
+      closeEntry(entry);
+    });
+
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (entry.pinned) {
+        closeEntry(entry);
+      } else {
+        openEntry(entry, true);
+      }
+    });
+
+    button.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeEntry(entry);
+      }
+    });
+  });
+
+  document.addEventListener('click', event => {
+    if (active && !event.target.closest('[data-sim-help]')) {
+      closeEntry(active);
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && active) {
+      closeEntry(active);
+    }
+  });
+
+  const reposition = () => {
+    if (active && !active.help.hidden) {
+      position(active);
+    }
+  };
+
+  window.addEventListener('resize', reposition);
+  window.addEventListener('scroll', reposition, { passive: true, capture: true });
+}
+
 function setupSimulation() {
   const fields = [
     { id: 'sim-salary', key: 'salary', min: 0 },
     { id: 'sim-fixed-expenses', key: 'fixedExpenses', min: 0 },
     { id: 'sim-savings', key: 'savings', min: 0 },
-    { id: 'sim-max-ratio', key: 'maxRatio', min: 0, max: 100 },
-    { id: 'sim-years', key: 'years', min: 1, max: 50 },
+    { id: 'sim-max-ratio', key: 'maxRatio', min: 0, max: 40 },
+    { id: 'sim-years', key: 'years', min: 1, max: 40 },
     { id: 'sim-rate', key: 'rate', min: 0, max: 30 },
     { id: 'sim-financed', key: 'financed', min: 0, max: 100 },
     { id: 'sim-itp-rate', key: 'itpRate', min: 0, max: 30 },
@@ -1147,12 +1364,39 @@ function setupSimulation() {
     { id: 'sim-price-step', key: 'priceStep', min: 1000 }
   ];
 
+  const rangeOutputs = {
+    'sim-max-ratio': 'sim-max-ratio-value',
+    'sim-years': 'sim-years-value'
+  };
+
+  const updateRangeOutput = input => {
+    const output = $(rangeOutputs[input.id] || '');
+
+    if (output) {
+      output.textContent = input.value;
+    }
+
+    if (input.type === 'range') {
+      const min = Number(input.min) || 0;
+      const max = Number(input.max) || 100;
+      const progress = max > min
+        ? (Number(input.value) - min) / (max - min) * 100
+        : 0;
+
+      input.style.setProperty(
+        '--range-progress',
+        `${Math.max(0, Math.min(100, progress))}%`
+      );
+    }
+  };
+
   fields.forEach(field => {
     const input = $(field.id);
 
     if (!input) return;
 
     input.value = state.simulation[field.key];
+    updateRangeOutput(input);
 
     input.addEventListener('input', () => {
       const raw = input.value.trim().replace(',', '.');
@@ -1164,6 +1408,7 @@ function setupSimulation() {
       }
 
       state.simulation[field.key] = value;
+      updateRangeOutput(input);
       renderSimulation();
     });
 
@@ -1173,6 +1418,7 @@ function setupSimulation() {
 
       if (raw === '' || !Number.isFinite(value)) {
         input.value = state.simulation[field.key];
+        updateRangeOutput(input);
         return;
       }
 
@@ -1184,10 +1430,12 @@ function setupSimulation() {
 
       state.simulation[field.key] = normalized;
       input.value = normalized;
+      updateRangeOutput(input);
       renderSimulation();
     });
   });
 
+  setupSimulationHelp();
   renderSimulation();
 }
 
@@ -1449,6 +1697,75 @@ function featureCP(feature) {
   return String(feature?.properties?.COD_POSTAL ?? '').padStart(5, '0');
 }
 
+function usesTouchMapLegend() {
+  return typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: none), (pointer: coarse)').matches;
+}
+
+function hideMapLegend() {
+  state.mapLegendCP = '';
+
+  if (state.mapSelectionPanel) {
+    state.mapSelectionPanel.hidden = true;
+  }
+}
+
+function updateMapLegendPanel(values, metric) {
+  const panel = state.mapSelectionPanel;
+  const cp = state.mapLegendCP;
+
+  if (!panel) return;
+
+  if (!cp) {
+    panel.hidden = true;
+    return;
+  }
+
+  const value = values.has(cp) ? values.get(cp) : null;
+
+  panel.querySelector('.map-selection-title').textContent = `CP ${cp}`;
+  panel.querySelector('.map-selection-value').textContent = value === null
+    ? 'Sin datos'
+    : metric.format(value);
+  panel.hidden = false;
+}
+
+function createMapLegendPanel(container) {
+  const panel = document.createElement('div');
+  panel.className = 'map-selection';
+  panel.hidden = true;
+  panel.setAttribute('role', 'status');
+  panel.setAttribute('aria-live', 'polite');
+
+  const title = document.createElement('strong');
+  title.className = 'map-selection-title';
+
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'map-selection-close';
+  close.setAttribute('aria-label', 'Cerrar leyenda del código postal');
+  close.textContent = '×';
+
+  const value = document.createElement('span');
+  value.className = 'map-selection-value';
+
+  const header = document.createElement('div');
+  header.className = 'map-selection-header';
+  header.append(title, close);
+  panel.append(header, value);
+
+  close.addEventListener('click', event => {
+    event.stopPropagation();
+    hideMapLegend();
+  });
+
+  L.DomEvent.disableClickPropagation(panel);
+  L.DomEvent.disableScrollPropagation(panel);
+  container.appendChild(panel);
+
+  return panel;
+}
+
 function renderMap() {
   if (!state.map || !state.geojson) return;
 
@@ -1467,22 +1784,31 @@ function renderMap() {
     state.map.removeLayer(state.geoLayer);
   }
 
-  state.geoLayer = L.geoJSON(state.geojson, {
-    style: feature => {
-      const value = values.has(featureCP(feature))
-        ? values.get(featureCP(feature))
-        : null;
+  const styleFor = feature => {
+    const cp = featureCP(feature);
+    const value = values.has(cp) ? values.get(cp) : null;
+    const selected = Boolean(state.cp) && cp === String(state.cp);
 
-      return {
-        color: themeColor('--map-border', '#ffffff'),
-        weight: 0.8,
-        opacity: 1,
-        fillColor: interpolateColor(value, max),
-        fillOpacity: 0.88
-      };
-    },
+    return {
+      color: selected
+        ? themeColor('--map-hover', '#153d47')
+        : themeColor('--map-border', '#ffffff'),
+      weight: selected ? 2.4 : 0.8,
+      opacity: 1,
+      fillColor: interpolateColor(value, max),
+      fillOpacity: selected ? 0.96 : 0.88
+    };
+  };
+
+  state.geoLayer = L.geoJSON(state.geojson, {
+    style: styleFor,
+    bubblingMouseEvents: false,
 
     onEachFeature: (feature, layer) => {
+      if (layer.options) {
+        layer.options.bubblingMouseEvents = false;
+      }
+
       const cp = featureCP(feature);
 
       const value = values.has(cp)
@@ -1511,17 +1837,35 @@ function renderMap() {
         },
 
         mouseout: event => {
-          state.geoLayer.resetStyle(event.target);
+          event.target.setStyle(styleFor(event.target.feature));
         },
 
-        click: () => {
+        click: event => {
+          if (
+            event &&
+            event.originalEvent &&
+            typeof event.originalEvent.stopPropagation === 'function'
+          ) {
+            event.originalEvent.stopPropagation();
+          }
+
+          const touch = usesTouchMapLegend();
           const location = locationForPostalCode(
             state.data,
             cp,
             state.municipio
           );
 
-          if (!location) return;
+          if (!location) {
+            if (touch) {
+              state.mapLegendCP = cp;
+              updateMapLegendPanel(values, metric);
+            }
+
+            return;
+          }
+
+          state.mapLegendCP = touch ? cp : '';
 
           applyPostalSelection(location);
 
@@ -1532,6 +1876,8 @@ function renderMap() {
       });
     }
   }).addTo(state.map);
+
+  updateMapLegendPanel(values, metric);
 }
 
 async function initMap() {
@@ -1587,6 +1933,14 @@ async function initMap() {
 
   const container = state.map.getContainer();
   const wheelScope = container.parentElement || container;
+
+  state.mapSelectionPanel = createMapLegendPanel(container);
+
+  state.map.on('click', () => {
+    if (state.mapLegendCP || (state.mapSelectionPanel && !state.mapSelectionPanel.hidden)) {
+      hideMapLegend();
+    }
+  });
 
   // La rueda y el trackpad solo amplían con Ctrl/⌘ (la pinza táctil también
   // envía Ctrl). Sin modificador el evento no llega a Leaflet y la página

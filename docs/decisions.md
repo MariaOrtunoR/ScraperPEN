@@ -89,6 +89,22 @@ En anchos móviles la navegación envuelve sus pestañas, evita recortes y marca
 
 Los gráficos de líneas de Resumen y de Códigos postales escuchan eventos pointer de tacto y lápiz sobre el SVG. Al deslizar el dedo se busca el punto con valor más cercano en horizontal, se resalta con la clase `active` y se actualiza el tooltip del periodo y la métrica, manteniéndolo dentro de los límites del contenedor. Los gestos principalmente verticales se dejan a la página para no bloquear el desplazamiento y `touch-action: pan-y` mantiene el scroll nativo. Al soltar o cancelar el gesto se oculta el tooltip y se limpia el punto activo. Los eventos de ratón se ignoran en esta capa para conservar el hover, el foco y la navegación por teclado en escritorio.
 
+## DEC-018. Marcas redondas y legibles en el eje Y de los gráficos
+
+Los gráficos de líneas de Resumen y Códigos postales calculan el eje Y con un paso redondo de 1, 2 o 5 por una potencia de 10, eligiendo el que produzca entre 4 y 6 marcas y redondeando el límite superior al siguiente múltiplo del paso para que el valor máximo de la serie quede por debajo de la última marca. Las marcas empiezan en cero y reutilizan el formato numérico con separador de miles; el margen izquierdo se adapta en pantallas estrechas al ancho de la etiqueta más larga. El cálculo se reaplica al cambiar de métrica, de ancho o de vista.
+
+## DEC-019. Leyenda persistente del CP en el mapa táctil
+
+En dispositivos sin hover, tocar un CP en el mapa muestra una leyenda persistente con el CP y su valor, que se mantiene visible hasta tocar otro CP, una zona vacía del mapa o el botón de cierre. El CP activo se resalta en el mapa y la leyenda se refresca después de volver a dibujar la capa GeoJSON que provoca el cambio de selección. Las capas desactivan la propagación de clics al mapa para que el toque en un CP no cierre la leyenda, y el panel se coloca en la esquina superior izquierda del mapa, separado de los controles de zoom y de la escala de color. En escritorio se conservan el hover y el tooltip de Leaflet.
+
+## DEC-020. Ayuda contextual accesible en el simulador
+
+Cada campo editable del simulador tiene un icono de información pequeño del tamaño del texto de su etiqueta, separado del elemento `label` para no activar ni enfocar el input; un pseudo-elemento amplía el área pulsable sin agrandar el icono. La explicación se asocia al control con `aria-describedby`, el botón declara nombre accesible, estado `aria-expanded` y relación `aria-controls`. La ayuda responde a hover, foco, Enter/Espacio, Escape, clic o toque, sin alterar el valor del campo. Se posiciona con `position: fixed` superpuesta al resto del contenido, pegada al lado del icono de información (o debajo/encima del campo si no cabe a los lados), sin recortarse ni desplazar el formulario. El porcentaje máximo de cuota y el plazo son deslizadores limitados a 40 % y 40 años respectivamente; el texto de ayuda aclara que el límite de endeudamiento lo decide el banco y que suele situarse entre el 30 % y el 35 %.
+
+## DEC-021. Auditoría responsive y ajustes táctiles
+
+Se revisaron las vistas de Resumen, Códigos postales y Simulador en anchos de 320 a 1440 px, en vertical y horizontal, comprobando ausencia de desplazamiento horizontal, menús dentro del viewport, mapa con altura utilizable y redibujado de gráficos al cambiar el tamaño. Se corrigió el desbordamiento por la izquierda de los menús de filtros en móvil ajustándolos dinámicamente al viewport, se hizo que la ayuda del simulador se superponga sin desplazar el formulario y se ampliaron los objetivos táctiles de selectores, botones de métricas, controles del mapa, navegación y enlaces del pie. Los detalles de comprobación se recogen en `docs/operations.md`.
+
 ## Actualización de este documento
 
 Cuando cambie una regla estructural, se debe actualizar la decisión correspondiente y revisar los documentos de arquitectura, base de datos, diccionario de datos y operaciones.

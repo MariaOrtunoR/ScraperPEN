@@ -355,3 +355,141 @@ test('los gráficos de líneas permiten deslizar el dedo en móvil sin bloquear 
     'el punto activo debe compartir el resaltado del hover'
   );
 });
+
+test('los gráficos usan marcas redondas en el eje Y con separador de miles', () => {
+  const scaleStart = appScript.indexOf('function niceAxisScale');
+  const scaleEnd = appScript.indexOf('function drawLine', scaleStart);
+  const scaleFn = appScript.slice(scaleStart, scaleEnd);
+  const drawStart = appScript.indexOf('function drawLine(');
+  const drawEnd = appScript.indexOf('const chartWatchers', drawStart);
+  const drawLine = appScript.slice(drawStart, drawEnd);
+
+  assert.ok(scaleFn, 'app.js debe calcular una escala redonda para el eje Y');
+  assert.ok(scaleFn.includes('[1, 2, 5]'), 'los pasos deben ser 1, 2 o 5 por una potencia de 10');
+  assert.ok(scaleFn.includes('tickCount < 4 || tickCount > 6'), 'deben quedar entre 4 y 6 marcas');
+  assert.ok(
+    scaleFn.includes('Math.floor(max / step + 1e-9) + 1'),
+    'el límite superior debe ser el siguiente múltiplo del paso'
+  );
+  assert.ok(drawLine.includes('niceAxisScale(max)'), 'drawLine debe usar la escala redonda');
+  assert.ok(drawLine.includes('scale.values.map'), 'las marcas deben recorrer la escala calculada');
+  assert.ok(drawLine.includes('tickLabels[index]'), 'cada marca debe usar su etiqueta formateada');
+  assert.ok(drawLine.includes('numberFormat.format(value)'), 'las marcas deben reutilizar el formato con separador de miles');
+  assert.ok(!drawLine.includes('max * 1.1'), 'no debe usarse el límite arbitrario anterior');
+  assert.ok(!drawLine.includes('high * i / 3'), 'no deben repartirse cuatro marcas arbitrarias');
+});
+
+test('el mapa táctil muestra una leyenda persistente del CP seleccionado', () => {
+  assert.ok(appScript.includes('function usesTouchMapLegend'), 'debe detectar dispositivos sin hover');
+  assert.ok(
+    appScript.includes("matchMedia('(hover: none), (pointer: coarse)')"),
+    'la detección debe basarse en hover y puntero grueso'
+  );
+  assert.ok(appScript.includes('mapLegendCP'), 'la leyenda debe conservar el CP activo');
+  assert.ok(appScript.includes("panel.className = 'map-selection'"), 'debe existir un panel de leyenda del CP');
+  assert.ok(
+    appScript.includes('Cerrar leyenda del código postal'),
+    'la leyenda debe ofrecer un control de cierre accesible'
+  );
+  assert.ok(appScript.includes('updateMapLegendPanel(values, metric)'), 'la leyenda debe refrescarse tras redibujar el mapa');
+  assert.ok(appScript.includes('bubblingMouseEvents: false'), 'el clic en un CP no debe cerrar la leyenda al llegar al mapa');
+  assert.match(appScript, /state\.map\.on\('click',[\s\S]*?hideMapLegend\(\)/, 'tocar una zona vacía debe cerrar la leyenda');
+  assert.ok(appScript.includes("themeColor('--map-hover'"), 'el CP seleccionado debe resaltarse en el mapa');
+  assert.ok(appScript.includes('layer.bindTooltip('), 'el hover de escritorio debe conservar el tooltip');
+  assert.match(stylesCss, /\.map-selection\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?top:\s*10px;[\s\S]*?left:\s*10px;/, 'la leyenda debe situarse en la esquina libre del mapa');
+  assert.match(stylesCss, /\.map-selection\[hidden\]\s*\{[\s\S]*?display:\s*none/, 'la leyenda debe poder ocultarse');
+});
+
+test('el simulador añade iconos de ayuda accesibles a todos sus campos', () => {
+  const fields = [
+    'sim-salary',
+    'sim-fixed-expenses',
+    'sim-savings',
+    'sim-max-ratio',
+    'sim-years',
+    'sim-rate',
+    'sim-financed',
+    'sim-itp-rate',
+    'sim-fixed-costs',
+    'sim-price-min',
+    'sim-price-max',
+    'sim-price-step'
+  ];
+
+  assert.equal(
+    (indexHtml.match(/data-sim-help/g) || []).length,
+    fields.length,
+    'cada campo editable debe tener un icono de información'
+  );
+
+  const labels = [...indexHtml.matchAll(/<label\b[\s\S]*?<\/label>/g)].map(match => match[0]);
+
+  labels.forEach(label => {
+    assert.ok(!label.includes('data-sim-help'), 'el icono no debe estar dentro del label para no enfocar el input');
+  });
+
+  fields.forEach(id => {
+    const infoId = `${id}-info`;
+    const helpId = `${id}-help`;
+
+    assert.match(indexHtml, new RegExp(`id="${infoId}"[^>]*data-sim-help`), `falta el icono de ${id}`);
+    assert.match(indexHtml, new RegExp(`id="${infoId}"[^>]*aria-label="[^"]+"`), `el icono de ${id} debe tener nombre accesible`);
+    assert.match(indexHtml, new RegExp(`id="${infoId}"[^>]*aria-expanded="false"`), `el icono de ${id} debe declarar su estado`);
+    assert.match(indexHtml, new RegExp(`id="${infoId}"[^>]*aria-controls="${helpId}"`), `el icono de ${id} debe controlar su explicación`);
+    assert.match(indexHtml, new RegExp(`id="${helpId}"[^>]*role="tooltip"`), `falta la explicación de ${id}`);
+    assert.match(indexHtml, new RegExp(`id="${id}"[^>]*aria-describedby="${helpId}"`), `la explicación debe asociarse al control ${id}`);
+  });
+
+  assert.match(indexHtml, /Suma de los salarios netos mensuales/, 'la ayuda del sueldo debe aclarar que se suman los salarios de quienes solicitan la hipoteca');
+  assert.match(indexHtml, /préstamos, seguros/, 'la ayuda de gastos fijos debe mencionar préstamos y seguros');
+  assert.match(indexHtml, /Límite de endeudamiento que establece el banco/, 'la ayuda de la cuota debe explicar que lo fija el banco');
+  assert.match(indexHtml, /entre el 30 % y el 35 %/, 'la ayuda de la cuota debe indicar el rango habitual');
+  assert.match(indexHtml, /hasta un 40 %/, 'la ayuda de la cuota debe indicar el máximo editable');
+  assert.ok(!indexHtml.includes('amortización francesa'), 'la ayuda del interés no debe explicar el cálculo');
+  assert.match(indexHtml, /7 % general de Andalucía/, 'la ayuda del ITP debe aclarar el valor por defecto');
+  assert.match(indexHtml, /Diferencia entre escenarios consecutivos/, 'la ayuda del salto debe explicar su efecto');
+  assert.match(indexHtml, /Porcentaje del precio de la vivienda que cubre la hipoteca/, 'la ayuda de financiado debe explicar el campo');
+
+  assert.ok(appScript.includes('function setupSimulationHelp'), 'app.js debe gestionar la ayuda del simulador');
+  assert.ok(appScript.includes("button.addEventListener('mouseenter'"), 'la ayuda debe abrirse al pasar el cursor');
+  assert.ok(appScript.includes("button.addEventListener('mouseleave'"), 'la ayuda debe cerrarse al retirar el cursor');
+  assert.ok(appScript.includes("button.addEventListener('focus'"), 'la ayuda debe abrirse con el foco de teclado');
+  assert.ok(appScript.includes("button.addEventListener('click'"), 'la ayuda debe alternarse con clic o toque');
+  assert.ok(appScript.includes("event.key === 'Escape'"), 'Escape debe cerrar la ayuda');
+  assert.ok(appScript.includes('event.preventDefault()'), 'el icono no debe activar el campo asociado');
+  assert.ok(appScript.includes('entry.help.hidden = false'), 'la ayuda debe mostrarse sin alterar el valor del campo');
+  assert.ok(appScript.includes('setupSimulationHelp();'), 'la ayuda debe conectarse al iniciar el simulador');
+  assert.ok(!appScript.includes('revealHelp'), 'la ayuda no debe provocar desplazamientos al abrirse');
+  assert.match(stylesCss, /\.simulation-help\s*\{[\s\S]*?position:\s*fixed;/, 'la ayuda debe superponerse sin desplazar el formulario');
+  assert.ok(!/\.simulation-help\s*\{[^}]*position:\s*static/.test(stylesCss), 'la ayuda no debe pasar a flujo en móvil');
+  assert.ok(appScript.includes('const rightSide = buttonRect.right + 8'), 'el popover debe anclarse junto al icono de información');
+  assert.match(stylesCss, /\.simulation-info\s*\{[\s\S]*?width:\s*13px;[\s\S]*?height:\s*13px;/, 'el icono debe ser pequeño como el texto');
+  assert.match(stylesCss, /\.simulation-info::before\s*\{[\s\S]*?inset:\s*-7px;/, 'el área pulsable debe ampliarse sin agrandar el icono');
+  assert.match(stylesCss, /\.simulation-help\[hidden\]\s*\{[\s\S]*?display:\s*none/, 'la ayuda debe respetar el estado oculto');
+  assert.match(stylesCss, /\.simulation-help\s*\{[\s\S]*?background:\s*var\(--tooltip-bg\);[\s\S]*?color:\s*var\(--ink\);/, 'la ayuda debe usar los colores del tema');
+  assert.match(stylesCss, /html\[data-theme="dark"\]\s*\{[\s\S]*?--tooltip-bg:[\s\S]*?--tooltip-border:/, 'el tema oscuro debe definir los colores de la ayuda');
+});
+
+test('el porcentaje de cuota y el plazo son deslizadores con límites del banco y 40 años', () => {
+  assert.match(indexHtml, /id="sim-max-ratio"[^>]*type="range"[^>]*min="0"[^>]*max="40"[^>]*step="1"[^>]*value="35"/, 'el porcentaje máximo de cuota debe ser un deslizador de 0 a 40 % con 35 % por defecto');
+  assert.match(indexHtml, /id="sim-years"[^>]*type="range"[^>]*min="1"[^>]*max="40"[^>]*step="1"[^>]*value="30"/, 'el plazo debe ser un deslizador de 1 a 40 años');
+  assert.match(indexHtml, /id="sim-max-ratio-value"[^>]*for="sim-max-ratio"[^>]*>35</, 'el deslizador de cuota debe mostrar su valor');
+  assert.match(indexHtml, /id="sim-years-value"[^>]*for="sim-years"[^>]*>30</, 'el deslizador de plazo debe mostrar su valor');
+  assert.ok(appScript.includes("'sim-max-ratio': 'sim-max-ratio-value'"), 'app.js debe sincronizar el valor del deslizador de cuota');
+  assert.ok(appScript.includes("'sim-years': 'sim-years-value'"), 'app.js debe sincronizar el valor del deslizador de plazo');
+  assert.ok(appScript.includes('clampNumber(options.maxRatio, 0, 40)'), 'el cálculo debe limitar la cuota al 40 %');
+  assert.ok(appScript.includes('clampNumber(options.years, 1, 40)'), 'el cálculo debe limitar el plazo a 40 años');
+  assert.match(stylesCss, /\.simulation-input input\[type="range"\]/, 'los deslizadores deben tener estilos propios');
+});
+
+test('la auditoría responsive mantiene menús dentro de pantalla y objetivos táctiles cómodos', () => {
+  assert.ok(appScript.includes('const fitMenu'), 'los listbox deben ajustarse al viewport');
+  assert.ok(
+    appScript.includes('menu.style.left = `${Math.round(left - rootRect.left)}px`'),
+    'el menú debe desplazarse horizontalmente si sobresale'
+  );
+  assert.ok(appScript.includes("window.addEventListener('resize', fitMenu)"), 'el menú debe reajustarse al cambiar el tamaño');
+  assert.match(stylesCss, /\.period-menu\s*\{[\s\S]*?max-width:\s*calc\(100vw - 16px\)/, 'los menús no deben superar el ancho visible');
+  assert.match(stylesCss, /@media \(max-width: 760px\), \(pointer: coarse\)/, 'debe haber reglas táctiles específicas');
+  assert.match(stylesCss, /\.leaflet-touch \.leaflet-control-zoom a,[\s\S]*?\.leaflet-touch \.map-reset-control button\s*\{[\s\S]*?width:\s*36px;[\s\S]*?height:\s*36px;/, 'los controles del mapa deben ampliarse en pantallas táctiles');
+});

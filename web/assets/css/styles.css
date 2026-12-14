@@ -2872,3 +2872,324 @@ html[data-theme="dark"] .skip-link {
     margin-left: 0;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   V21 · Leyenda persistente del mapa y ayuda del simulador
+   ══════════════════════════════════════════════════════════════════════ */
+
+.map-selection {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 800;
+  max-width: calc(100% - 20px);
+  padding: 8px 10px;
+  border: 1px solid var(--tooltip-border);
+  border-radius: 10px;
+  background: var(--tooltip-bg);
+  box-shadow: var(--tooltip-shadow);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.map-selection[hidden] {
+  display: none !important;
+}
+
+.map-selection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.map-selection-title {
+  color: var(--teal-dark);
+  font: 800 12px Manrope, sans-serif;
+}
+
+.map-selection-value {
+  display: block;
+  margin-top: 1px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.map-selection-close {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--tooltip-border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--teal-dark);
+  font: 700 17px/1 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.map-selection-close:hover {
+  background: var(--switch-hover-bg);
+}
+
+.simulation-label-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.simulation-label-row .simulation-label {
+  min-width: 0;
+}
+
+.simulation-info {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin: 0 0 0 1px;
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  background: var(--control-bg);
+  color: var(--control-text);
+  line-height: 1;
+  cursor: help;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+/* Amplía el área pulsable sin agrandar visualmente la insignia. */
+.simulation-info::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+}
+
+.simulation-info:hover,
+.simulation-info[aria-expanded="true"] {
+  border-color: var(--field-focus-border);
+  background: var(--field-hover-bg);
+  color: var(--teal-dark);
+}
+
+.simulation-info:focus-visible {
+  outline-offset: 4px;
+}
+
+.simulation-info-icon {
+  display: block;
+  font: 800 8px/1 Manrope, sans-serif;
+  transform: translateY(-.25px);
+}
+
+.simulation-help {
+  position: fixed;
+  z-index: 70;
+  width: 240px;
+  max-width: calc(100vw - 16px);
+  padding: 10px 12px;
+  border: 1px solid var(--tooltip-border);
+  border-radius: 10px;
+  background: var(--tooltip-bg);
+  box-shadow: var(--tooltip-shadow);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+
+.simulation-help[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .simulation-info::before {
+    inset: -8px;
+  }
+}
+
+/* Deslizadores del porcentaje máximo de cuota y del plazo. */
+.simulation-input input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 33px;
+  padding: 0 64px 0 11px;
+  border: 1px solid var(--field-border);
+  border-radius: 9px;
+  background: var(--field-bg);
+  cursor: pointer;
+  outline: none;
+}
+
+.simulation-input input[type="range"]:hover {
+  border-color: var(--field-hover-border);
+  background: var(--field-hover-bg);
+}
+
+.simulation-input input[type="range"]:focus {
+  border-color: var(--field-focus-border);
+  background: var(--field-hover-bg);
+  box-shadow: 0 0 0 3px var(--field-focus-ring);
+}
+
+.simulation-input input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--teal) 0,
+    var(--teal) var(--range-progress, 0%),
+    var(--field-border) var(--range-progress, 0%),
+    var(--field-border) 100%
+  );
+}
+
+.simulation-input input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(22, 54, 62, .18);
+  cursor: grab;
+}
+
+.simulation-input input[type="range"]::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--field-border);
+}
+
+.simulation-input input[type="range"]::-moz-range-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--teal);
+}
+
+.simulation-input input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: grab;
+}
+
+.simulation-unit output {
+  color: var(--field-text);
+  font: 700 12px 'DM Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .map-selection {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+  }
+
+  .map-selection-close {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   V22 · Ajustes de la auditoría responsive
+
+   - Los menús de los selectores nunca sobresalen del viewport.
+   - Los objetivos táctiles de navegación, filtros, gráficos, mapa y pie
+     tienen un área mínima cómoda en móvil y pantallas táctiles.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.period-menu {
+  max-width: calc(100vw - 16px);
+}
+
+.period-trigger {
+  min-height: 30px;
+}
+
+.metric-button {
+  min-height: 32px;
+}
+
+.text-action {
+  min-height: 32px;
+  padding: 6px 3px;
+}
+
+.app-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+}
+
+.leaflet-touch .leaflet-control-zoom a,
+.leaflet-touch .map-reset-control button {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .period-trigger {
+    min-height: 38px;
+  }
+
+  .overview-grid .metric-button,
+  .map-metric-switch .metric-button {
+    min-height: 38px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .period-option {
+    min-height: 38px;
+  }
+
+  .nav-link {
+    min-height: 40px;
+    height: auto;
+  }
+
+  .theme-toggle {
+    min-height: 38px;
+    height: auto;
+  }
+
+  .text-action {
+    min-height: 38px;
+    padding: 8px 4px;
+  }
+
+  .app-footer a {
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .leaflet-touch .leaflet-control-zoom a,
+  .leaflet-touch .map-reset-control button {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+  }
+
+  .map-reset-control button svg {
+    width: 20px;
+    height: 20px;
+  }
+}

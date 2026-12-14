@@ -7,10 +7,10 @@
   <title>Mercado inmobiliario de la provincia de Málaga · ScraperPEN</title>
   <script src="assets/js/theme.js?v=20261214b"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261214h">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261214j">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="assets/js/location-filter.js?v=20261214" defer></script>
-  <script src="assets/js/app.js?v=20261214g" defer></script>
+  <script src="assets/js/app.js?v=20261214j" defer></script>
 </head>
 <body>
 <div class="app-shell">
@@ -96,75 +96,123 @@
           </div>
 
           <div class="simulation-form" id="simulation-form">
-            <label class="simulation-field" for="sim-salary">
-              <span class="simulation-label">Sueldo neto mensual</span>
-              <span class="simulation-input"><input id="sim-salary" type="number" min="0" step="50" value="1800" inputmode="decimal"><span class="simulation-unit">€</span></span>
-            </label>
+            <div class="simulation-field">
+              <div class="simulation-label-row">
+                <label class="simulation-label" for="sim-salary">Sueldo neto mensual</label>
+                <button class="simulation-info" type="button" id="sim-salary-info" data-sim-help aria-label="Información sobre el sueldo neto mensual" aria-describedby="sim-salary-help" aria-expanded="false" aria-controls="sim-salary-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+              </div>
+              <span class="simulation-input"><input id="sim-salary" type="number" min="0" step="50" value="1800" inputmode="decimal" aria-describedby="sim-salary-help"><span class="simulation-unit">€</span></span>
+              <span class="simulation-help" id="sim-salary-help" role="tooltip" hidden>Suma de los salarios netos mensuales de todas las personas que van a solicitar la hipoteca. Se usa para calcular la cuota máxima que podéis pagar.</span>
+            </div>
 
-            <label class="simulation-field" for="sim-fixed-expenses">
-              <span class="simulation-label">Gastos fijos mensuales</span>
-              <span class="simulation-input"><input id="sim-fixed-expenses" type="number" min="0" step="50" value="0" inputmode="decimal"><span class="simulation-unit">€</span></span>
-            </label>
+            <div class="simulation-field">
+              <div class="simulation-label-row">
+                <label class="simulation-label" for="sim-fixed-expenses">Gastos fijos mensuales</label>
+                <button class="simulation-info" type="button" id="sim-fixed-expenses-info" data-sim-help aria-label="Información sobre los gastos fijos mensuales" aria-describedby="sim-fixed-expenses-help" aria-expanded="false" aria-controls="sim-fixed-expenses-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+              </div>
+              <span class="simulation-input"><input id="sim-fixed-expenses" type="number" min="0" step="50" value="0" inputmode="decimal" aria-describedby="sim-fixed-expenses-help"><span class="simulation-unit">€</span></span>
+              <span class="simulation-help" id="sim-fixed-expenses-help" role="tooltip" hidden>Gastos mensuales ya comprometidos, como préstamos, seguros u otros recibos fijos. Se restan de la suma de salarios netos antes de aplicar el porcentaje máximo de cuota.</span>
+            </div>
 
-            <label class="simulation-field" for="sim-savings">
-              <span class="simulation-label">Ahorro actual</span>
-              <span class="simulation-input"><input id="sim-savings" type="number" min="0" step="1000" value="25000" inputmode="decimal"><span class="simulation-unit">€</span></span>
-            </label>
+            <div class="simulation-field">
+              <div class="simulation-label-row">
+                <label class="simulation-label" for="sim-savings">Ahorro actual</label>
+                <button class="simulation-info" type="button" id="sim-savings-info" data-sim-help aria-label="Información sobre el ahorro actual" aria-describedby="sim-savings-help" aria-expanded="false" aria-controls="sim-savings-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+              </div>
+              <span class="simulation-input"><input id="sim-savings" type="number" min="0" step="1000" value="25000" inputmode="decimal" aria-describedby="sim-savings-help"><span class="simulation-unit">€</span></span>
+              <span class="simulation-help" id="sim-savings-help" role="tooltip" hidden>Dinero ahorrado disponible para pagar la entrada y los gastos de compra. La tabla marca como viable por ahorro cuando el ahorro mínimo no supera esta cantidad.</span>
+            </div>
 
-            <label class="simulation-field" for="sim-max-ratio">
-              <span class="simulation-label">Porcentaje máximo de cuota</span>
-              <span class="simulation-input"><input id="sim-max-ratio" type="number" min="0" max="100" step="1" value="35" inputmode="decimal"><span class="simulation-unit">%</span></span>
-            </label>
+            <div class="simulation-field">
+              <div class="simulation-label-row">
+                <label class="simulation-label" for="sim-max-ratio">Porcentaje máximo de cuota</label>
+                <button class="simulation-info" type="button" id="sim-max-ratio-info" data-sim-help aria-label="Información sobre el porcentaje máximo de cuota" aria-describedby="sim-max-ratio-help" aria-expanded="false" aria-controls="sim-max-ratio-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+              </div>
+              <span class="simulation-input"><input id="sim-max-ratio" type="range" min="0" max="40" step="1" value="35" aria-describedby="sim-max-ratio-help"><span class="simulation-unit"><output id="sim-max-ratio-value" for="sim-max-ratio">35</output> %</span></span>
+              <span class="simulation-help" id="sim-max-ratio-help" role="tooltip" hidden>Límite de endeudamiento que establece el banco para la cuota mensual. Suele situarse entre el 30 % y el 35 %; aquí se permite hasta un 40 % como referencia, pero el porcentaje final lo decide la entidad.</span>
+            </div>
 
-            <label class="simulation-field" for="sim-years">
-              <span class="simulation-label">Plazo</span>
-              <span class="simulation-input"><input id="sim-years" type="number" min="1" max="50" step="1" value="30" inputmode="numeric"><span class="simulation-unit">años</span></span>
-            </label>
+            <div class="simulation-field">
+              <div class="simulation-label-row">
+                <label class="simulation-label" for="sim-years">Plazo</label>
+                <button class="simulation-info" type="button" id="sim-years-info" data-sim-help aria-label="Información sobre el plazo de la hipoteca" aria-describedby="sim-years-help" aria-expanded="false" aria-controls="sim-years-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+              </div>
+              <span class="simulation-input"><input id="sim-years" type="range" min="1" max="40" step="1" value="30" aria-describedby="sim-years-help"><span class="simulation-unit"><output id="sim-years-value" for="sim-years">30</output> años</span></span>
+              <span class="simulation-help" id="sim-years-help" role="tooltip" hidden>Duración de la hipoteca en años (entre 1 y 40). Un plazo mayor reduce la cuota mensual, aunque aumenta los intereses totales.</span>
+            </div>
 
-            <label class="simulation-field" for="sim-rate">
-              <span class="simulation-label">Interés anual</span>
-              <span class="simulation-input"><input id="sim-rate" type="number" min="0" max="30" step="0.1" value="3" inputmode="decimal"><span class="simulation-unit">%</span></span>
-            </label>
+            <div class="simulation-field">
+              <div class="simulation-label-row">
+                <label class="simulation-label" for="sim-rate">Interés anual</label>
+                <button class="simulation-info" type="button" id="sim-rate-info" data-sim-help aria-label="Información sobre el interés anual" aria-describedby="sim-rate-help" aria-expanded="false" aria-controls="sim-rate-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+              </div>
+              <span class="simulation-input"><input id="sim-rate" type="number" min="0" max="30" step="0.1" value="3" inputmode="decimal" aria-describedby="sim-rate-help"><span class="simulation-unit">%</span></span>
+              <span class="simulation-help" id="sim-rate-help" role="tooltip" hidden>Tipo de interés anual de la hipoteca que te ofrece el banco (por ejemplo, 3 %). Cuanto mayor sea, más alta será la cuota mensual.</span>
+            </div>
 
-            <label class="simulation-field" for="sim-financed">
-              <span class="simulation-label">Financiado</span>
-              <span class="simulation-input"><input id="sim-financed" type="number" min="0" max="100" step="1" value="80" inputmode="decimal"><span class="simulation-unit">%</span></span>
-            </label>
+            <div class="simulation-field">
+              <div class="simulation-label-row">
+                <label class="simulation-label" for="sim-financed">Financiado</label>
+                <button class="simulation-info" type="button" id="sim-financed-info" data-sim-help aria-label="Información sobre el porcentaje financiado" aria-describedby="sim-financed-help" aria-expanded="false" aria-controls="sim-financed-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+              </div>
+              <span class="simulation-input"><input id="sim-financed" type="number" min="0" max="100" step="1" value="80" inputmode="decimal" aria-describedby="sim-financed-help"><span class="simulation-unit">%</span></span>
+              <span class="simulation-help" id="sim-financed-help" role="tooltip" hidden>Porcentaje del precio de la vivienda que cubre la hipoteca. El resto se paga como entrada: con un 80 % financiado, la entrada es el 20 %.</span>
+            </div>
           </div>
 
           <div class="simulation-range simulation-costs">
             <div class="simulation-range-heading"><span>Gastos de compra</span><small>Estimación</small></div>
             <div class="simulation-range-grid simulation-costs-grid">
-              <label class="simulation-field simulation-range-field" for="sim-itp-rate">
-                <span class="simulation-label">ITP / impuesto</span>
-                <span class="simulation-input"><input id="sim-itp-rate" type="number" min="0" max="30" step="0.5" value="7" inputmode="decimal"><span class="simulation-unit">%</span></span>
-              </label>
-              <label class="simulation-field simulation-range-field" for="sim-fixed-costs">
-                <span class="simulation-label">Notaría y otros</span>
-                <span class="simulation-input"><input id="sim-fixed-costs" type="number" min="0" step="100" value="1500" inputmode="numeric"><span class="simulation-unit">€</span></span>
-              </label>
+              <div class="simulation-field simulation-range-field">
+                <div class="simulation-label-row">
+                  <label class="simulation-label" for="sim-itp-rate">ITP / impuesto</label>
+                  <button class="simulation-info" type="button" id="sim-itp-rate-info" data-sim-help aria-label="Información sobre el ITP" aria-describedby="sim-itp-rate-help" aria-expanded="false" aria-controls="sim-itp-rate-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+                </div>
+                <span class="simulation-input"><input id="sim-itp-rate" type="number" min="0" max="30" step="0.5" value="7" inputmode="decimal" aria-describedby="sim-itp-rate-help"><span class="simulation-unit">%</span></span>
+                <span class="simulation-help" id="sim-itp-rate-help" role="tooltip" hidden>Impuesto de Transmisiones Patrimoniales que se aplica al precio de la vivienda. Por defecto se usa el 7 % general de Andalucía; ajústalo si tu caso tiene otro tipo.</span>
+              </div>
+              <div class="simulation-field simulation-range-field">
+                <div class="simulation-label-row">
+                  <label class="simulation-label" for="sim-fixed-costs">Notaría y otros</label>
+                  <button class="simulation-info" type="button" id="sim-fixed-costs-info" data-sim-help aria-label="Información sobre notaría y otros gastos" aria-describedby="sim-fixed-costs-help" aria-expanded="false" aria-controls="sim-fixed-costs-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+                </div>
+                <span class="simulation-input"><input id="sim-fixed-costs" type="number" min="0" step="100" value="1500" inputmode="numeric" aria-describedby="sim-fixed-costs-help"><span class="simulation-unit">€</span></span>
+                <span class="simulation-help" id="sim-fixed-costs-help" role="tooltip" hidden>Importe fijo estimado de notaría, registro y gestoría. Se suma al ITP sobre el precio para calcular los gastos de compra.</span>
+              </div>
             </div>
           </div>
 
           <div class="simulation-range">
             <div class="simulation-range-heading"><span>Rango de precios</span><small>Máximo 60 escenarios</small></div>
             <div class="simulation-range-grid">
-              <label class="simulation-field simulation-range-field" for="sim-price-min">
-                <span class="simulation-label">Desde</span>
-                <span class="simulation-input"><input id="sim-price-min" type="number" min="0" step="1000" value="180000" inputmode="numeric"><span class="simulation-unit">€</span></span>
-              </label>
-              <label class="simulation-field simulation-range-field" for="sim-price-max">
-                <span class="simulation-label">Hasta</span>
-                <span class="simulation-input"><input id="sim-price-max" type="number" min="0" step="1000" value="280000" inputmode="numeric"><span class="simulation-unit">€</span></span>
-              </label>
-              <label class="simulation-field simulation-range-field" for="sim-price-step">
-                <span class="simulation-label">Salto</span>
-                <span class="simulation-input"><input id="sim-price-step" type="number" min="1000" step="1000" value="10000" inputmode="numeric"><span class="simulation-unit">€</span></span>
-              </label>
+              <div class="simulation-field simulation-range-field">
+                <div class="simulation-label-row">
+                  <label class="simulation-label" for="sim-price-min">Desde</label>
+                  <button class="simulation-info" type="button" id="sim-price-min-info" data-sim-help aria-label="Información sobre el precio mínimo" aria-describedby="sim-price-min-help" aria-expanded="false" aria-controls="sim-price-min-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+                </div>
+                <span class="simulation-input"><input id="sim-price-min" type="number" min="0" step="1000" value="180000" inputmode="numeric" aria-describedby="sim-price-min-help"><span class="simulation-unit">€</span></span>
+                <span class="simulation-help" id="sim-price-min-help" role="tooltip" hidden>Precio más bajo del rango de viviendas que se simula. Debe ser menor o igual que el precio máximo.</span>
+              </div>
+              <div class="simulation-field simulation-range-field">
+                <div class="simulation-label-row">
+                  <label class="simulation-label" for="sim-price-max">Hasta</label>
+                  <button class="simulation-info" type="button" id="sim-price-max-info" data-sim-help aria-label="Información sobre el precio máximo" aria-describedby="sim-price-max-help" aria-expanded="false" aria-controls="sim-price-max-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+                </div>
+                <span class="simulation-input"><input id="sim-price-max" type="number" min="0" step="1000" value="280000" inputmode="numeric" aria-describedby="sim-price-max-help"><span class="simulation-unit">€</span></span>
+                <span class="simulation-help" id="sim-price-max-help" role="tooltip" hidden>Precio más alto del rango de viviendas que se simula. La tabla muestra como máximo 60 escenarios.</span>
+              </div>
+              <div class="simulation-field simulation-range-field">
+                <div class="simulation-label-row">
+                  <label class="simulation-label" for="sim-price-step">Salto</label>
+                  <button class="simulation-info" type="button" id="sim-price-step-info" data-sim-help aria-label="Información sobre el salto entre escenarios" aria-describedby="sim-price-step-help" aria-expanded="false" aria-controls="sim-price-step-help"><span class="simulation-info-icon" aria-hidden="true">i</span></button>
+                </div>
+                <span class="simulation-input"><input id="sim-price-step" type="number" min="1000" step="1000" value="10000" inputmode="numeric" aria-describedby="sim-price-step-help"><span class="simulation-unit">€</span></span>
+                <span class="simulation-help" id="sim-price-step-help" role="tooltip" hidden>Diferencia entre escenarios consecutivos de precio (por ejemplo, de 180.000 € a 190.000 €). Un salto mayor reduce el número de filas de la tabla.</span>
+              </div>
             </div>
           </div>
 
-          <p class="simulation-note">La cuota máxima parte del sueldo neto menos los gastos fijos. ITP y gastos de compra son ajustables; no incluye gastos de inmobiliaria (si los hubiera), tasación ni seguros.</p>
+          <p class="simulation-note">La cuota máxima parte de la suma de salarios netos menos los gastos fijos; el límite de endeudamiento lo decide el banco (habitualmente entre el 30 % y el 35 %). ITP y gastos de compra son ajustables; no incluye gastos de inmobiliaria (si los hubiera), tasación ni seguros.</p>
         </article>
 
         <article class="panel simulation-results-panel">

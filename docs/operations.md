@@ -123,14 +123,34 @@ En la vista **Códigos postales**, el selector de municipio filtra el listado de
 
 En el mapa se puede arrastrar para desplazar la vista y ampliar con los botones `+` / `−`, con la pinza táctil o con `Ctrl/⌘` + rueda. La rueda o el trackpad sin modificador desplazan la página aunque el puntero esté sobre el mapa. Con el mapa enfocado, las teclas `+` / `−` y las flechas controlan el zoom y el desplazamiento. El botón de restablecer vista devuelve la extensión provincial sin cambiar el municipio ni el código postal seleccionados.
 
-En los gráficos de líneas de **Resumen** y **Códigos postales**, en pantalla táctil se puede deslizar el dedo horizontalmente para recorrer los puntos y ver el tooltip con el periodo y el valor; el tooltip se mantiene dentro del gráfico y se oculta al soltar. El gesto vertical sigue desplazando la página con normalidad. En escritorio se mantienen el hover, el foco y la navegación por teclado sobre los puntos.
+En los gráficos de líneas de **Resumen** y **Códigos postales**, en pantalla táctil se puede deslizar el dedo horizontalmente para recorrer los puntos y ver el tooltip con el periodo y el valor; el tooltip se mantiene dentro del gráfico y se oculta al soltar. El gesto vertical sigue desplazando la página con normalidad. En escritorio se mantienen el hover, el foco y la navegación por teclado sobre los puntos. El eje Y usa marcas redondas con separador de miles (por ejemplo, `0`, `1.000`, `2.000`, `3.000`) y el máximo de la serie queda por debajo de la marca superior, también al cambiar de métrica o de ancho.
+
+En el mapa, en escritorio el hover sigue mostrando el tooltip del CP. En emulación táctil o dispositivos sin hover, tocar un CP muestra una leyenda persistente con el CP y su valor, resalta el CP seleccionado y mantiene la leyenda hasta tocar otro CP, una zona vacía del mapa o el botón de cierre; el toque actualiza el selector, los KPI y el gráfico. La leyenda no se solapa con los controles de zoom ni con la escala de color y es legible a 390 px.
+
+En el **Simulador**, cada campo editable tiene un icono de información pequeño del tamaño de su etiqueta. Al pasar el cursor aparece la explicación superpuesta y al retirarlo se oculta; con teclado o toque se abre y se cierra con foco, Enter/Espacio, Escape o toque sin enfocar ni modificar el input ni desplazar el formulario. La ayuda se asocia al control para lectores de pantalla y muestra el texto completo sin recortarse en escritorio ni en móvil, en tema claro y oscuro. El porcentaje máximo de cuota y el plazo son deslizadores con máximo del 40 % (35 % por defecto) y 40 años respectivamente.
+
+### 7.1. Auditoría responsive
+
+La auditoría cubrió los anchos de 320, 360, 390, 414, 768, 1024, 1280 y 1440 px, en vertical y horizontal, en las vistas de Resumen, Códigos postales y Simulador. Se comprobaron navegación, filtros, KPI, gráficos, mapa y leyenda, ranking, tabla del simulador, pie, estados vacíos, menús abiertos, tooltips y mapa interactivo.
+
+Hallazgos corregidos:
+
+- Los menús de municipio, CP y periodo podían sobresalir por la izquierda en anchos de 320 a 390 px; ahora se reajustan al viewport al abrirse y al redimensionar.
+- Los disparadores de los selectores, botones de métricas, controles táctiles del mapa, navegación y enlaces del pie tenían áreas táctiles pequeñas; se ampliaron en móvil y dispositivos de puntero grueso.
+- La ayuda del simulador en móvil podía quedar parcialmente fuera del viewport o desplazar el formulario al abrirse; ahora se posiciona con `position: fixed` superpuesta y ajustada al viewport, sin mover el resto de campos.
+
+El resto de vistas no presentó desplazamiento horizontal y los gráficos se redibujan al cambiar el tamaño o girar el dispositivo. El mapa mantiene una altura utilizable y los controles y la escala quedan accesibles.
 
 Al revisar el dashboard en local, comprueba también:
 
-- En los selectores de periodo, municipio y código postal, que las flechas e Inicio/Fin recorren las opciones, Enter o Espacio confirman, Escape cierra devolviendo el foco al botón y la opción activa permanece visible.
+- En los selectores de periodo, municipio y código postal, que las flechas e Inicio/Fin recorren las opciones, Enter o Espacio confirman, Escape cierra devolviendo el foco al botón y la opción activa permanece visible, y que sus menús no sobresalen del viewport en 320 px.
 - Que los KPI, el ranking, los ejes, los tooltips y el simulador muestran separador de miles en valores de cuatro cifras (por ejemplo, `3.317` y `12.345`), sin decimales añadidos a los KPI.
+- Que las marcas del eje Y son redondas y legibles en las tres métricas y en ambas vistas, con la superior por encima del máximo.
 - En una ventana de 390 px de ancho, que las tres secciones de la navegación se ven completas, la vista activa permanece visible y la página no adquiere desplazamiento horizontal.
 - En móvil o con emulación táctil, que deslizar horizontalmente sobre los gráficos de Resumen y Códigos postales actualiza el tooltip sin salirse del gráfico, que al soltar se oculta y que el gesto vertical continúa desplazando la página.
+- En móvil con emulación táctil, que tocar un CP muestra la leyenda persistente con su valor, que cambia al tocar otro CP, que se cierra con el botón o tocando una zona vacía y que el CP seleccionado se distingue visualmente.
+- En el simulador, que cada icono de información se abre y cierra con hover, foco, Enter/Espacio, Escape y toque, sin modificar el valor ni enfocar el input ni mover el formulario, que el popover aparece junto al icono y que el texto se ve completo en ambos temas y anchos.
+- Que los deslizadores de porcentaje máximo de cuota y plazo muestran su valor, se mueven entre 0–40 % (35 % por defecto) y 1–40 años, y actualizan la tabla de escenarios.
 
 ## 8. Actualizar los archivos publicados
 
@@ -180,7 +200,7 @@ El dashboard se publica en GitHub Pages en `https://mariaortunor.github.io/Scrap
 node --test tests/*.test.mjs
 ```
 
-Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias, ausencia de consentimiento y almacenamiento de la preferencia de tema, y ofrece una vuelta al dashboard, que la analítica no usa cookies y que solo `theme.js` guarda la preferencia de tema, que el tema se aplica antes de los estilos y que el control es accesible, que la navegación incluye el simulador de compra con sus controles y su tabla de resultados y que el selector de municipio mantiene la identidad `(municipio, cp)` y recalcula los códigos disponibles, y que el mapa conserva el arrastre, la pinza táctil, el teclado, el zoom con `Ctrl/⌘` + rueda sin capturar el scroll de la página y el restablecimiento de la vista provincial. También comprueban el manejo de los selectores con teclado, el separador de miles, la exploración táctil de los gráficos de líneas sin bloquear el desplazamiento vertical y que la navegación móvil no recorte secciones. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
+Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias, ausencia de consentimiento y almacenamiento de la preferencia de tema, y ofrece una vuelta al dashboard, que la analítica no usa cookies y que solo `theme.js` guarda la preferencia de tema, que el tema se aplica antes de los estilos y que el control es accesible, que la navegación incluye el simulador de compra con sus controles y su tabla de resultados y que el selector de municipio mantiene la identidad `(municipio, cp)` y recalcula los códigos disponibles, y que el mapa conserva el arrastre, la pinza táctil, el teclado, el zoom con `Ctrl/⌘` + rueda sin capturar el scroll de la página y el restablecimiento de la vista provincial. También comprueban el manejo de los selectores con teclado, el separador de miles, la exploración táctil de los gráficos de líneas sin bloquear el desplazamiento vertical, las marcas redondas del eje Y, la leyenda persistente del CP en el mapa táctil, los iconos de ayuda accesibles de todos los campos del simulador con su popover superpuesto junto al icono, los deslizadores de cuota y plazo con sus límites, los objetivos táctiles y el ajuste de los menús al viewport, y que la navegación móvil no recorte secciones. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
 
 ### 11.2. Comprobación en producción
 

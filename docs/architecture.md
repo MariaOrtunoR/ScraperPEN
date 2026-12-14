@@ -78,7 +78,11 @@ El dashboard incluye un control accesible de tema claro y oscuro en la barra lat
 
 Los selectores personalizados de periodo, municipio y código postal usan roles de listbox y opción, mantienen el foco visible y desplazan la opción activa a la vista al recorrerla con teclado. Las cifras de la interfaz fuerzan el separador de miles con `useGrouping: 'always'`, incluidos los valores de cuatro cifras. En móvil la navegación envuelve sus pestañas en lugar de recortarlas y marca la vista activa con `aria-current="page"`.
 
-Los gráficos de líneas admiten exploración táctil mediante eventos pointer: al deslizar el dedo se resalta el punto válido más cercano en horizontal y se actualiza el tooltip dentro de los límites del gráfico. `touch-action: pan-y` deja libre el desplazamiento vertical de la página y, al soltar o cancelar el gesto, se oculta el tooltip y se limpia el punto activo. En escritorio se mantienen el hover, el foco y el teclado de los puntos.
+Los gráficos de líneas admiten exploración táctil mediante eventos pointer: al deslizar el dedo se resalta el punto válido más cercano en horizontal y se actualiza el tooltip dentro de los límites del gráfico. `touch-action: pan-y` deja libre el desplazamiento vertical de la página y, al soltar o cancelar el gesto, se oculta el tooltip y se limpia el punto activo. En escritorio se mantienen el hover, el foco y el teclado de los puntos. El eje Y se calcula con un paso redondo (1, 2 o 5 por una potencia de 10) para obtener entre 4 y 6 marcas legibles, con el límite superior en el siguiente múltiplo del paso y formato con separador de miles.
+
+En el mapa, los dispositivos sin hover (`hover: none` o puntero grueso) muestran al tocar un CP una leyenda persistente dentro del propio mapa con el CP y su valor. La leyenda se actualiza tras redibujar la capa GeoJSON, resalta el CP activo y solo se cierra al tocar otro CP, una zona vacía del mapa o el botón de cierre. En escritorio se mantiene el tooltip asociado a cada capa y el hover.
+
+El simulador incorpora un icono de información pequeño junto a cada campo editable. El marcado separa la etiqueta del botón para que interactuar con la ayuda no enfoque ni modifique el input; la explicación se asocia al control mediante `aria-describedby`. La ayuda se abre con hover, foco, Enter/Espacio o toque, se cierra con Escape, al salir o al tocar fuera, y se posiciona con `position: fixed` superpuesta al resto del contenido, pegada al lado del icono de información (o debajo/encima del campo si no cabe a los lados), sin recortarse ni desplazar el formulario.
 
 La medición de audiencia se realiza con Cloudflare Web Analytics desde el beacon de `web/index.html`. No utiliza cookies ni almacenamiento local; el único almacenamiento local propio del dashboard es la preferencia técnica de tema, que no contiene datos personales. La página de privacidad enlazada desde el pie explica ambos aspectos.
 
@@ -148,12 +152,15 @@ El simulador es independiente de `datos_resumen.json`: funciona con las variable
 - **Entrada:** precio menos la parte financiada.
 - **Hipoteca:** precio multiplicado por el porcentaje financiado.
 - **Gastos de compra:** ITP sobre el precio más un importe fijo de notaría, registro y gestoría. Por defecto se usa el 7 % general de Andalucía y 1.500 €, ambos ajustables.
-- **Cuota máxima:** sueldo neto menos gastos fijos mensuales, multiplicado por el porcentaje máximo de cuota.
-- **Cuota mensual:** sistema de amortización francés a partir del plazo y del interés anual.
+- **Sueldo neto mensual:** suma de los salarios netos de todas las personas que solicitan la hipoteca.
+- **Cuota máxima:** suma de salarios netos de quienes solicitan la hipoteca menos los gastos fijos mensuales (préstamos, seguros, etc.), multiplicado por el porcentaje máximo de cuota. El porcentaje se elige con un deslizador entre 0 y 40 % (35 % por defecto), como referencia del límite de endeudamiento que suele fijar el banco en el 30–35 %.
+- **Cuota mensual:** sistema de amortización francés a partir del plazo (deslizador de 1 a 40 años) y del interés anual.
 - **Viabilidad por cuota:** la cuota mensual no supera la cuota máxima.
 - **Viabilidad por ahorro:** la entrada más los gastos de compra no supera el ahorro actual.
 - **Ahorro mínimo:** suma de la entrada y los gastos de compra.
 
 Las dos últimas columnas de la tabla, cuota y ahorro, se colorean en verde o rojo según cada criterio.
+
+Cada campo editable del simulador incluye una ayuda contextual accesible que explica su significado y su efecto en el cálculo, coherente con las fórmulas anteriores: el sueldo neto es la suma de salarios de quienes solicitan la hipoteca, los gastos fijos incluyen préstamos y seguros, la cuota se limita hasta el 40 % como referencia del límite que decide el banco, el ITP por defecto aplica el 7 % general de Andalucía y el salto es la diferencia entre escenarios consecutivos de precio.
 
 El rango se limita a 60 escenarios para mantener la tabla legible y el cálculo inmediato en el navegador. El cálculo no incluye tasación, seguros ni tipos reducidos de ITP.
