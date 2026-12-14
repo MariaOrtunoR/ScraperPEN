@@ -67,6 +67,7 @@ La información provincial se consulta directamente en el portal. No se calcula 
 | `web/privacidad.html` | Política de privacidad y descripción de la analítica sin cookies. |
 | `web/assets/css/styles.css` | Diseño, distribución y estilos adaptables. |
 | `web/assets/js/app.js` | Carga los datos, gestiona filtros, calcula indicadores, dibuja gráficos y mapa y resuelve el simulador de compra. |
+| `web/assets/js/location-filter.js` | Mantiene la identidad `(municipio, cp)`, calcula los municipios y códigos disponibles y corrige selecciones inválidas. |
 | `web/data/datos_resumen.json` | Datos estadísticos que consume el dashboard. |
 | `web/data/malaga.geojson` | Geometrías de los códigos postales representados en el mapa. |
 
@@ -82,6 +83,8 @@ Cada ubicación se identifica mediante la combinación `(municipio, cp)`.
 - La provincia se representa como `municipio = 'Málaga'`, `cp = 'Todos'` y `tipo_ambito = 'provincia'`.
 
 La fila provincial es independiente de los códigos postales. Esta separación evita mezclar el dato oficial provincial con los valores particulares de cada CP.
+
+El dashboard respeta esta identidad en la vista de códigos postales: el selector de municipio reduce los códigos disponibles y las consultas se filtran siempre por la pareja `(municipio, cp)`, no solo por el código postal.
 
 ## 5. Cuentas y control de consultas
 

@@ -116,6 +116,32 @@ test('el simulador declara variables, rango de precios y tabla de resultados', (
   assert.match(indexHtml, /id="sim-price-max"[^>]*value="280000"/, 'el precio máximo por defecto debe ser 280.000 €');
 });
 
+test('la vista de códigos postales ofrece el filtro de municipio antes del CP', () => {
+  const municipioPosition = indexHtml.indexOf('id="municipio-picker"');
+  const cpPosition = indexHtml.indexOf('id="cp-picker"');
+
+  assert.ok(municipioPosition >= 0, 'falta el selector de municipio');
+  assert.ok(cpPosition >= 0, 'falta el selector de código postal');
+  assert.ok(municipioPosition < cpPosition, 'el municipio debe aparecer a la izquierda del CP');
+
+  ['municipio-trigger', 'municipio-menu', 'municipio-chip'].forEach(id => {
+    assert.ok(indexHtml.includes(`id="${id}"`), `falta el control ${id}`);
+  });
+
+  const helperPosition = indexHtml.indexOf('assets/js/location-filter.js');
+  const appPosition = indexHtml.indexOf('assets/js/app.js');
+
+  assert.ok(helperPosition >= 0, 'falta el módulo de filtrado por ubicación');
+  assert.ok(helperPosition < appPosition, 'el módulo de ubicación debe cargarse antes de app.js');
+});
+
+test('el dashboard filtra los códigos postales por municipio', () => {
+  assert.ok(appScript.includes('municipalitiesWithPostalData'), 'app.js debe listar los municipios con datos');
+  assert.ok(appScript.includes('postalCodesForMunicipality'), 'app.js debe recalcular los CP del municipio');
+  assert.ok(appScript.includes('resolvePostalSelection'), 'app.js debe corregir selecciones de CP inválidas');
+  assert.ok(appScript.includes('postalRowsForLocation'), 'app.js debe filtrar las filas por municipio y CP');
+});
+
 test('el simulador colorea cuota y ahorro como resultado y no muestra % financiado', () => {
   assert.ok(!indexHtml.includes('% Financiado</th>'), 'la tabla no debe mostrar la columna % financiado');
   assert.ok(appScript.includes('viablePayment'), 'la cuota debe evaluarse por capacidad mensual');

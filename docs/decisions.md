@@ -63,6 +63,8 @@ Las observaciones y los intentos se conservan. Las transformaciones reconstruyen
 - `ProcessData.py`: transformación.
 - `ExportWebData.py`: exportación para la web.
 - `web/`: presentación y visualización.
+- `web/assets/js/app.js`: carga de datos, estado de la vista, gráficos y mapa.
+- `web/assets/js/location-filter.js`: selección coherente de `(municipio, cp)` y opciones de los filtros.
 
 ## DEC-014. Medir la audiencia con Cloudflare Web Analytics
 

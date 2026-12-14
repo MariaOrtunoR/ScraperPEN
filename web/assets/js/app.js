@@ -4,10 +4,18 @@
 const DATA_URL = 'data/datos_resumen.json';
 const GEO_URL = 'data/malaga.geojson';
 
+const {
+  municipalitiesWithPostalData,
+  postalCodesForMunicipality,
+  resolvePostalSelection,
+  postalRowsForLocation,
+  locationForPostalCode
+} = window.LocationFilter;
+
 const state = {
   data: [], geojson: null, map: null, mapBounds: null, geoLayer: null, mapLoading: false,
   view: 'resumen',
-  summaryPeriod: '', cp: '29001', cpPeriod: '',
+  summaryPeriod: '', municipio: 'Málaga', cp: '29001', cpPeriod: '',
   summaryMetric: 'importe_medio',
   cpMetric: 'importe_medio',
   mapMetric: 'importe_medio',
@@ -81,10 +89,14 @@ const metricConfig = {
   }
 };
 
-function rowsForCP(cp = state.cp) {
-  return state.data
-    .filter(row => row.tipo_ambito === 'cp' && String(row.cp) === String(cp))
-    .sort((a, b) => a.periodo.localeCompare(b.periodo));
+function rowsForCP(cp = state.cp, municipio = state.municipio) {
+  return postalRowsForLocation(state.data, municipio, cp);
+}
+
+function applyPostalSelection({ municipio, cp }) {
+  state.municipio = municipio;
+  state.cp = cp;
+  state.cpPeriod = availablePeriods(rowsForCP())[0] || '';
 }
 
 function provincialRows() {
@@ -171,6 +183,7 @@ function setupPicker({
   getOptions,
   getSelected,
   setSelected,
+  formatOption,
   onChange
 }) {
   const root = $(rootId);
@@ -180,13 +193,40 @@ function setupPicker({
 
   if (!root || !trigger || !menu || !chip) return;
 
+  trigger.setAttribute('aria-controls', menuId);
+
+  const format = formatOption || shortPeriod;
+
+  const setOpen = open => {
+    root.classList.toggle('open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+  };
+
+  const optionButtons = () =>
+    [...menu.querySelectorAll('.period-option')];
+
+  const openWithFocus = direction => {
+    setOpen(true);
+
+    const buttons = optionButtons();
+
+    if (!buttons.length) return;
+
+    const selected = buttons.find(
+      button => button.getAttribute('aria-selected') === 'true'
+    );
+
+    const target =
+      selected || (direction < 0 ? buttons[buttons.length - 1] : buttons[0]);
+
+    target.focus();
+  };
+
   const refresh = () => {
     const options = getOptions();
     const selected = getSelected();
 
-    chip.textContent = root.classList.contains('cp-picker')
-      ? selected
-      : shortPeriod(selected);
+    chip.textContent = format(selected);
 
     menu.replaceChildren();
 
@@ -199,17 +239,15 @@ function setupPicker({
       button.setAttribute('role', 'option');
       button.setAttribute('aria-selected', String(value === selected));
 
-      button.textContent = root.classList.contains('cp-picker')
-        ? value
-        : shortPeriod(value);
+      button.textContent = format(value);
 
       button.addEventListener('click', () => {
         setSelected(value);
 
-        root.classList.remove('open');
-        trigger.setAttribute('aria-expanded', 'false');
+        setOpen(false);
 
         refresh();
+        trigger.focus();
         onChange();
       });
 
@@ -218,14 +256,64 @@ function setupPicker({
   };
 
   trigger.addEventListener('click', () => {
-    const open = root.classList.toggle('open');
-    trigger.setAttribute('aria-expanded', String(open));
+    setOpen(!root.classList.contains('open'));
+  });
+
+  trigger.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      openWithFocus(event.key === 'ArrowDown' ? 1 : -1);
+    }
+
+    if (event.key === 'Escape') {
+      setOpen(false);
+    }
+  });
+
+  menu.addEventListener('keydown', event => {
+    const buttons = optionButtons();
+    const index = buttons.indexOf(document.activeElement);
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false);
+      trigger.focus();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      setOpen(false);
+      return;
+    }
+
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (!buttons.length) return;
+
+    let next;
+
+    if (event.key === 'Home') {
+      next = 0;
+    } else if (event.key === 'End') {
+      next = buttons.length - 1;
+    } else if (event.key === 'ArrowDown') {
+      next = index < 0 ? 0 : (index + 1) % buttons.length;
+    } else {
+      next = index < 0
+        ? buttons.length - 1
+        : (index - 1 + buttons.length) % buttons.length;
+    }
+
+    buttons[next].focus();
   });
 
   document.addEventListener('click', event => {
     if (!root.contains(event.target)) {
-      root.classList.remove('open');
-      trigger.setAttribute('aria-expanded', 'false');
+      setOpen(false);
     }
   });
 
@@ -233,6 +321,10 @@ function setupPicker({
 
   return refresh;
 }
+
+let refreshCPPeriod = () => {};
+let refreshCPPicker = () => {};
+let refreshMunicipalityPicker = () => {};
 
 function setupPickers() {
   setupPicker({
@@ -248,20 +340,37 @@ function setupPickers() {
     onChange: renderSummary
   });
 
-  setupPicker({
+  refreshMunicipalityPicker = setupPicker({
+    rootId: 'municipio-picker',
+    triggerId: 'municipio-trigger',
+    menuId: 'municipio-menu',
+    chipId: 'municipio-chip',
+
+    formatOption: value => value,
+
+    getOptions: () => municipalitiesWithPostalData(state.data),
+    getSelected: () => state.municipio,
+
+    setSelected: value => {
+      applyPostalSelection(
+        resolvePostalSelection(state.data, value, state.cp)
+      );
+
+      refreshCPPicker();
+    },
+
+    onChange: renderPostal
+  });
+
+  refreshCPPicker = setupPicker({
     rootId: 'cp-picker',
     triggerId: 'cp-trigger',
     menuId: 'cp-menu',
     chipId: 'cp-chip',
 
-    getOptions: () => [
-      ...new Set(
-        state.data
-          .filter(row => row.tipo_ambito === 'cp')
-          .map(row => String(row.cp))
-      )
-    ].sort(),
+    formatOption: value => value,
 
+    getOptions: () => postalCodesForMunicipality(state.data, state.municipio),
     getSelected: () => state.cp,
 
     setSelected: value => {
@@ -289,8 +398,6 @@ function setupPickers() {
     onChange: renderPostal
   });
 }
-
-let refreshCPPeriod = () => {};
 
 function setupMetricButtons(selector, stateKey, renderFn) {
   document.querySelectorAll(selector).forEach(button => {
@@ -979,8 +1086,15 @@ function renderPostal() {
 
     showEmpty(
       $('cp-trend'),
-      'No hay datos para el código postal seleccionado.'
+      state.cp
+        ? `No hay datos para el código postal ${state.cp} de ${state.municipio}.`
+        : state.municipio
+          ? `No hay códigos postales con datos para ${state.municipio}.`
+          : 'No hay códigos postales con datos disponibles.'
     );
+
+    refreshCPPeriod();
+    renderMap();
 
     return;
   }
@@ -1050,18 +1164,38 @@ function mapValues(period, key = state.mapMetric) {
       const cp = String(row.cp);
 
       if (!grouped.has(cp)) {
-        grouped.set(cp, []);
+        grouped.set(cp, new Map());
       }
 
-      grouped.get(cp).push(row[key]);
+      const byMunicipio = grouped.get(cp);
+
+      if (!byMunicipio.has(row.municipio)) {
+        byMunicipio.set(row.municipio, []);
+      }
+
+      byMunicipio.get(row.municipio).push(row[key]);
     });
 
-  return new Map(
-    [...grouped].map(([cp, values]) => [
+  const values = new Map();
+
+  grouped.forEach((byMunicipio, cp) => {
+    // Un CP puede existir en varios municipios. Se usa el municipio activo;
+    // si no tiene datos, solo se pinta cuando la ubicación es inequívoca.
+    const selected = byMunicipio.has(state.municipio)
+      ? byMunicipio.get(state.municipio)
+      : byMunicipio.size === 1
+        ? [...byMunicipio.values()][0]
+        : null;
+
+    if (!selected) return;
+
+    values.set(
       cp,
-      values.reduce((a, b) => a + b, 0) / values.length
-    ])
-  );
+      selected.reduce((a, b) => a + b, 0) / selected.length
+    );
+  });
+
+  return values;
 }
 
 function interpolateColor(value, max) {
@@ -1170,20 +1304,24 @@ function renderMap() {
         },
 
         click: () => {
-          if (rowsForCP(cp).length) {
-            state.cp = cp;
-            state.cpPeriod = availablePeriods(rowsForCP())[0] || '';
+          const location = locationForPostalCode(
+            state.data,
+            cp,
+            state.municipio
+          );
 
-            refreshCPPicker();
-            renderPostal();
-          }
+          if (!location) return;
+
+          applyPostalSelection(location);
+
+          refreshMunicipalityPicker();
+          refreshCPPicker();
+          renderPostal();
         }
       });
     }
   }).addTo(state.map);
 }
-
-let refreshCPPicker = () => {};
 
 async function initMap() {
   if (state.map || state.mapLoading) return;
@@ -1314,37 +1452,17 @@ async function init() {
 
     state.data = json.datos;
 
-    const cpOptions = [
-      ...new Set(
-        state.data
-          .filter(row => row.tipo_ambito === 'cp')
-          .map(row => String(row.cp))
-      )
-    ];
+    const selection = resolvePostalSelection(
+      state.data,
+      state.municipio,
+      state.cp
+    );
 
-    if (!cpOptions.includes(state.cp)) {
-      state.cp = cpOptions.sort()[0] || '';
-    }
+    applyPostalSelection(selection);
 
     state.summaryPeriod = availablePeriods(provincialRows())[0] || '';
-    state.cpPeriod = availablePeriods(rowsForCP())[0] || '';
 
     setupPickers();
-
-    refreshCPPicker = () => {
-      $('cp-chip').textContent = state.cp;
-
-      $('cp-menu').querySelectorAll('.period-option').forEach(button => {
-        const active = button.textContent === state.cp;
-
-        button.classList.toggle('selected', active);
-        button.setAttribute('aria-selected', String(active));
-      });
-
-      if (refreshCPPeriod) {
-        refreshCPPeriod();
-      }
-    };
 
     setupMetricButtons('[data-metric]', 'summaryMetric', renderSummary);
     setupMetricButtons('[data-cp-metric]', 'cpMetric', renderPostal);

@@ -42,7 +42,7 @@ SQLite conserva el catálogo de ubicaciones, las observaciones de `datos_crudos`
 
 ### Dashboard web estático
 
-La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript sin frameworks. Los datos se cargan mediante `fetch`, los gráficos se dibujan con SVG y el mapa utiliza Leaflet con geometrías GeoJSON de los códigos postales de Málaga. El diseño se adapta a escritorio, tablet y móvil, y el mapa permite arrastrar, ampliar con botones o rueda y volver a la vista provincial. Incluye además un simulador de compra que calcula cuota, entrada, gastos de compra y ahorro mínimo para un rango de precios, teniendo en cuenta los gastos fijos mensuales y el ITP.
+La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript sin frameworks. Los datos se cargan mediante `fetch`, los gráficos se dibujan con SVG y el mapa utiliza Leaflet con geometrías GeoJSON de los códigos postales de Málaga. El diseño se adapta a escritorio, tablet y móvil, y el mapa permite arrastrar, ampliar con botones o rueda y volver a la vista provincial. La vista de códigos postales filtra primero por municipio y después por código postal, de modo que solo se ofrecen los códigos del municipio elegido. Incluye además un simulador de compra que calcula cuota, entrada, gastos de compra y ahorro mínimo para un rango de precios, teniendo en cuenta los gastos fijos mensuales y el ITP.
 
 La publicación se realiza en **GitHub Pages** mediante el flujo de trabajo de `.github/workflows/main.yml`.
 
@@ -60,7 +60,9 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
   - Ranking de los cinco códigos postales principales.
 
 - **Códigos postales**
-  - Selector de código postal y de periodo.
+  - Selector de municipio, selector de código postal y selector de periodo.
+  - Los códigos postales disponibles se recalculan al cambiar de municipio; la selección mantiene siempre la pareja `(municipio, cp)` válida.
+  - Los selectores funcionan con ratón, táctil y teclado (flechas, Inicio/Fin y Escape).
   - Indicadores propios de la ubicación seleccionada.
   - Evolución mensual del importe medio, las compraventas y el precio por metro cuadrado.
   - Mapa interactivo con los indicadores por código postal, selector de métrica, arrastre, zoom y vuelta a la vista provincial.
@@ -152,13 +154,16 @@ ScraperPEN/
 │   ├── ProcessData.py
 │   └── ExportWebData.py
 ├── tests/
+│   ├── location-filter.test.mjs  # Pruebas del filtrado por municipio y CP
 │   └── web-shell.test.mjs      # Pruebas de la estructura y la analítica web
 ├── web/
 │   ├── index.html
 │   ├── privacidad.html
 │   ├── assets/
 │   │   ├── css/styles.css
-│   │   └── js/app.js
+│   │   └── js/
+│   │       ├── app.js
+│   │       └── location-filter.js
 │   └── data/
 │       ├── datos_resumen.json
 │       └── malaga.geojson

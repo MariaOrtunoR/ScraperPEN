@@ -117,6 +117,8 @@ python -m http.server 8000 --directory web
 
 Abre `http://localhost:8000` en el navegador. No abras `index.html` directamente desde el explorador de archivos: la aplicación necesita cargar el JSON y el GeoJSON mediante peticiones HTTP.
 
+En la vista **Códigos postales**, el selector de municipio filtra el listado de códigos postales. Al cambiar de municipio se conserva el código postal si pertenece al nuevo municipio; en caso contrario se selecciona el primero disponible y se recalculan el periodo, los indicadores, el gráfico y el mapa. La vista de resumen provincial no se ve afectada por este filtro.
+
 ## 8. Actualizar los archivos publicados
 
 Cuando se incorporen nuevas observaciones:
@@ -164,7 +166,7 @@ El dashboard se publica en GitHub Pages en `https://mariaortunor.github.io/Scrap
 node --test tests/*.test.mjs
 ```
 
-Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias y ausencia de consentimiento, y ofrece una vuelta al dashboard, que el código propio del dashboard no usa cookies ni almacenamiento local y que la navegación incluye el simulador de compra con sus controles y su tabla de resultados. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
+Las pruebas verifican que `web/index.html` carga el beacon, que el token tiene el formato esperado, que el script se coloca antes de `</body>`, que `web/privacidad.html` existe, describe la herramienta, identifica responsable, base legal, conservación, destinatario, transferencias y ausencia de consentimiento, y ofrece una vuelta al dashboard, que el código propio del dashboard no usa cookies ni almacenamiento local, que la navegación incluye el simulador de compra con sus controles y su tabla de resultados y que el selector de municipio mantiene la identidad `(municipio, cp)` y recalcula los códigos disponibles. El flujo de GitHub Actions ejecuta estas pruebas antes de publicar cuando cambian `web/`, `tests/` o el propio workflow; un cambio solo de documentación no lo relanza.
 
 ### 11.2. Comprobación en producción
 

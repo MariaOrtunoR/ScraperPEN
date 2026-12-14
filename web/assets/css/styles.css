@@ -742,6 +742,7 @@
 .heading-controls{display:flex;align-items:center;gap:9px;flex:none}
 .cp-picker{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:4px;width:max-content;min-width:0;padding:9px 13px 10px;border:1px solid #dcebe8;border-radius:13px;background:#e8f4f2;z-index:13}
 .cp-picker .period-trigger strong{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.municipio-picker .period-trigger strong{font-variant-numeric:normal;letter-spacing:-.2px}
 .view .overview-grid{min-height:0}
 .view .trend-panel,.view .map-panel{min-height:0}
 .map-panel{padding-bottom:12px}
