@@ -142,6 +142,11 @@ test('el dashboard filtra los códigos postales por municipio', () => {
   assert.ok(appScript.includes('postalRowsForLocation'), 'app.js debe filtrar las filas por municipio y CP');
 });
 
+test('el código postal 29010 aparece preseleccionado por defecto', () => {
+  assert.match(indexHtml, /id="cp-chip">29010</, 'el chip inicial debe ser 29010');
+  assert.ok(appScript.includes("cp: '29010'"), 'el estado inicial debe usar 29010');
+});
+
 test('el simulador colorea cuota y ahorro como resultado y no muestra % financiado', () => {
   assert.ok(!indexHtml.includes('% Financiado</th>'), 'la tabla no debe mostrar la columna % financiado');
   assert.ok(appScript.includes('viablePayment'), 'la cuota debe evaluarse por capacidad mensual');

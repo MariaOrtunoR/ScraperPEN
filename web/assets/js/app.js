@@ -15,7 +15,7 @@ const {
 const state = {
   data: [], geojson: null, map: null, mapBounds: null, geoLayer: null, mapLoading: false,
   view: 'resumen',
-  summaryPeriod: '', municipio: 'Málaga', cp: '29001', cpPeriod: '',
+  summaryPeriod: '', municipio: 'Málaga', cp: '29010', cpPeriod: '',
   summaryMetric: 'importe_medio',
   cpMetric: 'importe_medio',
   mapMetric: 'importe_medio',
