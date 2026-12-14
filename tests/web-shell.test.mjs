@@ -493,3 +493,14 @@ test('la auditoría responsive mantiene menús dentro de pantalla y objetivos t�
   assert.match(stylesCss, /@media \(max-width: 760px\), \(pointer: coarse\)/, 'debe haber reglas táctiles específicas');
   assert.match(stylesCss, /\.leaflet-touch \.leaflet-control-zoom a,[\s\S]*?\.leaflet-touch \.map-reset-control button\s*\{[\s\S]*?width:\s*36px;[\s\S]*?height:\s*36px;/, 'los controles del mapa deben ampliarse en pantallas táctiles');
 });
+
+test('el dashboard atribuye los datos al Consejo General del Notariado y enlaza su portal', () => {
+  const footer = indexHtml.slice(indexHtml.indexOf('<footer'), indexHtml.indexOf('</footer>'));
+  assert.ok(footer.includes('Según datos del'), 'el pie debe indicar la atribución');
+  assert.ok(footer.includes('Consejo General del Notariado, disponibles en su Portal Estadístico'), 'el pie debe incluir la fórmula de atribución');
+  assert.match(footer, /href="https:\/\/penotariado\.com\/inmobiliario\/"/, 'el pie debe enlazar al Portal Estadístico');
+
+  const privacy = readFileSync(privacyPath, 'utf8');
+  assert.match(privacy, /Consejo General del Notariado,[\s\S]*?Portal Estadístico/, 'la política debe atribuir los datos');
+  assert.match(privacy, /href="https:\/\/penotariado\.com\/inmobiliario\/"/, 'la política debe enlazar al Portal Estadístico');
+});

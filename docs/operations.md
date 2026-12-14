@@ -167,6 +167,8 @@ Cuando se incorporen nuevas observaciones:
 
 El archivo `web/data/malaga.geojson` debe permanecer en la ruta esperada por la aplicación.
 
+Al publicar datos del portal debe mantenerse la atribución visible en el dashboard y la documentación: «Según datos del Consejo General del Notariado, disponibles en su [Portal Estadístico](https://penotariado.com/inmobiliario/)».
+
 ## 9. Comprobaciones de SQLite
 
 Para comprobar la integridad de la base:

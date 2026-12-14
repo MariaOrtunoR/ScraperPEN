@@ -2,6 +2,8 @@
 
 Este documento explica los campos de SQLite y del JSON que utiliza el dashboard.
 
+Los datos estadísticos proceden del Portal Estadístico del Notariado. **Fuente:** «Según datos del Consejo General del Notariado, disponibles en su [Portal Estadístico](https://penotariado.com/inmobiliario/)».
+
 ## 1. Identificación geográfica
 
 | Campo | Significado |

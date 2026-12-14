@@ -111,7 +111,9 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
 
 ## Datos y fuentes
 
-Los datos proceden del **Portal Estadístico del Notariado** y corresponden a operaciones sobre pisos de segunda mano.
+Los datos proceden del **Portal Estadístico del Notariado**, desarrollado por el Consejo General del Notariado, y corresponden a operaciones sobre pisos de segunda mano.
+
+**Fuente:** «Según datos del Consejo General del Notariado, disponibles en su [Portal Estadístico](https://penotariado.com/inmobiliario/)».
 
 - **Ámbito geográfico:** provincia de Málaga y códigos postales incluidos en el catálogo.
 - **Periodo incluido en la exportación actual:** junio de 2025 – septiembre de 2026.
@@ -326,7 +328,7 @@ Copyright (c) 2026 MariaOrtunoR.
 
 El texto completo está en [LICENSE](LICENSE).
 
-> **Sobre los datos:** la licencia MIT cubre **únicamente el código** (Python, HTML, CSS y JavaScript). Las estadísticas inmobiliarias proceden del Portal Estadístico del Notariado y las geometrías de sus fuentes originales; su reutilización se rige por las condiciones de dichos organismos, no por esta licencia.
+> **Sobre los datos:** la licencia MIT cubre **únicamente el código** (Python, HTML, CSS y JavaScript). Las estadísticas inmobiliarias proceden del Portal Estadístico del Notariado, según datos del Consejo General del Notariado disponibles en su [Portal Estadístico](https://penotariado.com/inmobiliario/), y las geometrías de sus fuentes originales; su reutilización se rige por las condiciones de dichos organismos, no por esta licencia.
 
 ---
 

@@ -47,6 +47,8 @@ Catálogo de ubicaciones en SQLite
        +---- web/data/malaga.geojson
 ```
 
+Los datos proceden del Portal Estadístico del Notariado. **Fuente:** «Según datos del Consejo General del Notariado, disponibles en su [Portal Estadístico](https://penotariado.com/inmobiliario/)».
+
 La información provincial se consulta directamente en el portal. No se calcula sumando los códigos postales. Si una consulta de código postal muestra datos provinciales en sustitución de datos propios, el scraper registra `sin_datos_cp` y no atribuye esos valores al código postal.
 
 ## 2. Componentes Python
