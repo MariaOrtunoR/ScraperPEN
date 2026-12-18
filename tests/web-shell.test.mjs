@@ -525,6 +525,19 @@ test('la auditoría responsive mantiene menús dentro de pantalla y objetivos t�
   assert.match(stylesCss, /\.leaflet-touch \.leaflet-control-zoom a,[\s\S]*?\.leaflet-touch \.map-reset-control button\s*\{[\s\S]*?width:\s*36px;[\s\S]*?height:\s*36px;/, 'los controles del mapa deben ampliarse en pantallas táctiles');
 });
 
+test('la leyenda del mapa conserva el gradiente completo y no se recorta', () => {
+  assert.match(
+    stylesCss,
+    /\.legend-gradient\{height:8px;flex:1 1 160px;min-width:120px;/,
+    'el gradiente debe reservar un ancho mínimo y no colapsar frente a la pista'
+  );
+  assert.match(
+    stylesCss,
+    /@media \(max-height: 850px\) and \(min-width: 1151px\)/,
+    'las alturas de escritorio ajustadas deben permitir scroll para no recortar la leyenda'
+  );
+});
+
 test('el dashboard atribuye los datos al Consejo General del Notariado y enlaza su portal', () => {
   const footer = indexHtml.slice(indexHtml.indexOf('<footer'), indexHtml.indexOf('</footer>'));
   assert.ok(footer.includes('Según datos del'), 'el pie debe indicar la atribución');

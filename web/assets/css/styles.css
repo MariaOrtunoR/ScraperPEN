@@ -753,7 +753,7 @@
 .map-panel .panel-heading{align-items:center;margin-bottom:8px}
 .map-period{font-size:9px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:5px 8px;border-radius:20px;white-space:nowrap}
 .map-legend{display:flex;align-items:center;gap:9px;padding:10px 4px 0;color:#7b8b90;font-size:9px;white-space:nowrap}
-.legend-gradient{height:8px;flex:1;border-radius:10px;background:linear-gradient(90deg,#167f78 0%,#e0b570 58%,#be5346 100%)}
+.legend-gradient{height:8px;flex:1 1 160px;min-width:120px;border-radius:10px;background:linear-gradient(90deg,#167f78 0%,#e0b570 58%,#be5346 100%)}
 .leaflet-container{font:11px 'DM Sans',sans-serif;color:var(--ink)}
 .leaflet-tooltip{border:1px solid #dce9e7;border-radius:8px;box-shadow:0 5px 18px rgba(22,54,62,.13);padding:7px 9px;line-height:1.5}
 .leaflet-tooltip strong{color:var(--teal-dark)}
@@ -1441,7 +1441,7 @@ body.legal-page {
 /* En ventanas de escritorio con poca altura se mantiene la rejilla de dos
    columnas, pero la página gana scroll vertical para no recortar la leyenda
    ni la pista de interacción del mapa. */
-@media (max-height: 700px) and (min-width: 1151px) {
+@media (max-height: 850px) and (min-width: 1151px) {
   html,
   body {
     height: auto;
