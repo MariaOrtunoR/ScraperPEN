@@ -2002,6 +2002,9 @@ body.legal-page {
   --caption: #586b70;
   --kpi-top: #4f6267;
   --kpi-foot: #586b70;
+  --kpi-up: #167a54;
+  --kpi-down: #b23a2e;
+  --kpi-flat: #586b70;
   --panel-subtitle: #586b70;
   --control-bg: #e8f4f2;
   --control-border: #dcebe8;
@@ -2100,6 +2103,9 @@ html[data-theme="dark"] {
   --caption: #8aa2a6;
   --kpi-top: #b0c1c4;
   --kpi-foot: #93a8ac;
+  --kpi-up: #6fd3a6;
+  --kpi-down: #f29286;
+  --kpi-flat: #93a8ac;
   --panel-subtitle: #9fb3b6;
   --control-bg: #173034;
   --control-border: #284347;
@@ -3192,4 +3198,65 @@ html[data-theme="dark"] .skip-link {
     width: 20px;
     height: 20px;
   }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   V23 · Variaciones porcentuales de las tarjetas KPI
+
+   - La zona inferior de la tarjeta alinea la descripción a la izquierda y
+     la variación a la derecha, con tamaño secundario.
+   - Sin variación calculable la zona queda vacía y oculta.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.kpi-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-bottom .kpi-foot {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kpi-variation {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 3px;
+  color: var(--kpi-flat);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-variation[hidden] {
+  display: none !important;
+}
+
+.kpi-variation--up {
+  color: var(--kpi-up);
+}
+
+.kpi-variation--down {
+  color: var(--kpi-down);
+}
+
+.kpi-variation--flat {
+  color: var(--kpi-flat);
+}
+
+.kpi-variation-arrow {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.kpi-note {
+  margin: -6px 2px 0;
+  color: var(--kpi-foot);
+  font-size: 11px;
+  line-height: 1.45;
 }

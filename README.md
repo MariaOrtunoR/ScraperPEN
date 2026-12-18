@@ -42,7 +42,7 @@ SQLite conserva el catálogo de ubicaciones, las observaciones de `datos_crudos`
 
 ### Dashboard web estático
 
-La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript sin frameworks. Los datos se cargan mediante `fetch`, los gráficos se dibujan con SVG y el mapa utiliza Leaflet con geometrías GeoJSON de los códigos postales de Málaga. El diseño se adapta a escritorio, tablet y móvil, y el mapa permite arrastrar, ampliar con botones, pinza táctil o `Ctrl/⌘` + rueda y volver a la vista provincial; la rueda o el trackpad sin modificador siguen desplazando la página. La vista de códigos postales filtra primero por municipio y después por código postal, de modo que solo se ofrecen los códigos del municipio elegido. En pantallas táctiles, tocar un código postal muestra una leyenda persistente con su valor y resalta el CP seleccionado hasta tocar otro CP, una zona vacía del mapa o el botón de cierre; en escritorio se conserva el tooltip al pasar el cursor. Los gráficos de líneas usan marcas redondas en el eje Y (pasos de 1, 2 o 5 por una potencia de 10) con separador de miles y el límite superior siempre por encima del máximo de la serie. Incluye además un simulador de compra que calcula cuota, entrada, gastos de compra y ahorro mínimo para un rango de precios, teniendo en cuenta los gastos fijos mensuales y el ITP; cada campo editable incorpora un icono de información con ayuda contextual accesible mediante puntero, teclado y toque. Los selectores personalizados de periodo, municipio y código postal se manejan con teclado y reflejan la opción activa; las cifras de la interfaz fuerzan el separador de miles también en valores de cuatro cifras. En móvil la navegación envuelve sus pestañas para que las tres secciones se vean completas sin provocar desplazamiento horizontal y los menús de los filtros se ajustan al ancho visible.
+La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript sin frameworks. Los datos se cargan mediante `fetch`, los gráficos se dibujan con SVG y el mapa utiliza Leaflet con geometrías GeoJSON de los códigos postales de Málaga. El diseño se adapta a escritorio, tablet y móvil, y el mapa permite arrastrar, ampliar con botones, pinza táctil o `Ctrl/⌘` + rueda y volver a la vista provincial; la rueda o el trackpad sin modificador siguen desplazando la página. La vista de códigos postales filtra primero por municipio y después por código postal, de modo que solo se ofrecen los códigos del municipio elegido. En pantallas táctiles, tocar un código postal muestra una leyenda persistente con su valor y resalta el CP seleccionado hasta tocar otro CP, una zona vacía del mapa o el botón de cierre; en escritorio se conserva el tooltip al pasar el cursor. Los gráficos de líneas usan marcas redondas en el eje Y (pasos de 1, 2 o 5 por una potencia de 10) con separador de miles y el límite superior siempre por encima del máximo de la serie. Cada tarjeta KPI de Resumen y Códigos postales muestra en su parte inferior, cuando hay datos suficientes, la variación porcentual respecto al periodo de referencia: compara los seis meses terminados en el mes seleccionado con los seis meses anteriores, pondera los precios por compraventas y calcula la superficie estimada en cada ventana antes de compararla. Si falta algún mes o dato necesario, la tarjeta no muestra variación. Incluye además un simulador de compra que calcula cuota, entrada, gastos de compra y ahorro mínimo para un rango de precios, teniendo en cuenta los gastos fijos mensuales y el ITP; cada campo editable incorpora un icono de información con ayuda contextual accesible mediante puntero, teclado y toque. Los selectores personalizados de periodo, municipio y código postal se manejan con teclado y reflejan la opción activa; las cifras de la interfaz fuerzan el separador de miles también en valores de cuatro cifras. En móvil la navegación envuelve sus pestañas para que las tres secciones se vean completas sin provocar desplazamiento horizontal y los menús de los filtros se ajustan al ancho visible.
 
 El dashboard incorpora tema claro y oscuro con un control accesible en la barra lateral. Sin elección explícita se respeta `prefers-color-scheme`; si se elige un tema, la preferencia se guarda en `localStorage` bajo la clave `scraperpen-theme` y se aplica antes de cargar los estilos para evitar destellos al abrir la página. `web/assets/js/theme.js` aplica el tema y avisa del cambio; `app.js` vuelve a pintar el mapa con la paleta correspondiente.
 
@@ -58,6 +58,7 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
 
 - **Resumen general**
   - Indicadores provinciales de importe medio, compraventas, precio por metro cuadrado y superficie media estimada.
+  - Variación porcentual de cada KPI frente a los seis meses anteriores, calculada con dos ventanas agregadas de seis meses y ponderación por compraventas en los indicadores de precio.
   - Evolución mensual del mercado provincial con selector de métrica. En móvil, deslizar el dedo sobre el gráfico recorre los puntos y actualiza el tooltip; el gesto vertical sigue desplazando la página. El eje Y reparte marcas redondas (por ejemplo, 0, 1.000, 2.000, 3.000) con separador de miles.
   - Ranking de los cinco códigos postales principales.
 
@@ -67,6 +68,7 @@ La página [Política de privacidad](web/privacidad.html) identifica al responsa
   - Los códigos postales disponibles se recalculan al cambiar de municipio; la selección mantiene siempre la pareja `(municipio, cp)` válida.
   - Los selectores funcionan con ratón, táctil y teclado: las flechas e Inicio/Fin recorren las opciones, Enter o Espacio confirman, Escape cierra devolviendo el foco al control y la opción activa se desplaza a la vista.
   - Indicadores propios de la ubicación seleccionada con separador de miles en los KPI.
+  - Variación porcentual de cada KPI del código postal respecto a los seis meses anteriores, con las mismas ventanas de seis meses, ponderación y comprobaciones individuales de disponibilidad que en Resumen.
   - Evolución mensual del importe medio, las compraventas y el precio por metro cuadrado, explorable deslizando el dedo en móvil.
   - Mapa interactivo con los indicadores por código postal, selector de métrica, arrastre, zoom con botones, pinza táctil o `Ctrl/⌘` + rueda (sin bloquear el desplazamiento de la página), teclado (`+` / `−` y flechas con el mapa enfocado) y vuelta a la vista provincial.
   - En dispositivos sin hover, la leyenda del CP tocado permanece visible con su valor, destaca el código seleccionado y se cierra al tocar otro CP, una zona vacía o el control de cierre. En escritorio se mantiene el tooltip al pasar el cursor.
@@ -166,9 +168,10 @@ ScraperPEN/
 │   ├── ProcessData.py
 │   └── ExportWebData.py
 ├── tests/
-│   ├── location-filter.test.mjs  # Pruebas del filtrado por municipio y CP
-│   ├── theme.test.mjs          # Pruebas de la preferencia de tema
-│   └── web-shell.test.mjs      # Pruebas de la estructura y la analítica web
+│   ├── kpi-variation.test.mjs   # Pruebas de variaciones porcentuales de los KPI
+│   ├── location-filter.test.mjs # Pruebas del filtrado por municipio y CP
+│   ├── theme.test.mjs           # Pruebas de la preferencia de tema
+│   └── web-shell.test.mjs       # Pruebas de la estructura y la analítica web
 ├── web/
 │   ├── index.html
 │   ├── privacidad.html
@@ -176,6 +179,7 @@ ScraperPEN/
 │   │   ├── css/styles.css
 │   │   └── js/
 │   │       ├── app.js
+│   │       ├── kpi-variation.js
 │   │       ├── location-filter.js
 │   │       └── theme.js
 │   └── data/
@@ -292,7 +296,7 @@ El JSON contiene los datos que consume directamente la aplicación web. Para que
 node --test tests/*.test.mjs
 ```
 
-Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script, la página de privacidad enlazada desde el pie y que esa página identifica responsable, base legal, conservación, transferencias internacionales, ausencia de consentimiento y almacenamiento de la preferencia de tema. También verifican que el tema se aplica antes de los estilos, que el control es accesible, que la preferencia respeta el sistema cuando no hay elección explícita, que el simulador de compra está presente en la navegación y que declara sus variables y su tabla de resultados, que los selectores mantienen la pareja `(municipio, cp)` y que el mapa conserva arrastre, zoom táctil y de teclado, `Ctrl/⌘` + rueda sin bloquear el scroll de la página y el control de vuelta a la vista provincial. Además comprueban el manejo de los selectores con teclado, el separador de miles, la exploración táctil de los gráficos de líneas sin bloquear el desplazamiento vertical, las marcas redondas del eje Y, la leyenda persistente del CP en el mapa táctil, los iconos de ayuda accesibles del simulador, los objetivos táctiles y el ajuste de menús al viewport, y que la navegación móvil no recorte secciones.
+Las pruebas comprueban la estructura del sitio, la presencia del beacon de Cloudflare Web Analytics, el formato de su token, la posición del script, la página de privacidad enlazada desde el pie y que esa página identifica responsable, base legal, conservación, transferencias internacionales, ausencia de consentimiento y almacenamiento de la preferencia de tema. También verifican que el tema se aplica antes de los estilos, que el control es accesible, que la preferencia respeta el sistema cuando no hay elección explícita, que el simulador de compra está presente en la navegación y que declara sus variables y su tabla de resultados, que los selectores mantienen la pareja `(municipio, cp)` y que el mapa conserva arrastre, zoom táctil y de teclado, `Ctrl/⌘` + rueda sin bloquear el scroll de la página y el control de vuelta a la vista provincial. Además comprueban el manejo de los selectores con teclado, el separador de miles, la exploración táctil de los gráficos de líneas sin bloquear el desplazamiento vertical, las marcas redondas del eje Y, la leyenda persistente del CP en el mapa táctil, los iconos de ayuda accesibles del simulador, los objetivos táctiles y el ajuste de menús al viewport, y que la navegación móvil no recorte secciones. Las pruebas de `kpi-variation.test.mjs` cubren las ventanas de seis meses, las medias ponderadas de importe medio y precio por m², la suma de compraventas, la superficie estimada de ambos periodos, los meses ausentes o desconocidos, la disponibilidad por indicador, los denominadores cero en ambas ventanas, las variaciones positivas, negativas y nulas, la presentación de variaciones pequeñas, el cambio de mes seleccionado y la integración en las tarjetas.
 
 ## Validación y calidad
 

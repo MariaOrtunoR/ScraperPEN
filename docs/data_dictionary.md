@@ -100,3 +100,22 @@ Ejemplo abreviado:
 ```
 
 Los valores del ejemplo ilustran el formato del archivo; los datos reales pueden cambiar con futuras exportaciones.
+
+## 7. Variaciones porcentuales de los KPI
+
+El dashboard calcula, sin modificar el JSON ni el esquema de SQLite, una variación porcentual para cada uno de los cuatro KPI usando únicamente el histórico existente.
+
+Para el mes seleccionado por la persona usuaria se definen dos ventanas consecutivas de seis meses:
+
+- **Periodo actual:** los seis meses que terminan en el mes seleccionado.
+- **Periodo de referencia:** los seis meses inmediatamente anteriores.
+
+Las fórmulas aplicadas son:
+
+- **Importe medio:** `Σ(importe_medio mensual × compraventas mensuales) / Σ compraventas mensuales` en cada ventana.
+- **Compraventas:** suma de las compraventas mensuales de cada ventana.
+- **Precio medio por m²:** `Σ(precio_m2 mensual × compraventas mensuales) / Σ compraventas mensuales` en cada ventana.
+- **Superficie media estimada:** `importe_medio ponderado / precio_m2 ponderado` en cada ventana.
+- **Variación:** `((valor actual - valor referencia) / valor referencia) × 100`.
+
+La variación de cada KPI solo se calcula si están presentes los doce meses y todos ellos tienen valores numéricos válidos para el indicador correspondiente: compraventas no negativas e importe medio o precio por m² positivos. Un mes ausente, desconocido o con un valor `null`, `undefined`, no finito, negativo o, en precios e importe, igual a cero impide calcular la variación de los indicadores que lo necesiten, sin interpretarlo como cero ni interpolar. Los indicadores se comprueban por separado: la falta de un precio no impide calcular la variación de compraventas. Los denominadores iguales a cero anulan la variación afectada. La superficie sigue siendo una estimación derivada de indicadores medios, no una superficie medida.

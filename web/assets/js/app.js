@@ -12,6 +12,8 @@ const {
   locationForPostalCode
 } = window.LocationFilter;
 
+const { computeKpiVariations, formatKpiVariation } = window.KpiVariation;
+
 const state = {
   data: [], geojson: null, map: null, mapBounds: null, geoLayer: null, mapLoading: false,
   mapLegendCP: '', mapSelectionPanel: null,
@@ -58,9 +60,6 @@ const decimalFormat = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 1,
   useGrouping: 'always'
 });
-const percentFormat = new Intl.NumberFormat('es-ES', {
-  maximumFractionDigits: 1
-});
 
 const metricConfig = {
   precio_m2: {
@@ -77,6 +76,21 @@ const metricConfig = {
     label: 'Importe medio',
     subtitle: 'Serie mensual · euros por operación',
     format: value => currencyFormat.format(value)
+  }
+};
+
+const kpiVariationTargets = {
+  summary: {
+    importe_medio: 'summary-ticket-variation',
+    compraventas: 'summary-sales-variation',
+    precio_m2: 'summary-price-variation',
+    superficie: 'summary-size-variation'
+  },
+  cp: {
+    importe_medio: 'cp-ticket-variation',
+    compraventas: 'cp-sales-variation',
+    precio_m2: 'cp-price-variation',
+    superficie: 'cp-size-variation'
   }
 };
 
@@ -156,6 +170,55 @@ function shortPeriod(period) {
     ['Ene.', 'Feb.', 'Mar.', 'Abr.', 'May.', 'Jun.',
      'Jul.', 'Ago.', 'Sep.', 'Oct.', 'Nov.', 'Dic.'][Number(month) - 1]
   } ${year}`;
+}
+
+function updateKpiVariation(element, variation) {
+  if (!element) return;
+
+  const presentation = formatKpiVariation(variation);
+
+  if (!presentation) {
+    element.hidden = true;
+    element.className = 'kpi-variation';
+    element.replaceChildren();
+    return;
+  }
+
+  element.className = `kpi-variation kpi-variation--${presentation.direction}`;
+  element.hidden = false;
+  element.replaceChildren();
+
+  if (presentation.arrow) {
+    const arrow = document.createElement('span');
+    arrow.className = 'kpi-variation-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = presentation.arrow;
+    element.appendChild(arrow);
+  }
+
+  const amount = document.createElement('span');
+  amount.textContent = presentation.text;
+  element.appendChild(amount);
+}
+
+function hideKpiVariations(prefix) {
+  const targets = kpiVariationTargets[prefix];
+
+  if (!targets) return;
+
+  Object.values(targets).forEach(id => updateKpiVariation($(id), null));
+}
+
+function renderKpiVariations(prefix, rows, period) {
+  const targets = kpiVariationTargets[prefix];
+
+  if (!targets) return;
+
+  const variations = computeKpiVariations(rows, period);
+
+  Object.entries(targets).forEach(([key, id]) => {
+    updateKpiVariation($(id), variations[key]);
+  });
 }
 
 function selectedRows(rows, period) {
@@ -1469,6 +1532,8 @@ function renderSummary() {
       ? `${decimalFormat.format(ticket / p)} m²`
       : 'Sin datos';
 
+  renderKpiVariations('summary', rows, state.summaryPeriod);
+
   const metric = metricConfig[state.summaryMetric];
 
   $('summary-chart-subtitle').textContent = metric.subtitle;
@@ -1524,6 +1589,8 @@ function renderPostal() {
       $(id).textContent = 'Sin datos';
     });
 
+    hideKpiVariations('cp');
+
     showEmpty(
       $('cp-trend'),
       state.cp
@@ -1568,6 +1635,8 @@ function renderPostal() {
     ticket !== null && p !== null && p > 0
       ? `${decimalFormat.format(ticket / p)} m²`
       : 'Sin datos';
+
+  renderKpiVariations('cp', rows, state.cpPeriod);
 
   const metric = metricConfig[state.cpMetric];
 

@@ -64,6 +64,7 @@ Las observaciones y los intentos se conservan. Las transformaciones reconstruyen
 - `ExportWebData.py`: exportación para la web.
 - `web/`: presentación y visualización.
 - `web/assets/js/app.js`: carga de datos, estado de la vista, gráficos y mapa.
+- `web/assets/js/kpi-variation.js`: cálculo compartido de las variaciones porcentuales de los KPI con ventanas consecutivas de seis meses.
 - `web/assets/js/location-filter.js`: selección coherente de `(municipio, cp)` y opciones de los filtros.
 - `web/assets/js/theme.js`: preferencia de tema, detección del sistema y control accesible.
 
@@ -104,6 +105,14 @@ Cada campo editable del simulador tiene un icono de información pequeño del ta
 ## DEC-021. Auditoría responsive y ajustes táctiles
 
 Se revisaron las vistas de Resumen, Códigos postales y Simulador en anchos de 320 a 1440 px, en vertical y horizontal, comprobando ausencia de desplazamiento horizontal, menús dentro del viewport, mapa con altura utilizable y redibujado de gráficos al cambiar el tamaño. Se corrigió el desbordamiento por la izquierda de los menús de filtros en móvil ajustándolos dinámicamente al viewport, se hizo que la ayuda del simulador se superponga sin desplazar el formulario y se ampliaron los objetivos táctiles de selectores, botones de métricas, controles del mapa, navegación y enlaces del pie. Los detalles de comprobación se recogen en `docs/operations.md`.
+
+## DEC-022. Variaciones porcentuales con ventanas de seis meses
+
+Las tarjetas KPI de Resumen y Códigos postales incorporan una variación porcentual en su zona inferior derecha, con tamaño secundario, flecha ascendente verde para subidas, flecha descendente roja para bajadas y tratamiento neutro para el cero. Si no puede calcularse, la zona queda vacía sin guiones ni ceros artificiales. Una nota discreta en ambas vistas aclara que la comparación usa los seis meses anteriores y que los precios se ponderan por compraventas.
+
+El cálculo se centraliza en `web/assets/js/kpi-variation.js`, compartido por `app.js` y las pruebas. Para el mes seleccionado se comparan dos ventanas consecutivas de seis meses: el periodo actual termina en el mes elegido y el de referencia son los seis meses previos. El importe medio y el precio por m² son medias ponderadas por compraventas mensuales; las compraventas son la suma de cada ventana; la superficie estimada se calcula independientemente en cada ventana como importe medio ponderado dividido entre precio por m² ponderado. La variación es `(actual - referencia) / referencia × 100` y no se redondea en el cálculo; solo se formatea en la interfaz, con un decimal y precisión adicional cuando una variación pequeña no nula se redondearía a cero para no perder su dirección.
+
+La disponibilidad se exige por indicador: hacen falta los doce meses con valores numéricos finitos; las compraventas deben ser no negativas y el importe medio y el precio por m² deben ser positivos. Un precio o importe nulo o igual a cero se considera no válido y no entra en las medias ponderadas. Los meses ausentes, desconocidos o nulos no se tratan como cero ni se interpolan; los denominadores cero anulan la variación afectada. La falta de un dato de precio no impide calcular la variación de compraventas, y la superficie solo se compara si ambas ventanas permiten estimarla. No se añade ningún umbral mínimo de compraventas distinto de que la suma de la ventana sea mayor que cero. Las variaciones se recalculan al cambiar el mes seleccionado, el municipio o el código postal y nunca alteran los valores principales de las tarjetas. Las pruebas unitarias de `tests/kpi-variation.test.mjs` cubren ventanas, ponderación, suma, superficie, histórico insuficiente, meses ausentes o desconocidos, disponibilidad por indicador, denominadores cero en ambas ventanas, signos y presentación de variaciones pequeñas, cambio de mes e integración en las tarjetas.
 
 ## Actualización de este documento
 
