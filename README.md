@@ -4,7 +4,7 @@
 
 **[Ver demo](https://mariaortunor.github.io/ScraperPEN/)**
 
-![Vista general del dashboard de ScraperPEN](docs/images/dashboard-preview.png)
+![Vista general del dashboard de ScraperPEN](docs/images/dashboard-preview-20261218.png)
 
 ## Sobre el proyecto
 
