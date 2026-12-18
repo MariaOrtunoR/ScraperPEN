@@ -90,13 +90,41 @@ test('el tema se aplica antes de los estilos y el control es accesible', () => {
   assert.ok(themePosition >= 0, 'falta el script de tema');
   assert.ok(themePosition < stylesPosition, 'el tema debe fijarse antes de cargar los estilos para evitar destellos');
   assert.match(indexHtml, /id="theme-toggle"[^>]*data-theme-toggle/, 'falta el control de tema');
+  assert.match(indexHtml, /data-theme-toggle[^>]*role="switch"/, 'el control de tema debe presentarse como interruptor');
+  assert.match(indexHtml, /data-theme-toggle[^>]*aria-checked="false"/, 'el interruptor debe declarar su estado inicial');
   assert.match(indexHtml, /data-theme-toggle[^>]*aria-label="Modo oscuro"/, 'el control debe tener un nombre accesible');
-  assert.match(themeScript, /const label = dark \? 'Modo claro' : 'Modo oscuro'/, 'en oscuro debe ofrecer el cambio a modo claro');
-  assert.match(themeScript, /icon\.textContent = dark \? '☀' : '☾'/, 'en oscuro debe mostrar un sol');
-  assert.match(themeScript, /setAttribute\('aria-label', label\)/, 'el nombre accesible debe coincidir con la acción visible');
+  assert.match(indexHtml, /<div class="sidebar-head">[\s\S]*?<div class="nav-caption"[^>]*>SECCIONES<\/div>[\s\S]*?id="theme-toggle"[\s\S]*?<\/div>[\s\S]*?<nav class="main-nav"/, 'el botón de tema debe ir arriba a la derecha, junto a Secciones');
+  assert.match(indexHtml, /data-theme-icon="moon"[\s\S]*?data-theme-icon="sun"[^>]*hidden/, 'el botón debe incluir la luna visible y el sol oculto al inicio');
+  assert.match(indexHtml, /data-theme-icon="sun"[^>]*focusable="false"[\s\S]*?<circle/, 'el icono del sol debe ser SVG accesible y minimalista');
+  assert.doesNotMatch(indexHtml, /theme-toggle-track|theme-toggle-text/, 'el botón debe ser minimalista y no incluir pista ni texto');
+  assert.match(themeScript, /button\.setAttribute\('aria-label', 'Modo oscuro'\)/, 'el interruptor debe conservar un nombre accesible estable');
+  assert.match(themeScript, /button\.title = dark \? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'/, 'el título debe describir la acción disponible');
+  assert.match(themeScript, /const activeIcon = dark \? 'sun' : 'moon'/, 'en oscuro debe mostrarse el sol y en claro la luna');
+  assert.match(themeScript, /icon\.toggleAttribute\('hidden', icon\.dataset\.themeIcon !== activeIcon\)/, 'solo debe quedar visible el icono del tema correspondiente');
+  assert.match(themeScript, /setAttribute\('aria-checked', dark \? 'true' : 'false'\)/, 'el interruptor debe reflejar el tema activo');
   assert.match(themeScript, /prefers-color-scheme: dark/, 'debe respetarse la preferencia del sistema');
   assert.match(themeScript, /addEventListener\('change'/, 'debe reaccionar a cambios del sistema sin elección explícita');
   assert.match(stylesCss, /html\[data-theme="dark"\]/, 'los estilos deben incluir el tema oscuro');
+  assert.match(stylesCss, /\.theme-toggle\s*\{[\s\S]*?width:\s*28px;[\s\S]*?height:\s*28px;[\s\S]*?border:\s*1px solid var\(--sidebar-border\);[\s\S]*?border-radius:\s*8px;[\s\S]*?background:\s*transparent;[\s\S]*?color:\s*var\(--nav-icon\);/, 'el botón minimalista debe usar un tamaño proporcional a Secciones, el contorno y el icono de la barra lateral');
+  assert.match(stylesCss, /\.theme-toggle:hover\s*\{[\s\S]*?background:\s*var\(--sidebar-hover-bg\);[\s\S]*?color:\s*var\(--sidebar-hover-text\);/, 'el botón debe compartir el hover de la barra lateral');
+  assert.match(stylesCss, /\.theme-toggle-icon\s*\{[\s\S]*?width:\s*16px;[\s\S]*?stroke:\s*currentColor;/, 'los iconos SVG deben ser de trazo fino y heredar el color');
+  assert.match(stylesCss, /\.theme-toggle-icon\[hidden\]\s*\{[\s\S]*?display:\s*none;/, 'el icono inactivo debe ocultarse');
+  assert.doesNotMatch(stylesCss, /--theme-toggle-(bg|thumb|text|icon)/, 'no deben usarse tokens propios ajenos a la paleta lateral');
+  assert.match(stylesCss, /\.sidebar-head\s*\{[\s\S]*?justify-content:\s*space-between/, 'la cabecera lateral debe alinear Secciones y el botón');
+  assert.match(stylesCss, /@media \(max-width: 760px\)\s*\{[\s\S]*?\.theme-toggle\s*\{[\s\S]*?width:\s*40px;[\s\S]*?height:\s*40px;/, 'en móvil el botón debe conservar un objetivo táctil de 40 px');
+  assert.match(stylesCss, /html\[data-theme="dark"\]\s*\{[\s\S]*?--sidebar-border:\s*#24363a;[\s\S]*?--nav-icon:\s*#6cc9bf;/, 'el tema oscuro debe conservar el contorno y el icono de la barra lateral');
+});
+
+test('la barra lateral agrupa la navegación bajo el título Secciones', () => {
+  assert.match(indexHtml, /<div class="nav-caption" aria-hidden="true">SECCIONES<\/div>/, 'el título de la navegación debe ser Secciones');
+  assert.ok(!indexHtml.includes('>ANÁLISIS<'), 'no debe quedar el antiguo título Análisis');
+});
+
+test('el TOP 5 mantiene separados los puestos y no colapsa los números', () => {
+  assert.match(stylesCss, /\.overview-grid \.ranking-panel\s*\{[\s\S]*?min-height:\s*280px/, 'el panel del ranking debe reservar altura suficiente');
+  assert.match(stylesCss, /\.overview-grid \.ranking-panel \.ranking-list\s*\{[\s\S]*?gap:\s*8px;[\s\S]*?overflow-y:\s*auto/, 'la lista del ranking debe mantener separación y permitir desplazamiento si falta altura');
+  assert.match(stylesCss, /\.overview-grid \.ranking-panel \.ranking-list \.rank-row\s*\{[\s\S]*?flex:\s*1 1 0;[\s\S]*?min-height:\s*33px/, 'cada puesto debe conservar su altura mínima');
+  assert.match(stylesCss, /@media \(max-width: 760px\)\s*\{[\s\S]*?\.overview-grid \.ranking-panel \.ranking-list\s*\{[\s\S]*?gap:\s*10px;[\s\S]*?overflow:\s*visible;/, 'en móvil los puestos deben conservar separación visible');
 });
 
 test('la política de privacidad documenta el almacenamiento de la preferencia de tema', () => {
@@ -450,7 +478,8 @@ test('el simulador añade iconos de ayuda accesibles a todos sus campos', () => 
   assert.match(indexHtml, /Diferencia entre escenarios consecutivos/, 'la ayuda del salto debe explicar su efecto');
   assert.match(indexHtml, /Porcentaje del precio de la vivienda que cubre la hipoteca/, 'la ayuda de financiado debe explicar el campo');
 
-  assert.ok(appScript.includes('function setupSimulationHelp'), 'app.js debe gestionar la ayuda del simulador');
+  assert.ok(appScript.includes('function setupInfoHelp'), 'app.js debe gestionar la ayuda de simulador y tarjetas KPI');
+  assert.ok(appScript.includes('[data-sim-help], [data-kpi-help]'), 'la ayuda debe cubrir tanto el simulador como las variaciones KPI');
   assert.ok(appScript.includes("button.addEventListener('mouseenter'"), 'la ayuda debe abrirse al pasar el cursor');
   assert.ok(appScript.includes("button.addEventListener('mouseleave'"), 'la ayuda debe cerrarse al retirar el cursor');
   assert.ok(appScript.includes("button.addEventListener('focus'"), 'la ayuda debe abrirse con el foco de teclado');
@@ -458,11 +487,13 @@ test('el simulador añade iconos de ayuda accesibles a todos sus campos', () => 
   assert.ok(appScript.includes("event.key === 'Escape'"), 'Escape debe cerrar la ayuda');
   assert.ok(appScript.includes('event.preventDefault()'), 'el icono no debe activar el campo asociado');
   assert.ok(appScript.includes('entry.help.hidden = false'), 'la ayuda debe mostrarse sin alterar el valor del campo');
-  assert.ok(appScript.includes('setupSimulationHelp();'), 'la ayuda debe conectarse al iniciar el simulador');
+  assert.ok(appScript.includes('setupInfoHelp();'), 'la ayuda debe conectarse al iniciar el dashboard');
   assert.ok(!appScript.includes('revealHelp'), 'la ayuda no debe provocar desplazamientos al abrirse');
   assert.match(stylesCss, /\.simulation-help\s*\{[\s\S]*?position:\s*fixed;/, 'la ayuda debe superponerse sin desplazar el formulario');
   assert.ok(!/\.simulation-help\s*\{[^}]*position:\s*static/.test(stylesCss), 'la ayuda no debe pasar a flujo en móvil');
   assert.ok(appScript.includes('const rightSide = buttonRect.right + 8'), 'el popover debe anclarse junto al icono de información');
+  assert.ok(appScript.includes('document.documentElement.clientWidth'), 'la ayuda debe ajustarse al ancho visible sin tapar la barra de desplazamiento');
+  assert.ok(appScript.includes('document.documentElement.clientHeight'), 'la ayuda debe ajustarse a la altura visible');
   assert.match(stylesCss, /\.simulation-info\s*\{[\s\S]*?width:\s*13px;[\s\S]*?height:\s*13px;/, 'el icono debe ser pequeño como el texto');
   assert.match(stylesCss, /\.simulation-info::before\s*\{[\s\S]*?inset:\s*-7px;/, 'el área pulsable debe ampliarse sin agrandar el icono');
   assert.match(stylesCss, /\.simulation-help\[hidden\]\s*\{[\s\S]*?display:\s*none/, 'la ayuda debe respetar el estado oculto');

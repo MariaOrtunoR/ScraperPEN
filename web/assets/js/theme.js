@@ -90,23 +90,17 @@
     if (!doc) return;
 
     const dark = currentTheme === 'dark';
-    const label = dark ? 'Modo claro' : 'Modo oscuro';
 
     doc.querySelectorAll('[data-theme-toggle]').forEach(button => {
-      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-label', 'Modo oscuro');
+      button.setAttribute('aria-checked', dark ? 'true' : 'false');
       button.title = dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
 
-      const icon = button.querySelector('[data-theme-icon]');
+      const activeIcon = dark ? 'sun' : 'moon';
 
-      if (icon) {
-        icon.textContent = dark ? '☀' : '☾';
-      }
-
-      const text = button.querySelector('.theme-toggle-text');
-
-      if (text) {
-        text.textContent = label;
-      }
+      button.querySelectorAll('[data-theme-icon]').forEach(icon => {
+        icon.toggleAttribute('hidden', icon.dataset.themeIcon !== activeIcon);
+      });
     });
   }
 

@@ -447,7 +447,7 @@ test('la disponibilidad se comprueba por indicador sin valores ausentes como cer
   });
 });
 
-test('el dashboard integra las variaciones en las tarjetas KPI y explica la comparación', () => {
+test('el dashboard integra las variaciones en las tarjetas KPI con etiqueta breve y ayuda accesible', () => {
   const modulePosition = indexHtml.indexOf('assets/js/kpi-variation.js');
   const appPosition = indexHtml.indexOf('assets/js/app.js');
 
@@ -457,29 +457,94 @@ test('el dashboard integra las variaciones en las tarjetas KPI y explica la comp
   assert.ok(appScript.includes('formatKpiVariation'), 'app.js debe presentar las variaciones con el módulo');
   assert.ok(appScript.includes('renderKpiVariations'), 'app.js debe actualizar las variaciones al cambiar de periodo');
   assert.ok(appScript.includes('hideKpiVariations'), 'app.js debe ocultar las variaciones sin datos');
+  assert.ok(appScript.includes("querySelector('.kpi-variation-arrow')"), 'app.js debe actualizar la flecha de la variación');
+  assert.ok(appScript.includes("querySelector('.kpi-variation-amount')"), 'app.js debe actualizar la cifra de la variación');
+  assert.ok(appScript.includes('closeKpiInfoHelp'), 'app.js debe cerrar la ayuda al ocultar una variación');
+  assert.ok(indexHtml.includes('% var. 6 meses'), 'cada variación debe mostrar una etiqueta breve');
+  assert.equal(
+    (indexHtml.match(/% var\. 6 meses/g) || []).length,
+    8,
+    'las ocho tarjetas deben llevar la etiqueta breve'
+  );
 
   [
-    'summary-ticket-variation',
-    'summary-sales-variation',
-    'summary-price-variation',
-    'summary-size-variation',
-    'cp-ticket-variation',
-    'cp-sales-variation',
-    'cp-price-variation',
-    'cp-size-variation'
-  ].forEach(id => {
+    'summary-ticket',
+    'summary-sales',
+    'summary-price',
+    'summary-size',
+    'cp-ticket',
+    'cp-sales',
+    'cp-price',
+    'cp-size'
+  ].forEach(base => {
+    const variationId = `${base}-variation`;
+    const infoId = `${base}-info`;
+    const helpId = `${base}-help`;
+
     assert.match(
       indexHtml,
-      new RegExp(`id="${id}"[^>]*hidden`),
-      `la zona de variación ${id} debe existir oculta por defecto`
+      new RegExp(`id="${variationId}"[^>]*hidden`),
+      `la zona de variación ${variationId} debe existir oculta por defecto`
+    );
+    assert.match(
+      indexHtml,
+      new RegExp(`id="${infoId}"[^>]*data-kpi-help`),
+      `falta el icono de información ${infoId}`
+    );
+    assert.match(
+      indexHtml,
+      new RegExp(`id="${infoId}"[^>]*aria-label="[^"]+"`),
+      `el icono de información ${infoId} debe tener nombre accesible`
+    );
+    assert.match(
+      indexHtml,
+      new RegExp(`id="${infoId}"[^>]*aria-expanded="false"`),
+      `el icono de información ${infoId} debe declarar su estado`
+    );
+    assert.match(
+      indexHtml,
+      new RegExp(`id="${infoId}"[^>]*aria-controls="${helpId}"`),
+      `el icono ${infoId} debe controlar su explicación`
+    );
+    assert.match(
+      indexHtml,
+      new RegExp(`id="${infoId}"[^>]*aria-describedby="${helpId}"`),
+      `el icono ${infoId} debe asociarse a su explicación`
+    );
+    assert.match(
+      indexHtml,
+      new RegExp(`id="${helpId}"[^>]*role="tooltip"[^>]*hidden`),
+      `falta la explicación ${helpId}`
     );
   });
 
-  const note = 'Variación respecto a los seis meses anteriores. Valores calculados sobre periodos agregados y, en los indicadores de precio, ponderados por número de compraventas.';
+  assert.equal(
+    (indexHtml.match(/data-kpi-help/g) || []).length,
+    8,
+    'cada tarjeta KPI debe tener su icono de información'
+  );
+  assert.match(indexHtml, /media ponderada por compraventas/, 'la ayuda debe explicar la ponderación por compraventas');
+  assert.match(indexHtml, /suma de compraventas/, 'la ayuda de compraventas debe explicar que se suman');
+  assert.match(indexHtml, /importe medio ponderado dividido entre precio por m² ponderado/, 'la ayuda de superficie debe explicar su cálculo por ventana');
+  assert.match(indexHtml, /\(actual − referencia\) \/ referencia × 100/, 'la ayuda debe incluir la fórmula de variación');
+  assert.match(indexHtml, /Requiere los doce meses/, 'la ayuda debe aclarar que se necesitan los doce meses');
 
-  assert.equal(indexHtml.split(note).length - 1, 2, 'la aclaración debe aparecer en Resumen y Códigos postales');
+  assert.ok(
+    !indexHtml.includes('Valores calculados sobre periodos agregados'),
+    'la aclaración extensa debe sustituirse por la etiqueta breve de cada tarjeta'
+  );
+  assert.ok(!indexHtml.includes('kpi-note'), 'no debe quedar la nota general bajo las tarjetas');
+  assert.match(stylesCss, /\.kpi-main\s*\{[\s\S]*?display:\s*flex[\s\S]*?align-items:\s*baseline/, 'la variación comparte la línea del valor principal');
+  assert.match(stylesCss, /\.kpi-main\s*\{[\s\S]*?flex-wrap:\s*wrap[\s\S]*?align-items:\s*baseline/, 'la variación debe envolver a otra línea antes que solaparse');
+  assert.match(stylesCss, /\.kpi-variation\s*\{[\s\S]*?margin-left:\s*auto/, 'la variación debe quedar alineada a la derecha también si envuelve');
+  assert.match(stylesCss, /\.kpi-variation-info\s*\{[\s\S]*?align-self:\s*center/, 'el icono de información debe alinearse con la línea de variación');
+  assert.match(stylesCss, /@media \(max-width: 1600px\)\s*\{\s*\.summary-kpis\s*\{\s*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/, 'la cuadrícula de KPI debe pasar a dos columnas cuando la fila de cuatro queda estrecha');
+  assert.match(stylesCss, /@media \(max-width: 900px\)\s*\{\s*\.kpi-grid\.summary-kpis\s*\{\s*grid-template-columns:\s*1fr;/, 'la cuadrícula de KPI debe pasar a una columna antes de que el valor y la variación se aprieten');
+  assert.match(stylesCss, /\.kpi-variation-label\s*\{[\s\S]*?color:\s*var\(--kpi-foot\)/, 'la etiqueta breve debe tener tratamiento secundario');
+  assert.match(stylesCss, /\.kpi-variation-arrow\[hidden\]\s*\{[\s\S]*?display:\s*none/, 'la flecha debe ocultarse en variaciones planas');
   assert.match(stylesCss, /\.kpi-variation--up[\s\S]*?--kpi-up/, 'las subidas deben usar el color positivo del tema');
   assert.match(stylesCss, /\.kpi-variation--down[\s\S]*?--kpi-down/, 'las bajadas deben usar el color negativo del tema');
-  assert.match(stylesCss, /\.kpi-variation\[hidden\]\s*\{[\s\S]*?display:\s*none/, 'sin variación la zona inferior debe quedar vacía');
+  assert.match(stylesCss, /\.kpi-variation\[hidden\]\s*\{[\s\S]*?display:\s*none/, 'sin variación la zona debe quedar vacía');
   assert.match(stylesCss, /html\[data-theme="dark"\]\s*\{[\s\S]*?--kpi-up:/, 'el tema oscuro debe definir colores de variación');
+  assert.match(stylesCss, /\.simulation-help\s*\{[\s\S]*?white-space:\s*normal/, 'la ayuda debe envolver el texto aunque herede nowrap');
 });

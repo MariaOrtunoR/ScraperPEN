@@ -172,33 +172,38 @@ function shortPeriod(period) {
   } ${year}`;
 }
 
+let closeKpiInfoHelp = () => {};
+
 function updateKpiVariation(element, variation) {
   if (!element) return;
 
   const presentation = formatKpiVariation(variation);
+  const arrow = element.querySelector('.kpi-variation-arrow');
+  const amount = element.querySelector('.kpi-variation-amount');
 
   if (!presentation) {
+    closeKpiInfoHelp(element);
     element.hidden = true;
     element.className = 'kpi-variation';
-    element.replaceChildren();
+
+    if (arrow) {
+      arrow.hidden = true;
+      arrow.textContent = '';
+    }
+
+    if (amount) amount.textContent = '';
     return;
   }
 
   element.className = `kpi-variation kpi-variation--${presentation.direction}`;
   element.hidden = false;
-  element.replaceChildren();
 
-  if (presentation.arrow) {
-    const arrow = document.createElement('span');
-    arrow.className = 'kpi-variation-arrow';
-    arrow.setAttribute('aria-hidden', 'true');
+  if (arrow) {
     arrow.textContent = presentation.arrow;
-    element.appendChild(arrow);
+    arrow.hidden = !presentation.arrow;
   }
 
-  const amount = document.createElement('span');
-  amount.textContent = presentation.text;
-  element.appendChild(amount);
+  if (amount) amount.textContent = presentation.text;
 }
 
 function hideKpiVariations(prefix) {
@@ -1263,8 +1268,8 @@ function renderSimulation() {
   `).join('');
 }
 
-function setupSimulationHelp() {
-  const buttons = [...document.querySelectorAll('[data-sim-help]')];
+function setupInfoHelp() {
+  const buttons = [...document.querySelectorAll('[data-sim-help], [data-kpi-help]')];
 
   if (!buttons.length) return;
 
@@ -1280,15 +1285,17 @@ function setupSimulationHelp() {
     if (!entry.help || entry.help.hidden) return;
 
     const buttonRect = entry.button.getBoundingClientRect();
-    const field = entry.button.closest('.simulation-field');
+    const field = entry.button.closest('.simulation-field, .kpi-main');
     const fieldRect = field
       ? field.getBoundingClientRect()
       : buttonRect;
     const helpRect = entry.help.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
     const margin = 8;
     const maxLeft = Math.max(
       margin,
-      window.innerWidth - helpRect.width - margin
+      viewportWidth - helpRect.width - margin
     );
     const rightSide = buttonRect.right + 8;
     const leftSide = buttonRect.left - helpRect.width - 8;
@@ -1298,7 +1305,7 @@ function setupSimulationHelp() {
     // El popover nace pegado al icono de información. Si a la derecha no
     // cabe, se coloca a su izquierda; en pantallas muy estrechas cae debajo
     // (o encima) del campo, siempre sin desplazar el formulario.
-    if (rightSide + helpRect.width <= window.innerWidth - margin) {
+    if (rightSide + helpRect.width <= viewportWidth - margin) {
       left = rightSide;
       top = buttonRect.top + buttonRect.height / 2 - 18;
     } else if (leftSide >= margin) {
@@ -1308,17 +1315,17 @@ function setupSimulationHelp() {
       left = Math.min(Math.max(margin, buttonRect.left - 8), maxLeft);
       top = fieldRect.bottom + 6;
 
-      if (top + helpRect.height > window.innerHeight - margin) {
+      if (top + helpRect.height > viewportHeight - margin) {
         const above = fieldRect.top - helpRect.height - 6;
         top = above >= margin
           ? above
-          : Math.max(margin, window.innerHeight - helpRect.height - margin);
+          : Math.max(margin, viewportHeight - helpRect.height - margin);
       }
     }
 
     top = Math.max(
       margin,
-      Math.min(top, window.innerHeight - helpRect.height - margin)
+      Math.min(top, viewportHeight - helpRect.height - margin)
     );
 
     entry.help.style.left = `${Math.round(left)}px`;
@@ -1335,6 +1342,12 @@ function setupSimulationHelp() {
     entry.help.style.top = '';
 
     if (active === entry) active = null;
+  };
+
+  closeKpiInfoHelp = element => {
+    if (active && element && element.contains(active.button)) {
+      closeEntry(active);
+    }
   };
 
   const openEntry = (entry, pinned) => {
@@ -1390,7 +1403,7 @@ function setupSimulationHelp() {
   });
 
   document.addEventListener('click', event => {
-    if (active && !event.target.closest('[data-sim-help]')) {
+    if (active && !event.target.closest('[data-sim-help], [data-kpi-help]')) {
       closeEntry(active);
     }
   });
@@ -1498,7 +1511,6 @@ function setupSimulation() {
     });
   });
 
-  setupSimulationHelp();
   renderSimulation();
 }
 
@@ -2084,6 +2096,7 @@ function addMapControls(map) {
 
 async function init() {
   setupSimulation();
+  setupInfoHelp();
 
   try {
     const [dataResponse] = await Promise.all([
