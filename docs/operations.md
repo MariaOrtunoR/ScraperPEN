@@ -133,7 +133,7 @@ En el **Simulador**, cada campo editable tiene un icono de información pequeño
 
 ### 7.1. Auditoría responsive
 
-La auditoría cubrió los anchos de 320, 360, 390, 414, 768, 1024, 1280 y 1440 px, en vertical y horizontal, en las vistas de Resumen, Códigos postales y Simulador. Se comprobaron navegación, filtros, KPI, gráficos, mapa y leyenda, ranking, tabla del simulador, pie, estados vacíos, menús abiertos, tooltips y mapa interactivo.
+La auditoría cubrió los anchos de 320, 360, 390, 414, 768, 1024, 1280, 1440 y 1920 px (incluida la vista de 1920×900 usada en la captura del README), en vertical y horizontal, en las vistas de Resumen, Códigos postales y Simulador. Se comprobaron navegación, filtros, KPI, gráficos, mapa y leyenda, ranking, tabla del simulador, pie, estados vacíos, menús abiertos, tooltips y mapa interactivo.
 
 Hallazgos corregidos:
 

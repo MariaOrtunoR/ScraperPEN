@@ -3255,7 +3255,7 @@ html[data-theme="dark"] .skip-link {
   }
 }
 
-/* V24: cabecera de la barra lateral con el deslizador de tema arriba a la
+/* V24: cabecera de la barra lateral con el botón de tema arriba a la
    derecha y separación estable entre los puestos del TOP 5. */
 .sidebar-head {
   display: flex;
