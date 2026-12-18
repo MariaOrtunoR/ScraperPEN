@@ -527,8 +527,13 @@ test('la leyenda del mapa conserva el gradiente completo y no se recorta', () =>
   );
   assert.match(
     stylesCss,
-    /@media \(max-height: 850px\) and \(min-width: 1151px\)/,
-    'las alturas de escritorio ajustadas deben permitir scroll para no recortar la leyenda'
+    /@media \(min-width: 1151px\)\s*\{\s*\.postal-map\s*\{\s*min-height:\s*180px;/,
+    'en escritorio el mapa debe poder reducir su altura mínima para no recortar la leyenda ni obligar a desplazarse'
+  );
+  assert.match(
+    stylesCss,
+    /@media \(max-height: 700px\) and \(min-width: 1151px\)/,
+    'solo las alturas muy reducidas deben ganar scroll para no recortar la leyenda'
   );
 });
 

@@ -142,7 +142,7 @@ Hallazgos corregidos:
 - La ayuda del simulador en móvil podía quedar parcialmente fuera del viewport o desplazar el formulario al abrirse; ahora se posiciona con `position: fixed` superpuesta y ajustada al viewport, sin mover el resto de campos.
 - En alturas reducidas, los cuadros numerados del TOP 5 podían tocarse entre sí porque la lista se comprimía sin separación vertical; ahora el panel reserva una altura mínima, la lista conserva un espacio entre puestos y permite desplazamiento interno si hiciera falta.
 - El control de tema se trasladó al extremo superior derecho de la barra lateral como botón minimalista, con el contorno y el color de la barra lateral y un SVG de luna o sol, sin solaparse con «Secciones» ni con la navegación en ningún ancho.
-- El gradiente de la escala de color del mapa podía quedar recortado por el borde inferior del panel en ventanas de escritorio con poca altura; ahora reserva un ancho mínimo y, cuando el alto no alcanza para mapa y leyenda, la página gana el scroll necesario para mostrar ambos completos. La leyenda muestra únicamente la escala de color, sin texto de ayuda debajo.
+- El gradiente de la escala de color del mapa podía quedar recortado por el borde inferior del panel en ventanas de escritorio con poca altura; ahora reserva un ancho mínimo y el mapa reduce su altura mínima en escritorio para que gráfico, mapa, leyenda y pie de página quepan en la primera pantalla sin desplazamiento vertical. La leyenda muestra únicamente la escala de color, sin texto de ayuda debajo.
 
 El resto de vistas no presentó desplazamiento horizontal y los gráficos se redibujan al cambiar el tamaño o girar el dispositivo. El mapa mantiene una altura utilizable y los controles y la escala quedan accesibles.
 
