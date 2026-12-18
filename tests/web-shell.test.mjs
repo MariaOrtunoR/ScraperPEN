@@ -219,23 +219,17 @@ test('el mapa amplía con Ctrl/⌘ + rueda o pinza sin capturar el scroll de la 
 
   assert.ok(mapInit, 'app.js debe inicializar el mapa en initMap');
 
-  const hintMatch = indexHtml.match(/id="map-hint"[^>]*>([^<]+)</);
-  assert.ok(hintMatch, 'la leyenda debe incluir una pista de interacción identificable');
-  assert.match(
-    hintMatch[1],
-    /Ctrl\/⌘ \+ rueda o pinza/,
-    'la pista debe explicar la tecla modificadora y la pinza táctil'
+  assert.doesNotMatch(
+    indexHtml,
+    /id="map-hint"|class="map-hint"|Arrastra para mover/,
+    'la leyenda no debe mostrar una pista de interacción bajo el gradiente'
   );
-  assert.match(
-    hintMatch[1],
-    /teclado: \+ \/ −/,
-    'la pista debe explicar la alternativa de teclado'
-  );
-  assert.match(
+  assert.doesNotMatch(
     indexHtml,
     /id="postal-map"[^>]*aria-describedby="map-hint"/,
-    'el mapa debe asociar la pista de interacción para lectores de pantalla'
+    'el mapa no debe referenciar una pista eliminada'
   );
+  assert.doesNotMatch(stylesCss, /\.map-hint\b|--map-hint/, 'no deben quedar estilos de una pista eliminada');
 
   assert.ok(mapInit.includes('scrollWheelZoom: true'), 'Leaflet debe procesar la rueda con modificador');
   assert.ok(mapInit.includes('touchZoom: true'), 'debe mantenerse el zoom táctil con pinza');

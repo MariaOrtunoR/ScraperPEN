@@ -460,9 +460,9 @@ test('el dashboard integra las variaciones en las tarjetas KPI con etiqueta brev
   assert.ok(appScript.includes("querySelector('.kpi-variation-arrow')"), 'app.js debe actualizar la flecha de la variación');
   assert.ok(appScript.includes("querySelector('.kpi-variation-amount')"), 'app.js debe actualizar la cifra de la variación');
   assert.ok(appScript.includes('closeKpiInfoHelp'), 'app.js debe cerrar la ayuda al ocultar una variación');
-  assert.ok(indexHtml.includes('% var. 6 meses'), 'cada variación debe mostrar una etiqueta breve');
+  assert.ok(indexHtml.includes('% var. semestral'), 'cada variación debe mostrar una etiqueta breve');
   assert.equal(
-    (indexHtml.match(/% var\. 6 meses/g) || []).length,
+    (indexHtml.match(/% var\. semestral/g) || []).length,
     8,
     'las ocho tarjetas deben llevar la etiqueta breve'
   );

@@ -1284,15 +1284,8 @@ body.legal-page {
   height: 18px;
 }
 
-/* Pista de interacción bajo la leyenda del mapa. */
+/* Leyenda del mapa en una sola fila, con salto de línea si hace falta. */
 .map-legend { flex-wrap: wrap; }
-.map-hint {
-  margin-left: auto;
-  color: #8b9a9e;
-  font-size: 11px;
-  white-space: normal;
-  text-align: right;
-}
 
 /* ── Tablet vertical y móvil apaisado ─────────────────────────────── */
 @media (max-width: 760px) {
@@ -1300,7 +1293,6 @@ body.legal-page {
   .heading-controls { justify-content: flex-start; }
   .overview-grid .trend-panel { min-height: 340px; }
   .overview-grid .trend-panel .chart-area { min-height: 220px; }
-  .map-hint { width: 100%; margin: 4px 0 0; text-align: left; }
 }
 
 /* ── Móvil ────────────────────────────────────────────────────────── */
@@ -1440,7 +1432,7 @@ body.legal-page {
 
 /* En ventanas de escritorio con poca altura se mantiene la rejilla de dos
    columnas, pero la página gana scroll vertical para no recortar la leyenda
-   ni la pista de interacción del mapa. */
+   del mapa. */
 @media (max-height: 850px) and (min-width: 1151px) {
   html,
   body {
@@ -2066,7 +2058,6 @@ body.legal-page {
   --map-stop-1: #e0b570;
   --map-stop-2: #be5346;
   --map-legend: #586b70;
-  --map-hint: #586b70;
   --map-control-bg: rgba(255, 255, 255, .96);
   --map-control-border: #e3edeb;
   --map-control-text: #17766e;
@@ -2167,7 +2158,6 @@ html[data-theme="dark"] {
   --map-stop-1: #e5bc78;
   --map-stop-2: #ef7763;
   --map-legend: #a3b5b8;
-  --map-hint: #93a8ac;
   --map-control-bg: rgba(21, 33, 37, .96);
   --map-control-border: #2a3d41;
   --map-control-text: #8fe3d7;
@@ -2343,10 +2333,6 @@ input:focus-visible,
 
 .map-legend {
   color: var(--map-legend);
-}
-
-.map-hint {
-  color: var(--map-hint);
 }
 
 .app-footer {
@@ -2589,10 +2575,6 @@ html[data-theme="dark"] .leaflet-container {
 
 html[data-theme="dark"] .map-legend {
   color: var(--map-legend);
-}
-
-html[data-theme="dark"] .map-hint {
-  color: var(--map-hint);
 }
 
 html[data-theme="dark"] .map-period-heading h3 {
