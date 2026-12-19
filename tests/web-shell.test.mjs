@@ -38,9 +38,9 @@ test('el beacon se coloca antes del cierre de body', () => {
   assert.ok(beaconPosition < bodyClosePosition, 'el beacon debe ir antes de </body>');
 });
 
-test('index.html incluye una vista previa social para LinkedIn con imagen 1200x627', () => {
+test('index.html incluye una vista previa social para LinkedIn con imagen 1200x900', () => {
   const expectedUrl = 'https://mariaortunor.github.io/ScraperPEN/';
-  const expectedImage = `${expectedUrl}assets/img/social-preview-favicon-1200x627.png`;
+  const expectedImage = `${expectedUrl}assets/img/social-preview-favicon-1200x900.png`;
 
   assert.ok(indexHtml.includes(`<link rel="canonical" href="${expectedUrl}">`), 'falta la URL canónica');
   assert.ok(indexHtml.includes('<meta property="og:type" content="website">'), 'falta el tipo Open Graph');
@@ -52,18 +52,18 @@ test('index.html incluye una vista previa social para LinkedIn con imagen 1200x6
   assert.ok(indexHtml.includes(`<meta property="og:image" content="${expectedImage}">`), 'la imagen Open Graph debe ser absoluta y estar en web/assets/img');
   assert.ok(indexHtml.includes('<meta property="og:image:type" content="image/png">'), 'falta el tipo de la imagen Open Graph');
   assert.ok(indexHtml.includes('<meta property="og:image:width" content="1200">'), 'falta el ancho de la imagen Open Graph');
-  assert.ok(indexHtml.includes('<meta property="og:image:height" content="627">'), 'falta la altura de la imagen Open Graph');
+  assert.ok(indexHtml.includes('<meta property="og:image:height" content="900">'), 'falta la altura de la imagen Open Graph');
   assert.match(indexHtml, /<meta property="og:image:alt" content="[^"]+">/, 'falta el texto alternativo de la imagen Open Graph');
   assert.ok(indexHtml.includes('<meta name="twitter:card" content="summary_large_image">'), 'falta la tarjeta grande de Twitter/X');
   assert.ok(indexHtml.includes(`<meta name="twitter:image" content="${expectedImage}">`), 'la imagen social debe reutilizarse en Twitter/X');
 
-  const previewPath = new URL('../web/assets/img/social-preview-favicon-1200x627.png', import.meta.url);
+  const previewPath = new URL('../web/assets/img/social-preview-favicon-1200x900.png', import.meta.url);
   assert.ok(existsSync(previewPath), 'falta la imagen social publicada en web/assets/img');
 
   const preview = readFileSync(previewPath);
   assert.equal(preview.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'la vista previa debe ser un PNG válido');
   assert.equal(preview.readUInt32BE(16), 1200, 'la vista previa debe medir 1200 px de ancho');
-  assert.equal(preview.readUInt32BE(20), 627, 'la vista previa debe medir 627 px de alto');
+  assert.equal(preview.readUInt32BE(20), 900, 'la vista previa debe medir 900 px de alto');
 });
 
 test('el footer enlaza la política de privacidad', () => {

@@ -46,7 +46,7 @@ La aplicación vive en `web/` y está desarrollada con HTML, CSS y JavaScript si
 
 El dashboard incorpora tema claro y oscuro con un botón minimalista accesible en la cabecera de la barra lateral, arriba a la derecha junto al título «Secciones». El botón comparte el contorno, el fondo al pasar el cursor y el color de icono de la barra lateral, sin caja ni texto visibles, y muestra una luna o un sol en trazo fino según el tema activo. Se anuncia como interruptor «Modo oscuro», refleja su estado con `aria-checked` y su título describe la acción disponible. Sin elección explícita se respeta `prefers-color-scheme`; si se elige un tema, la preferencia se guarda en `localStorage` bajo la clave `scraperpen-theme` y se aplica antes de cargar los estilos para evitar destellos al abrir la página. `web/assets/js/theme.js` aplica el tema y avisa del cambio; `app.js` vuelve a pintar el mapa con la paleta correspondiente.
 
-La página incluye metadatos Open Graph y Twitter Card con una vista previa social de 1200 × 627 px basada en el favicon (`web/assets/img/social-preview-favicon-1200x627.png`) para que LinkedIn y otras redes muestren una tarjeta con imagen al compartir la URL.
+La página incluye metadatos Open Graph y Twitter Card con una vista previa social de 1200 × 900 px (4:3) basada en el favicon (`web/assets/img/social-preview-favicon-1200x900.png`) para que LinkedIn y otras redes muestren una tarjeta con imagen al compartir la URL sin franjas vacías en la miniatura.
 
 La publicación se realiza en **GitHub Pages** mediante el flujo de trabajo de `.github/workflows/main.yml`.
 

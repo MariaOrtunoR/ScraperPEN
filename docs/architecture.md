@@ -74,7 +74,7 @@ La información provincial se consulta directamente en el portal. No se calcula 
 | `web/assets/js/theme.js` | Resuelve el tema claro u oscuro, respeta `prefers-color-scheme` cuando no hay elección explícita y guarda la preferencia en `localStorage` antes de cargar los estilos. |
 | `web/data/datos_resumen.json` | Datos estadísticos que consume el dashboard. |
 | `web/data/malaga.geojson` | Geometrías de los códigos postales representados en el mapa. |
-| `web/assets/img/social-preview-favicon-1200x627.png` | Imagen de vista previa de 1200 × 627 px basada en el favicon para las tarjetas sociales al compartir la URL. |
+| `web/assets/img/social-preview-favicon-1200x900.png` | Imagen de vista previa 4:3 de 1200 × 900 px basada en el favicon para las tarjetas sociales al compartir la URL. |
 
 El dashboard es estático: no se conecta directamente a SQLite ni ejecuta Python en el navegador. Lee los archivos JSON y GeoJSON mediante `fetch`.
 
@@ -92,7 +92,7 @@ El simulador y las tarjetas KPI incorporan iconos de información pequeños con 
 
 La medición de audiencia se realiza con Cloudflare Web Analytics desde el beacon de `web/index.html`. No utiliza cookies ni almacenamiento local; el único almacenamiento local propio del dashboard es la preferencia técnica de tema, que no contiene datos personales. La página de privacidad enlazada desde el pie explica ambos aspectos.
 
-El `<head>` de `web/index.html` declara la URL canónica y metadatos Open Graph y Twitter Card con URL absolutas bajo `https://mariaortunor.github.io/ScraperPEN/`. La imagen social `web/assets/img/social-preview-favicon-1200x627.png` reproduce el favicon centrado sobre fondo blanco, se publica junto al resto de archivos de `web/` y permite que LinkedIn muestre una tarjeta con imagen al compartir el enlace.
+El `<head>` de `web/index.html` declara la URL canónica y metadatos Open Graph y Twitter Card con URL absolutas bajo `https://mariaortunor.github.io/ScraperPEN/`. La imagen social `web/assets/img/social-preview-favicon-1200x900.png` reproduce el favicon a gran escala sobre su fondo verde menta en proporción 4:3, la misma que usa la miniatura del enlace de LinkedIn; así llena el recuadro sin franjas vacías. Se publica junto al resto de archivos de `web/` y permite que LinkedIn muestre una tarjeta con imagen al compartir el enlace.
 
 ## 4. Identidad de las ubicaciones
 
