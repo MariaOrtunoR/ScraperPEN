@@ -40,7 +40,7 @@ test('el beacon se coloca antes del cierre de body', () => {
 
 test('index.html incluye una vista previa social para LinkedIn con imagen 1200x627', () => {
   const expectedUrl = 'https://mariaortunor.github.io/ScraperPEN/';
-  const expectedImage = `${expectedUrl}assets/img/social-preview-1200x627.png`;
+  const expectedImage = `${expectedUrl}assets/img/social-preview-favicon-1200x627.png`;
 
   assert.ok(indexHtml.includes(`<link rel="canonical" href="${expectedUrl}">`), 'falta la URL canónica');
   assert.ok(indexHtml.includes('<meta property="og:type" content="website">'), 'falta el tipo Open Graph');
@@ -57,7 +57,7 @@ test('index.html incluye una vista previa social para LinkedIn con imagen 1200x6
   assert.ok(indexHtml.includes('<meta name="twitter:card" content="summary_large_image">'), 'falta la tarjeta grande de Twitter/X');
   assert.ok(indexHtml.includes(`<meta name="twitter:image" content="${expectedImage}">`), 'la imagen social debe reutilizarse en Twitter/X');
 
-  const previewPath = new URL('../web/assets/img/social-preview-1200x627.png', import.meta.url);
+  const previewPath = new URL('../web/assets/img/social-preview-favicon-1200x627.png', import.meta.url);
   assert.ok(existsSync(previewPath), 'falta la imagen social publicada en web/assets/img');
 
   const preview = readFileSync(previewPath);
