@@ -3103,8 +3103,24 @@ html[data-theme="dark"] .skip-link {
 }
 
 .text-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
   min-height: 32px;
   padding: 6px 3px;
+  white-space: nowrap;
+}
+
+.text-action-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .app-footer a {

@@ -127,6 +127,30 @@ test('el TOP 5 mantiene separados los puestos y no colapsa los números', () => 
   assert.match(stylesCss, /@media \(max-width: 760px\)\s*\{[\s\S]*?\.overview-grid \.ranking-panel \.ranking-list\s*\{[\s\S]*?gap:\s*10px;[\s\S]*?overflow:\s*visible;/, 'en móvil los puestos deben conservar separación visible');
 });
 
+test('el acceso del TOP 5 a códigos postales usa un icono SVG de redirección en lugar de un emoji', () => {
+  const actionMatch = indexHtml.match(/<button class="text-action" data-go="codigos">[\s\S]*?<\/button>/);
+
+  assert.ok(actionMatch, 'falta el botón Ver códigos postales del TOP 5');
+  const action = actionMatch[0];
+
+  assert.ok(!action.includes('↗'), 'el botón no debe usar el carácter de flecha que se renderiza como emoji en móvil y tablet');
+  assert.match(
+    action,
+    /<svg class="text-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"><\/path><\/svg>/,
+    'el botón debe incluir un icono SVG de redirección decorativo'
+  );
+  assert.match(
+    stylesCss,
+    /\.text-action\s*\{\s*display:\s*inline-flex;[\s\S]*?align-items:\s*center;[\s\S]*?gap:\s*4px;/,
+    'el icono debe alinearse verticalmente con el texto'
+  );
+  assert.match(
+    stylesCss,
+    /\.text-action-icon\s*\{[\s\S]*?width:\s*13px;[\s\S]*?height:\s*13px;[\s\S]*?stroke:\s*currentColor;/,
+    'el icono SVG debe heredar el color del botón'
+  );
+});
+
 test('la política de privacidad documenta el almacenamiento de la preferencia de tema', () => {
   const html = readFileSync(privacyPath, 'utf8');
 
