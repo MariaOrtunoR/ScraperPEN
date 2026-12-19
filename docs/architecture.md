@@ -74,6 +74,7 @@ La información provincial se consulta directamente en el portal. No se calcula 
 | `web/assets/js/theme.js` | Resuelve el tema claro u oscuro, respeta `prefers-color-scheme` cuando no hay elección explícita y guarda la preferencia en `localStorage` antes de cargar los estilos. |
 | `web/data/datos_resumen.json` | Datos estadísticos que consume el dashboard. |
 | `web/data/malaga.geojson` | Geometrías de los códigos postales representados en el mapa. |
+| `web/assets/img/social-preview-1200x627.png` | Imagen de vista previa de 1200 × 627 px para las tarjetas sociales al compartir la URL. |
 
 El dashboard es estático: no se conecta directamente a SQLite ni ejecuta Python en el navegador. Lee los archivos JSON y GeoJSON mediante `fetch`.
 
@@ -90,6 +91,8 @@ En el mapa, los dispositivos sin hover (`hover: none` o puntero grueso) muestran
 El simulador y las tarjetas KPI incorporan iconos de información pequeños con ayuda contextual accesible. El marcado separa la etiqueta del botón para que interactuar con la ayuda no enfoque ni modifique el input; la explicación se asocia al control mediante `aria-describedby`. La ayuda se abre con hover, foco, Enter/Espacio o toque, se cierra con Escape, al salir o al tocar fuera, y se posiciona con `position: fixed` superpuesta al resto del contenido, pegada al lado del icono de información (o debajo/encima del campo o tarjeta si no cabe a los lados), sin recortarse ni desplazar el formulario. En las tarjetas KPI cada icono explica el cálculo concreto de su indicador y la fórmula de variación; si la variación deja de ser calculable, la ayuda se cierra y se oculta con la etiqueta y la cifra.
 
 La medición de audiencia se realiza con Cloudflare Web Analytics desde el beacon de `web/index.html`. No utiliza cookies ni almacenamiento local; el único almacenamiento local propio del dashboard es la preferencia técnica de tema, que no contiene datos personales. La página de privacidad enlazada desde el pie explica ambos aspectos.
+
+El `<head>` de `web/index.html` declara la URL canónica y metadatos Open Graph y Twitter Card con URL absolutas bajo `https://mariaortunor.github.io/ScraperPEN/`. La imagen social `web/assets/img/social-preview-1200x627.png` se publica junto al resto de archivos de `web/` y permite que LinkedIn muestre una tarjeta con imagen al compartir el enlace. La vista previa es estática: si se actualiza el periodo destacado, conviene regenerarla con la captura vigente.
 
 ## 4. Identidad de las ubicaciones
 
