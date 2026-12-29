@@ -81,8 +81,10 @@ def validar_metricas(registros):
         raise RuntimeError("La extracción no contiene las tres métricas requeridas.")
 
 
-def validar_compraventas(registros):
+def validar_compraventas(registros, ubicacion):
     """Rechaza series que no pueden corresponder a un único código postal."""
+    if ubicacion["tipo_ambito"] != "cp":
+        return
     valores = [normalizar_valor(registro["Valor"]) for registro in registros if registro["Métrica"] == "Compraventas"]
     total = sum(valor for valor in valores if valor is not None)
     if total > 5_000:
@@ -171,7 +173,7 @@ def consultar_ubicacion(page, ubicacion, fecha_hoy):
         for metrica, accion in configuracion:
             accion(); page.wait_for_timeout(1_500); registros.extend(extraer_tabla(page, metrica))
         validar_metricas(registros)
-        validar_compraventas(registros)
+        validar_compraventas(registros, ubicacion)
         excel = guardar_excel(ubicacion, fecha_hoy, registros)
         resultado = guardar_registros(municipio, cp, fecha_hoy, registros)
         registrar_descarga(municipio, cp, cuenta, "completada", 1, f"{detalle_pdf}Excel: {excel.name}; registros: {resultado['recibidos']}.", consulta_enviada=consulta_enviada)

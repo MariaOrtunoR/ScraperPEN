@@ -1,6 +1,6 @@
 {
-  "fecha_exportacion": "2026-12-02T16:34:20+01:00",
-  "total_registros": 984,
+  "fecha_exportacion": "2026-12-29T22:02:23+01:00",
+  "total_registros": 985,
   "datos": [
     {
       "municipio": "Alcaucín",
@@ -5398,9 +5398,9 @@
       "cp": "Todos",
       "tipo_ambito": "provincia",
       "periodo": "2026-03",
-      "precio_m2": 3094,
-      "compraventas": 2019,
-      "importe_medio": 307358
+      "precio_m2": 3087,
+      "compraventas": 2018,
+      "importe_medio": 306586
     },
     {
       "municipio": "Nerja",
@@ -6532,9 +6532,9 @@
       "cp": "Todos",
       "tipo_ambito": "provincia",
       "periodo": "2026-05",
-      "precio_m2": 3367,
-      "compraventas": 1691,
-      "importe_medio": 307721
+      "precio_m2": 3365,
+      "compraventas": 1692,
+      "importe_medio": 307657
     },
     {
       "municipio": "Nerja",
@@ -7082,8 +7082,8 @@
       "tipo_ambito": "provincia",
       "periodo": "2026-06",
       "precio_m2": 3297,
-      "compraventas": 1790,
-      "importe_medio": 318989
+      "compraventas": 1789,
+      "importe_medio": 319120
     },
     {
       "municipio": "Nerja",
@@ -7630,9 +7630,9 @@
       "cp": "Todos",
       "tipo_ambito": "provincia",
       "periodo": "2026-07",
-      "precio_m2": 3221,
-      "compraventas": 1964,
-      "importe_medio": 324253
+      "precio_m2": 3224,
+      "compraventas": 1974,
+      "importe_medio": 324466
     },
     {
       "municipio": "Nerja",
@@ -8179,7 +8179,7 @@
       "cp": "Todos",
       "tipo_ambito": "provincia",
       "periodo": "2026-08",
-      "precio_m2": 3317,
+      "precio_m2": 3322,
       "compraventas": 1058,
       "importe_medio": 328112
     },
@@ -8728,9 +8728,9 @@
       "cp": "Todos",
       "tipo_ambito": "provincia",
       "periodo": "2026-09",
-      "precio_m2": 3726,
-      "compraventas": 1635,
-      "importe_medio": 364419
+      "precio_m2": 3737,
+      "compraventas": 1718,
+      "importe_medio": 364704
     },
     {
       "municipio": "Nerja",
@@ -8857,6 +8857,15 @@
       "precio_m2": 1280,
       "compraventas": 2,
       "importe_medio": null
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "Todos",
+      "tipo_ambito": "provincia",
+      "periodo": "2026-10",
+      "precio_m2": 3469,
+      "compraventas": 1532,
+      "importe_medio": 327649
     }
   ]
 }
