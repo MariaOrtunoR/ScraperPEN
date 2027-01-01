@@ -1,6 +1,6 @@
 {
-  "fecha_exportacion": "2026-12-29T22:02:23+01:00",
-  "total_registros": 985,
+  "fecha_exportacion": "2027-01-01T11:28:17+01:00",
+  "total_registros": 1045,
   "datos": [
     {
       "municipio": "Alcaucín",
@@ -2968,7 +2968,7 @@
       "cp": "29001",
       "tipo_ambito": "cp",
       "periodo": "2025-11",
-      "precio_m2": 3553,
+      "precio_m2": 3484,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -3148,9 +3148,9 @@
       "cp": "29612",
       "tipo_ambito": "cp",
       "periodo": "2025-11",
-      "precio_m2": 2350,
-      "compraventas": 5,
-      "importe_medio": 472400
+      "precio_m2": 2447,
+      "compraventas": 4,
+      "importe_medio": 380500
     },
     {
       "municipio": "Rincón de la Victoria",
@@ -3256,7 +3256,7 @@
       "cp": "29500",
       "tipo_ambito": "cp",
       "periodo": "2025-11",
-      "precio_m2": 1280,
+      "precio_m2": 1247,
       "compraventas": 1,
       "importe_medio": null
     },
@@ -3715,9 +3715,9 @@
       "cp": "29612",
       "tipo_ambito": "cp",
       "periodo": "2025-12",
-      "precio_m2": 3433,
-      "compraventas": 7,
-      "importe_medio": 575750
+      "precio_m2": 2403,
+      "compraventas": 5,
+      "importe_medio": 344050
     },
     {
       "municipio": "Rincón de la Victoria",
@@ -3823,7 +3823,7 @@
       "cp": "29500",
       "tipo_ambito": "cp",
       "periodo": "2025-12",
-      "precio_m2": 1280,
+      "precio_m2": 1247,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -3832,7 +3832,7 @@
       "cp": "29711",
       "tipo_ambito": "cp",
       "periodo": "2026-01",
-      "precio_m2": 1185,
+      "precio_m2": 1265,
       "compraventas": 2,
       "importe_medio": null
     },
@@ -4102,7 +4102,7 @@
       "cp": "29001",
       "tipo_ambito": "cp",
       "periodo": "2026-01",
-      "precio_m2": 3553,
+      "precio_m2": 3484,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -4156,7 +4156,7 @@
       "cp": "29008",
       "tipo_ambito": "cp",
       "periodo": "2026-01",
-      "precio_m2": 4954,
+      "precio_m2": 4977,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -4246,7 +4246,7 @@
       "cp": "29140",
       "tipo_ambito": "cp",
       "periodo": "2026-01",
-      "precio_m2": 2831,
+      "precio_m2": 2839,
       "compraventas": 2,
       "importe_medio": null
     },
@@ -4282,9 +4282,9 @@
       "cp": "29612",
       "tipo_ambito": "cp",
       "periodo": "2026-01",
-      "precio_m2": 2774,
-      "compraventas": 6,
-      "importe_medio": 458167
+      "precio_m2": 2444,
+      "compraventas": 5,
+      "importe_medio": 359800
     },
     {
       "municipio": "Rincón de la Victoria",
@@ -4813,7 +4813,7 @@
       "cp": "29140",
       "tipo_ambito": "cp",
       "periodo": "2026-02",
-      "precio_m2": 2831,
+      "precio_m2": 2839,
       "compraventas": 5,
       "importe_medio": null
     },
@@ -4822,7 +4822,7 @@
       "cp": "29190",
       "tipo_ambito": "cp",
       "periodo": "2026-02",
-      "precio_m2": 2700,
+      "precio_m2": 2759,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -4849,9 +4849,9 @@
       "cp": "29612",
       "tipo_ambito": "cp",
       "periodo": "2026-02",
-      "precio_m2": 2465,
-      "compraventas": 6,
-      "importe_medio": 390333
+      "precio_m2": 2234,
+      "compraventas": 5,
+      "importe_medio": 391400
     },
     {
       "municipio": "Rincón de la Victoria",
@@ -4912,7 +4912,7 @@
       "cp": "29770",
       "tipo_ambito": "cp",
       "periodo": "2026-02",
-      "precio_m2": 2200,
+      "precio_m2": 2470,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -4948,7 +4948,7 @@
       "cp": "29751",
       "tipo_ambito": "cp",
       "periodo": "2026-02",
-      "precio_m2": 2702,
+      "precio_m2": 2771,
       "compraventas": 2,
       "importe_medio": null
     },
@@ -5380,7 +5380,7 @@
       "cp": "29140",
       "tipo_ambito": "cp",
       "periodo": "2026-03",
-      "precio_m2": 2831,
+      "precio_m2": 2839,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -5416,9 +5416,9 @@
       "cp": "29612",
       "tipo_ambito": "cp",
       "periodo": "2026-03",
-      "precio_m2": 667,
-      "compraventas": 8,
-      "importe_medio": 361429
+      "precio_m2": 2416,
+      "compraventas": 5,
+      "importe_medio": 358750
     },
     {
       "municipio": "Rincón de la Victoria",
@@ -5803,7 +5803,7 @@
       "cp": "29001",
       "tipo_ambito": "cp",
       "periodo": "2026-04",
-      "precio_m2": 3553,
+      "precio_m2": 3484,
       "compraventas": 4,
       "importe_medio": null
     },
@@ -5920,7 +5920,7 @@
       "cp": "29016",
       "tipo_ambito": "cp",
       "periodo": "2026-04",
-      "precio_m2": 5510,
+      "precio_m2": 5559,
       "compraventas": 5,
       "importe_medio": null
     },
@@ -6109,7 +6109,7 @@
       "cp": "29750",
       "tipo_ambito": "cp",
       "periodo": "2026-05",
-      "precio_m2": 2648,
+      "precio_m2": 2749,
       "compraventas": 4,
       "importe_medio": null
     },
@@ -6244,9 +6244,9 @@
       "cp": "29689",
       "tipo_ambito": "cp",
       "periodo": "2026-05",
-      "precio_m2": 5465,
-      "compraventas": 23,
-      "importe_medio": 564916
+      "precio_m2": 5227,
+      "compraventas": 24,
+      "importe_medio": 549485
     },
     {
       "municipio": "Estepona",
@@ -6613,7 +6613,7 @@
       "cp": "29770",
       "tipo_ambito": "cp",
       "periodo": "2026-05",
-      "precio_m2": 2200,
+      "precio_m2": 2470,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -6811,9 +6811,9 @@
       "cp": "29640",
       "tipo_ambito": "cp",
       "periodo": "2026-06",
-      "precio_m2": 3939,
-      "compraventas": 119,
-      "importe_medio": 304797
+      "precio_m2": 3937,
+      "compraventas": 118,
+      "importe_medio": 306636
     },
     {
       "municipio": "Manilva",
@@ -7045,7 +7045,7 @@
       "cp": "29017",
       "tipo_ambito": "cp",
       "periodo": "2026-06",
-      "precio_m2": 4024,
+      "precio_m2": 4016,
       "compraventas": 2,
       "importe_medio": null
     },
@@ -7072,7 +7072,7 @@
       "cp": "29190",
       "tipo_ambito": "cp",
       "periodo": "2026-06",
-      "precio_m2": 2700,
+      "precio_m2": 2759,
       "compraventas": 4,
       "importe_medio": null
     },
@@ -7261,9 +7261,9 @@
       "cp": "29679",
       "tipo_ambito": "cp",
       "periodo": "2026-07",
-      "precio_m2": 3578,
-      "compraventas": 32,
-      "importe_medio": 477132
+      "precio_m2": 3590,
+      "compraventas": 33,
+      "importe_medio": 472748
     },
     {
       "municipio": "Benalmádena",
@@ -7342,9 +7342,9 @@
       "cp": "29689",
       "tipo_ambito": "cp",
       "periodo": "2026-07",
-      "precio_m2": 5811,
-      "compraventas": 22,
-      "importe_medio": 700636
+      "precio_m2": 5686,
+      "compraventas": 23,
+      "importe_medio": 678854
     },
     {
       "municipio": "Estepona",
@@ -7414,27 +7414,27 @@
       "cp": "29604",
       "tipo_ambito": "cp",
       "periodo": "2026-07",
-      "precio_m2": 4572,
-      "compraventas": 29,
-      "importe_medio": 494474
+      "precio_m2": 4545,
+      "compraventas": 30,
+      "importe_medio": 492350
     },
     {
       "municipio": "Marbella",
       "cp": "29660",
       "tipo_ambito": "cp",
       "periodo": "2026-07",
-      "precio_m2": 4865,
-      "compraventas": 49,
-      "importe_medio": 642382
+      "precio_m2": 4823,
+      "compraventas": 52,
+      "importe_medio": 627998
     },
     {
       "municipio": "Marbella",
       "cp": "29670",
       "tipo_ambito": "cp",
       "periodo": "2026-07",
-      "precio_m2": 4354,
-      "compraventas": 35,
-      "importe_medio": 575799
+      "precio_m2": 4376,
+      "compraventas": 37,
+      "importe_medio": 571533
     },
     {
       "municipio": "Mijas",
@@ -7450,9 +7450,9 @@
       "cp": "29650",
       "tipo_ambito": "cp",
       "periodo": "2026-07",
-      "precio_m2": 2766,
-      "compraventas": 20,
-      "importe_medio": 274028
+      "precio_m2": 2796,
+      "compraventas": 21,
+      "importe_medio": 276974
     },
     {
       "municipio": "Mijas",
@@ -7648,7 +7648,7 @@
       "cp": "29612",
       "tipo_ambito": "cp",
       "periodo": "2026-07",
-      "precio_m2": 2427,
+      "precio_m2": 2467,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -7702,9 +7702,9 @@
       "cp": "29620",
       "tipo_ambito": "cp",
       "periodo": "2026-07",
-      "precio_m2": 3737,
-      "compraventas": 107,
-      "importe_medio": 268997
+      "precio_m2": 3728,
+      "compraventas": 108,
+      "importe_medio": 268108
     },
     {
       "municipio": "Torrox",
@@ -7756,7 +7756,7 @@
       "cp": "29500",
       "tipo_ambito": "cp",
       "periodo": "2026-07",
-      "precio_m2": 1280,
+      "precio_m2": 1247,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -7855,7 +7855,7 @@
       "cp": "29100",
       "tipo_ambito": "cp",
       "periodo": "2026-08",
-      "precio_m2": 1795,
+      "precio_m2": 1854,
       "compraventas": 1,
       "importe_medio": null
     },
@@ -7936,18 +7936,18 @@
       "cp": "29601",
       "tipo_ambito": "cp",
       "periodo": "2026-08",
-      "precio_m2": 5861,
-      "compraventas": 28,
-      "importe_medio": 795684
+      "precio_m2": 6209,
+      "compraventas": 27,
+      "importe_medio": 808912
     },
     {
       "municipio": "Marbella",
       "cp": "29602",
       "tipo_ambito": "cp",
       "periodo": "2026-08",
-      "precio_m2": 6124,
-      "compraventas": 20,
-      "importe_medio": 709056
+      "precio_m2": 5967,
+      "compraventas": 21,
+      "importe_medio": 696211
     },
     {
       "municipio": "Marbella",
@@ -8017,7 +8017,7 @@
       "cp": "29001",
       "tipo_ambito": "cp",
       "periodo": "2026-08",
-      "precio_m2": 3553,
+      "precio_m2": 3484,
       "compraventas": 1,
       "importe_medio": null
     },
@@ -8161,7 +8161,7 @@
       "cp": "29140",
       "tipo_ambito": "cp",
       "periodo": "2026-08",
-      "precio_m2": 2831,
+      "precio_m2": 2839,
       "compraventas": 1,
       "importe_medio": null
     },
@@ -8260,7 +8260,7 @@
       "cp": "29770",
       "tipo_ambito": "cp",
       "periodo": "2026-08",
-      "precio_m2": 2200,
+      "precio_m2": 2470,
       "compraventas": 2,
       "importe_medio": null
     },
@@ -8296,7 +8296,7 @@
       "cp": "29751",
       "tipo_ambito": "cp",
       "periodo": "2026-08",
-      "precio_m2": 2702,
+      "precio_m2": 2771,
       "compraventas": 3,
       "importe_medio": null
     },
@@ -8305,7 +8305,7 @@
       "cp": "29500",
       "tipo_ambito": "cp",
       "periodo": "2026-08",
-      "precio_m2": 1280,
+      "precio_m2": 1247,
       "compraventas": null,
       "importe_medio": null
     },
@@ -8314,7 +8314,7 @@
       "cp": "29711",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 1185,
+      "precio_m2": 1265,
       "compraventas": 1,
       "importe_medio": null
     },
@@ -8333,7 +8333,7 @@
       "tipo_ambito": "cp",
       "periodo": "2026-09",
       "precio_m2": 3246,
-      "compraventas": 9,
+      "compraventas": 10,
       "importe_medio": 304688
     },
     {
@@ -8350,18 +8350,18 @@
       "cp": "29200",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 2049,
-      "compraventas": 9,
-      "importe_medio": 199444
+      "precio_m2": 1954,
+      "compraventas": 14,
+      "importe_medio": 177424
     },
     {
       "municipio": "Benahavís",
       "cp": "29679",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3958,
-      "compraventas": 29,
-      "importe_medio": 599262
+      "precio_m2": 3928,
+      "compraventas": 33,
+      "importe_medio": 587582
     },
     {
       "municipio": "Benalmádena",
@@ -8369,7 +8369,7 @@
       "tipo_ambito": "cp",
       "periodo": "2026-09",
       "precio_m2": 3861,
-      "compraventas": 33,
+      "compraventas": 34,
       "importe_medio": 393442
     },
     {
@@ -8377,9 +8377,9 @@
       "cp": "29631",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3906,
-      "compraventas": 63,
-      "importe_medio": 270496
+      "precio_m2": 3857,
+      "compraventas": 66,
+      "importe_medio": 266988
     },
     {
       "municipio": "Benalmádena",
@@ -8422,9 +8422,9 @@
       "cp": "29680",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3731,
-      "compraventas": 82,
-      "importe_medio": 427479
+      "precio_m2": 3711,
+      "compraventas": 89,
+      "importe_medio": 406268
     },
     {
       "municipio": "Estepona",
@@ -8440,27 +8440,27 @@
       "cp": "29689",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 5290,
-      "compraventas": 21,
-      "importe_medio": 670565
+      "precio_m2": 5273,
+      "compraventas": 22,
+      "importe_medio": 685238
     },
     {
       "municipio": "Estepona",
       "cp": "29693",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3239,
-      "compraventas": 31,
-      "importe_medio": 481580
+      "precio_m2": 3223,
+      "compraventas": 34,
+      "importe_medio": 459089
     },
     {
       "municipio": "Fuengirola",
       "cp": "29640",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3584,
-      "compraventas": 116,
-      "importe_medio": 305757
+      "precio_m2": 3594,
+      "compraventas": 117,
+      "importe_medio": 307654
     },
     {
       "municipio": "Manilva",
@@ -8476,79 +8476,79 @@
       "cp": "29692",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3053,
-      "compraventas": 20,
-      "importe_medio": 253053
+      "precio_m2": 2956,
+      "compraventas": 22,
+      "importe_medio": 250650
     },
     {
       "municipio": "Marbella",
       "cp": "29601",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 5812,
-      "compraventas": 40,
-      "importe_medio": 840980
+      "precio_m2": 5762,
+      "compraventas": 41,
+      "importe_medio": 824770
     },
     {
       "municipio": "Marbella",
       "cp": "29602",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 8843,
-      "compraventas": 55,
-      "importe_medio": 1278058
+      "precio_m2": 8705,
+      "compraventas": 61,
+      "importe_medio": 1233604
     },
     {
       "municipio": "Marbella",
       "cp": "29603",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 4331,
-      "compraventas": 15,
-      "importe_medio": 656800
+      "precio_m2": 4146,
+      "compraventas": 18,
+      "importe_medio": 612292
     },
     {
       "municipio": "Marbella",
       "cp": "29604",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3304,
-      "compraventas": 35,
-      "importe_medio": 328413
+      "precio_m2": 3361,
+      "compraventas": 38,
+      "importe_medio": 336215
     },
     {
       "municipio": "Marbella",
       "cp": "29660",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 5485,
-      "compraventas": 66,
-      "importe_medio": 705664
+      "precio_m2": 5444,
+      "compraventas": 70,
+      "importe_medio": 708753
     },
     {
       "municipio": "Marbella",
       "cp": "29670",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3664,
-      "compraventas": 28,
-      "importe_medio": 406271
+      "precio_m2": 3602,
+      "compraventas": 29,
+      "importe_medio": 407460
     },
     {
       "municipio": "Mijas",
       "cp": "29649",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3593,
-      "compraventas": 113,
-      "importe_medio": 361091
+      "precio_m2": 3678,
+      "compraventas": 118,
+      "importe_medio": 365305
     },
     {
       "municipio": "Mijas",
       "cp": "29650",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3037,
+      "precio_m2": 3048,
       "compraventas": 26,
       "importe_medio": 312784
     },
@@ -8557,16 +8557,16 @@
       "cp": "29651",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 2717,
-      "compraventas": 25,
-      "importe_medio": 252535
+      "precio_m2": 2739,
+      "compraventas": 26,
+      "importe_medio": 249721
     },
     {
       "municipio": "Málaga",
       "cp": "29001",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3553,
+      "precio_m2": 3484,
       "compraventas": null,
       "importe_medio": null
     },
@@ -8575,18 +8575,18 @@
       "cp": "29002",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3620,
-      "compraventas": 13,
-      "importe_medio": 355877
+      "precio_m2": 3819,
+      "compraventas": 17,
+      "importe_medio": 357847
     },
     {
       "municipio": "Málaga",
       "cp": "29003",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3120,
-      "compraventas": 28,
-      "importe_medio": 237818
+      "precio_m2": 3153,
+      "compraventas": 29,
+      "importe_medio": 239870
     },
     {
       "municipio": "Málaga",
@@ -8594,7 +8594,7 @@
       "tipo_ambito": "cp",
       "periodo": "2026-09",
       "precio_m2": 3739,
-      "compraventas": 30,
+      "compraventas": 31,
       "importe_medio": 323246
     },
     {
@@ -8602,18 +8602,18 @@
       "cp": "29006",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3010,
-      "compraventas": 26,
-      "importe_medio": 265784
+      "precio_m2": 3077,
+      "compraventas": 28,
+      "importe_medio": 264722
     },
     {
       "municipio": "Málaga",
       "cp": "29007",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 2884,
-      "compraventas": 16,
-      "importe_medio": 256639
+      "precio_m2": 2943,
+      "compraventas": 18,
+      "importe_medio": 254349
     },
     {
       "municipio": "Málaga",
@@ -8638,9 +8638,9 @@
       "cp": "29010",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 1242,
-      "compraventas": 98,
-      "importe_medio": 95105
+      "precio_m2": 1248,
+      "compraventas": 99,
+      "importe_medio": 95188
     },
     {
       "municipio": "Málaga",
@@ -8648,7 +8648,7 @@
       "tipo_ambito": "cp",
       "periodo": "2026-09",
       "precio_m2": 1717,
-      "compraventas": 23,
+      "compraventas": 24,
       "importe_medio": 132981
     },
     {
@@ -8665,18 +8665,18 @@
       "cp": "29013",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3275,
-      "compraventas": 15,
-      "importe_medio": 234038
+      "precio_m2": 3437,
+      "compraventas": 17,
+      "importe_medio": 243333
     },
     {
       "municipio": "Málaga",
       "cp": "29014",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 2578,
-      "compraventas": 27,
-      "importe_medio": 187404
+      "precio_m2": 2443,
+      "compraventas": 29,
+      "importe_medio": 181667
     },
     {
       "municipio": "Málaga",
@@ -8692,9 +8692,9 @@
       "cp": "29017",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 4432,
-      "compraventas": 7,
-      "importe_medio": 462841
+      "precio_m2": 4437,
+      "compraventas": 8,
+      "importe_medio": 453111
     },
     {
       "municipio": "Málaga",
@@ -8719,9 +8719,9 @@
       "cp": "29190",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 2806,
-      "compraventas": 6,
-      "importe_medio": 212333
+      "precio_m2": 3009,
+      "compraventas": 7,
+      "importe_medio": 233429
     },
     {
       "municipio": "Málaga",
@@ -8737,18 +8737,18 @@
       "cp": "29780",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 4402,
-      "compraventas": 19,
-      "importe_medio": 298395
+      "precio_m2": 4392,
+      "compraventas": 20,
+      "importe_medio": 292475
     },
     {
       "municipio": "Ojén",
       "cp": "29612",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 2531,
-      "compraventas": 6,
-      "importe_medio": 697500
+      "precio_m2": 2467,
+      "compraventas": 4,
+      "importe_medio": null
     },
     {
       "municipio": "Rincón de la Victoria",
@@ -8764,18 +8764,18 @@
       "cp": "29730",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3350,
-      "compraventas": 13,
-      "importe_medio": 344250
+      "precio_m2": 3407,
+      "compraventas": 14,
+      "importe_medio": 344923
     },
     {
       "municipio": "Rincón de la Victoria",
       "cp": "29738",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 2901,
-      "compraventas": 6,
-      "importe_medio": 292083
+      "precio_m2": 2990,
+      "compraventas": 7,
+      "importe_medio": 289643
     },
     {
       "municipio": "Ronda",
@@ -8800,9 +8800,9 @@
       "cp": "29620",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3462,
-      "compraventas": 88,
-      "importe_medio": 252277
+      "precio_m2": 3473,
+      "compraventas": 91,
+      "importe_medio": 256779
     },
     {
       "municipio": "Torrox",
@@ -8818,7 +8818,7 @@
       "cp": "29793",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 3687,
+      "precio_m2": 3701,
       "compraventas": 36,
       "importe_medio": 232191
     },
@@ -8854,9 +8854,423 @@
       "cp": "29500",
       "tipo_ambito": "cp",
       "periodo": "2026-09",
-      "precio_m2": 1280,
+      "precio_m2": 1247,
       "compraventas": 2,
       "importe_medio": null
+    },
+    {
+      "municipio": "Alcaucín",
+      "cp": "29711",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 1152,
+      "compraventas": 7,
+      "importe_medio": 88688
+    },
+    {
+      "municipio": "Algarrobo",
+      "cp": "29750",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3059,
+      "compraventas": 16,
+      "importe_medio": 193500
+    },
+    {
+      "municipio": "Alhaurín de la Torre",
+      "cp": "29130",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2811,
+      "compraventas": 10,
+      "importe_medio": 272961
+    },
+    {
+      "municipio": "Alhaurín el Grande",
+      "cp": "29120",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2088,
+      "compraventas": 8,
+      "importe_medio": 209625
+    },
+    {
+      "municipio": "Antequera",
+      "cp": "29200",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 1875,
+      "compraventas": 20,
+      "importe_medio": 180025
+    },
+    {
+      "municipio": "Benahavís",
+      "cp": "29679",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 4758,
+      "compraventas": 29,
+      "importe_medio": 686779
+    },
+    {
+      "municipio": "Benalmádena",
+      "cp": "29630",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3982,
+      "compraventas": 27,
+      "importe_medio": 396625
+    },
+    {
+      "municipio": "Benalmádena",
+      "cp": "29631",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3717,
+      "compraventas": 74,
+      "importe_medio": 264846
+    },
+    {
+      "municipio": "Benalmádena",
+      "cp": "29639",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3563,
+      "compraventas": 24,
+      "importe_medio": 341496
+    },
+    {
+      "municipio": "Casares",
+      "cp": "29690",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3253,
+      "compraventas": 20,
+      "importe_medio": 450222
+    },
+    {
+      "municipio": "Coín",
+      "cp": "29100",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2137,
+      "compraventas": 9,
+      "importe_medio": 183000
+    },
+    {
+      "municipio": "Cártama",
+      "cp": "29570",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2045,
+      "compraventas": 3,
+      "importe_medio": null
+    },
+    {
+      "municipio": "Estepona",
+      "cp": "29680",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 4184,
+      "compraventas": 60,
+      "importe_medio": 415732
+    },
+    {
+      "municipio": "Estepona",
+      "cp": "29688",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3484,
+      "compraventas": 37,
+      "importe_medio": 472497
+    },
+    {
+      "municipio": "Estepona",
+      "cp": "29689",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2818,
+      "compraventas": 13,
+      "importe_medio": 215682
+    },
+    {
+      "municipio": "Estepona",
+      "cp": "29693",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2724,
+      "compraventas": 20,
+      "importe_medio": 348405
+    },
+    {
+      "municipio": "Fuengirola",
+      "cp": "29640",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3500,
+      "compraventas": 90,
+      "importe_medio": 355211
+    },
+    {
+      "municipio": "Manilva",
+      "cp": "29691",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2658,
+      "compraventas": 38,
+      "importe_medio": 301782
+    },
+    {
+      "municipio": "Manilva",
+      "cp": "29692",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2105,
+      "compraventas": 10,
+      "importe_medio": 247514
+    },
+    {
+      "municipio": "Marbella",
+      "cp": "29601",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3882,
+      "compraventas": 29,
+      "importe_medio": 363820
+    },
+    {
+      "municipio": "Marbella",
+      "cp": "29602",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 6750,
+      "compraventas": 30,
+      "importe_medio": 988213
+    },
+    {
+      "municipio": "Marbella",
+      "cp": "29603",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 4647,
+      "compraventas": 16,
+      "importe_medio": 541938
+    },
+    {
+      "municipio": "Marbella",
+      "cp": "29604",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 4070,
+      "compraventas": 26,
+      "importe_medio": 522979
+    },
+    {
+      "municipio": "Marbella",
+      "cp": "29660",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 4633,
+      "compraventas": 36,
+      "importe_medio": 605849
+    },
+    {
+      "municipio": "Marbella",
+      "cp": "29670",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3903,
+      "compraventas": 32,
+      "importe_medio": 435886
+    },
+    {
+      "municipio": "Mijas",
+      "cp": "29649",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3159,
+      "compraventas": 88,
+      "importe_medio": 339925
+    },
+    {
+      "municipio": "Mijas",
+      "cp": "29650",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3222,
+      "compraventas": 22,
+      "importe_medio": 440627
+    },
+    {
+      "municipio": "Mijas",
+      "cp": "29651",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3212,
+      "compraventas": 19,
+      "importe_medio": 294972
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29001",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3484,
+      "compraventas": 2,
+      "importe_medio": null
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29002",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3621,
+      "compraventas": 18,
+      "importe_medio": 291714
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29003",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3131,
+      "compraventas": 22,
+      "importe_medio": 223500
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29004",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 4570,
+      "compraventas": 29,
+      "importe_medio": 443752
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29006",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2745,
+      "compraventas": 36,
+      "importe_medio": 214225
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29007",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3423,
+      "compraventas": 26,
+      "importe_medio": 291298
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29008",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3909,
+      "compraventas": 8,
+      "importe_medio": 273625
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29009",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3599,
+      "compraventas": 13,
+      "importe_medio": 285946
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29010",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2975,
+      "compraventas": 44,
+      "importe_medio": 271330
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29011",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 1779,
+      "compraventas": 33,
+      "importe_medio": 146682
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29012",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 5482,
+      "compraventas": 54,
+      "importe_medio": 243343
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29013",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2796,
+      "compraventas": 20,
+      "importe_medio": 244783
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29014",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2890,
+      "compraventas": 26,
+      "importe_medio": 181608
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29016",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 5559,
+      "compraventas": 4,
+      "importe_medio": null
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29017",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3862,
+      "compraventas": 11,
+      "importe_medio": 357833
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29018",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 4642,
+      "compraventas": 7,
+      "importe_medio": 354317
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29140",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2898,
+      "compraventas": 5,
+      "importe_medio": 325250
+    },
+    {
+      "municipio": "Málaga",
+      "cp": "29190",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2566,
+      "compraventas": 4,
+      "importe_medio": 285500
     },
     {
       "municipio": "Málaga",
@@ -8866,6 +9280,132 @@
       "precio_m2": 3469,
       "compraventas": 1532,
       "importe_medio": 327649
+    },
+    {
+      "municipio": "Nerja",
+      "cp": "29780",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3996,
+      "compraventas": 27,
+      "importe_medio": 286756
+    },
+    {
+      "municipio": "Ojén",
+      "cp": "29612",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2467,
+      "compraventas": 2,
+      "importe_medio": null
+    },
+    {
+      "municipio": "Rincón de la Victoria",
+      "cp": "29720",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3291,
+      "compraventas": 6,
+      "importe_medio": 349917
+    },
+    {
+      "municipio": "Rincón de la Victoria",
+      "cp": "29730",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3307,
+      "compraventas": 18,
+      "importe_medio": 304893
+    },
+    {
+      "municipio": "Rincón de la Victoria",
+      "cp": "29738",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3369,
+      "compraventas": 10,
+      "importe_medio": 394650
+    },
+    {
+      "municipio": "Ronda",
+      "cp": "29400",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 1483,
+      "compraventas": 19,
+      "importe_medio": 130307
+    },
+    {
+      "municipio": "Tolox",
+      "cp": "29109",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 1034,
+      "compraventas": 1,
+      "importe_medio": null
+    },
+    {
+      "municipio": "Torremolinos",
+      "cp": "29620",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3640,
+      "compraventas": 93,
+      "importe_medio": 257262
+    },
+    {
+      "municipio": "Torrox",
+      "cp": "29770",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 5074,
+      "compraventas": 4,
+      "importe_medio": 299350
+    },
+    {
+      "municipio": "Torrox",
+      "cp": "29793",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3278,
+      "compraventas": 39,
+      "importe_medio": 216533
+    },
+    {
+      "municipio": "Vélez-Málaga",
+      "cp": "29700",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 2222,
+      "compraventas": 27,
+      "importe_medio": 184297
+    },
+    {
+      "municipio": "Vélez-Málaga",
+      "cp": "29740",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3070,
+      "compraventas": 29,
+      "importe_medio": 236931
+    },
+    {
+      "municipio": "Vélez-Málaga",
+      "cp": "29751",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 3181,
+      "compraventas": 9,
+      "importe_medio": 259778
+    },
+    {
+      "municipio": "Álora",
+      "cp": "29500",
+      "tipo_ambito": "cp",
+      "periodo": "2026-10",
+      "precio_m2": 1247,
+      "compraventas": 2,
+      "importe_medio": null
     }
   ]
 }
